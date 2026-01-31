@@ -11,13 +11,13 @@ typedef struct {
 } Token;
 
 static Token tokens[] = {
-    {'(', "LEFT_PAREN", "null"}, {')', "RIGHT_PAREN", "null"},
-    {'{', "LEFT_BRACE", "null"}, {'}', "RIGHT_BRACE", "null"},
-    {';', "SEMICOLON", "null"},  {',', "COMMA", "null"},
-    {'.', "DOT", "null"},        {'-', "MINUS", "null"},
-    {'+', "PLUS", "null"},       {'/', "SLASH", "null"},
-    {'=', "EQUAL", "null"},      {'==', "EQUAL_EQUAL", "null"},
-    {'*', "STAR", "null"},       {'\0', "EOF", "null"},
+    {"(", "LEFT_PAREN", "null"}, {")", "RIGHT_PAREN", "null"},
+    {"{", "LEFT_BRACE", "null"}, {"}", "RIGHT_BRACE", "null"},
+    {";", "SEMICOLON", "null"},  {",", "COMMA", "null"},
+    {".", "DOT", "null"},        {"-", "MINUS", "null"},
+    {"+", "PLUS", "null"},       {"/", "SLASH", "null"},
+    {"=", "EQUAL", "null"},      {"==", "EQUAL_EQUAL", "null"},
+    {"*", "STAR", "null"},       {"\0", "EOF", "null"},
 };
 
 const Token *find_lexeme(char key);
