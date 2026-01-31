@@ -5,7 +5,7 @@
 char *read_file_contents(const char *filename);
 
 typedef struct {
-    char key;
+    const char *key;
     const char *token_name;
     const char *value;
 } Token;
@@ -112,12 +112,13 @@ int scan_file(const char *file_contents){
     for (size_t i = 0; i < strlen(file_contents); i++){
         if (file_contents[i] != '\n'){
             if (file_contents[i] == '=' && file_contents[i + 1] == '='){
-                const Token *token = find_lexeme('==');
+                const Token *token = find_lexeme("==");
+                i++;
             } else {
                 const Token *token = find_lexeme(file_contents[i]);
             }
             if (token != NULL){
-                fprintf(stdout, "%s %c %s\n", token->token_name, token->key, token->value);
+                fprintf(stdout, "%s %s %s\n", token->token_name, token->key, token->value);
             } else {
                 fprintf(stderr, "[line %d] Error: Unexpected character: %c\n", line_num, file_contents[i]);
                 ret = 65;
