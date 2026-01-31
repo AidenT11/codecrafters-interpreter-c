@@ -116,7 +116,11 @@ int scan_file(const char *file_contents){
         if (file_contents[i] != '\n'){
 
             if (file_contents[i] == '/' && file_contents[i + 1] == '/'){
-                return ret;
+                while (i < strlen(file_contents) && file_contents[i] != '\n'){
+                    i++;
+                }
+                line_num++;
+                continue;
             }
 
             if (file_contents[i] == ' ' || file_contents[i] == '\t'){
