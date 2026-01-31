@@ -106,14 +106,19 @@ const Token *find_lexeme(char key){
 }
 
 int scan_file(const char *file_contents){
+    uint line_num = 0;
     int ret = 0;
     for (size_t i = 0; i < strlen(file_contents); i++){
-        const Token *token = find_lexeme(file_contents[i]);
-        if (token != NULL){
-            fprintf(stdout, "%s %c %s\n", token->token_name, token->key, token->value);
+        if (file_contents[i] != '\n'){
+            const Token *token = find_lexeme(file_contents[i]);
+            if (token != NULL){
+                fprintf(stdout, "%s %c %s\n", token->token_name, token->key, token->value);
+            } else {
+                fprintf(stderr, "[line %d] Error: Unexpected character: %c\n", line_num, file_contents[i]);
+                ret = 65;
+            }
         } else {
-            fprintf(stderr, "[line 1] Error: Unexpected character: %c\n", file_contents[i]);
-            ret = 65;
+            line_num++;
         }
     }
     return ret;
