@@ -40,25 +40,25 @@ int main(int argc, char *argv[]) {
                         fprintf(stdout, "RIGHT_BRACE } null\n");
                         break;
                     case ',':
-                        fprint(stdout, "COMMA , null\n");
+                        fprintf(stdout, "COMMA , null\n");
                         break;
                     case '.':
-                        fprint(stdout, "DOT . null\n");
+                        fprintf(stdout, "DOT . null\n");
                         break;
                     case '-':
-                        fprint(stdout, "MINUS - null\n");
+                        fprintf(stdout, "MINUS - null\n");
                         break;
                     case '+':
-                        fprint(stdout, "PLUS + null\n");
+                        fprintf(stdout, "PLUS + null\n");
                         break;
                     case ';':
-                        fprint(stdout, "SEMICOLON ; null\n");
+                        fprintf(stdout, "SEMICOLON ; null\n");
                         break;
                     case '/':
-                        fprint(stdout, "SLASH / null\n");
+                        fprintf(stdout, "SLASH / null\n");
                         break;
                     case '*':
-                        fprint(stdout, "STAR * null\n");
+                        fprintf(stdout, "STAR * null\n");
                         break;
                     default:
                         fprintf(stderr, "Operator %c not implementated\n", file_contents[i]);
