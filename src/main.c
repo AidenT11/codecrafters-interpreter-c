@@ -45,7 +45,7 @@ int main(int argc, char *argv[]) {
             // exit(1);
             scan_file(file_contents);
         } 
-                
+
         free(file_contents);
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
@@ -100,6 +100,8 @@ void scan_file(const char *file_contents){
         const Token *token = find_lexeme(file_contents[i]);
         if (token != NULL){
             fprintf(stdout, "%s %c %s\n", token->token_name, token->key, token->value);
+        } else {
+            exit(65);
         }
     }
 }
