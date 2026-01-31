@@ -20,7 +20,7 @@ static Token tokens[] = {
     {"*", "STAR", "null"},       {"\0", "EOF", "null"},
 };
 
-const Token *find_lexeme(char key);
+const Token *find_lexeme(const char *key);
 int scan_file(const char *file_contents);
 
 int main(int argc, char *argv[]) {
@@ -97,7 +97,7 @@ char *read_file_contents(const char *filename) {
     return file_contents;
 }
 
-const Token *find_lexeme(char key){
+const Token *find_lexeme(const char *key){
     for (int i = 0; i < sizeof(tokens) / sizeof(Token); i++){
         if (tokens[i].key == key){
             return &tokens[i];
