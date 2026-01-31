@@ -136,20 +136,28 @@ int scan_file(const char *file_contents){
                         ret = 65;
                         break;
                     }
+                    if (j >= 1023){
+                        fprintf(stderr, "[Line %d] Error: String too long.\n", line_num);
+                        ret = 65;
+                        break;
+                    }
                     buff[j] = file_contents[i];
                     j++;
                     i++;
                 }
+
                 if (i >= strlen(file_contents)){
                     continue;
                 }
-                char value[j];
-                strncpy(value, buff, j);
-                char key[j+2];
+                
+                buff[j] = '\0';
+
+                char key[j+3];
                 key[0] = '\"';
-                key[j+1] = '\"';
                 strncpy(key + 1, buff, j);
-                fprintf(stdout, "STRING %s %s\n", key, value);
+                key[j+1] = '\"';
+                key[j+2] = '\0';
+                fprintf(stdout, "STRING %s %s\n", key, buff);
                 continue;
             }
 
