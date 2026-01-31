@@ -55,7 +55,7 @@ int main(int argc, char *argv[]) {
         if (error_val == 65){
             return 65;
         }
-        
+
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
         return 1;
@@ -111,7 +111,7 @@ int scan_file(const char *file_contents){
         if (token != NULL){
             fprintf(stdout, "%s %c %s\n", token->token_name, token->key, token->value);
         } else {
-            fprintf(stdout, "[line %d] error: Unexpected character: %c", i, file_contents[i]);
+            fprintf(stderr, "[line %d] error: Unexpected character: %c\n", i, file_contents[i]);
             ret = 65;
         }
     }
