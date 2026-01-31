@@ -20,7 +20,7 @@ static Token tokens[] = {
 };
 
 const Token *find_lexeme(char key);
-void scan_file(const char *file_contents);
+int scan_file(const char *file_contents);
 
 int main(int argc, char *argv[]) {
     // Disable output buffering
@@ -40,15 +40,22 @@ int main(int argc, char *argv[]) {
         
         char *file_contents = read_file_contents(argv[2]);
 
+        int error_val = 0;
+
         if (strlen(file_contents) > 0) {
             // fprintf(stderr, "Scanner not implemented\n");
             // exit(1);
-            scan_file(file_contents);
+            error_val = scan_file(file_contents);
         } 
 
         printf("EOF  null\n"); // Placeholder, remove this line when implementing the scanner
 
         free(file_contents);
+
+        if (error_val == 65){
+            return 65;
+        }
+        
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
         return 1;
@@ -97,13 +104,16 @@ const Token *find_lexeme(char key){
     }
 }
 
-void scan_file(const char *file_contents){
+int scan_file(const char *file_contents){
+    int ret = 0;
     for (size_t i = 0; i < strlen(file_contents); i++){
         const Token *token = find_lexeme(file_contents[i]);
         if (token != NULL){
             fprintf(stdout, "%s %c %s\n", token->token_name, token->key, token->value);
         } else {
             fprintf(stdout, "[line %d] error: Unexpected character: %c", i, file_contents[i]);
+            ret = 65;
         }
     }
+    return ret;
 }
