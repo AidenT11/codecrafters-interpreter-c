@@ -50,8 +50,8 @@ int main(int argc, char *argv[]) {
             // fprintf(stderr, "Scanner not implemented\n");
             // exit(1);
             error_val = scan_file(file_contents);
-            fprintf(stdout, "EOF  null\n");
-        } 
+        }
+        fprintf(stdout, "EOF  null\n");
 
         free(file_contents);
 
