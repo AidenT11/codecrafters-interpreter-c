@@ -133,7 +133,7 @@ int scan_file(const char *file_contents){
             } else {
                 find_lexeme(temp);
             }
-            
+
             if (token != NULL){
                 fprintf(stdout, "%s %s %s\n", token->token_name, token->key, token->value);
             } else {
