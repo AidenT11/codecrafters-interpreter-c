@@ -114,6 +114,11 @@ int scan_file(const char *file_contents){
     int ret = 0;
     for (size_t i = 0; i < strlen(file_contents); i++){
         if (file_contents[i] != '\n'){
+
+            if (file_contents[i] == '/' && file_contents[i + 1] == '/'){
+                return ret;
+            }
+
             const Token *token = NULL;
             char temp[3] = {file_contents[i], '\0', '\0'};
 
