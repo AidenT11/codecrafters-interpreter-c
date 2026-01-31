@@ -115,7 +115,8 @@ int scan_file(const char *file_contents){
                 const Token *token = find_lexeme("==");
                 i++;
             } else {
-                const Token *token = find_lexeme(const char *str = {file_contents[i], '\0'};);
+                const char str[2] = {file_contents[i], '\0'};
+                const Token *token = find_lexeme(str);
             }
             if (token != NULL){
                 fprintf(stdout, "%s %s %s\n", token->token_name, token->key, token->value);
