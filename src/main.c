@@ -136,6 +136,13 @@ int scan_file(const char *file_contents){
                     j++;
                     i++;
                 }
+                char value[j];
+                strncpy(value, buff, j);
+                char key[j+2];
+                key[0] = '"';
+                key[j+1] = '"';
+                strncpy(value + 1, buff, j);
+                fprintf(stdout, "STRING %s %s\n", key, value);
                 continue;
             }
 
