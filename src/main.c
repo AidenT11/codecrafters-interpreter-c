@@ -120,7 +120,7 @@ int scan_file(const char *file_contents){
                 while (i < len && file_contents[i] != '\n'){
                     i++;
                 }
-                i--;
+                line_num++;
                 continue;
             }
 
