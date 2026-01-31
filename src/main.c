@@ -132,12 +132,12 @@ int scan_file(const char *file_contents){
 
                 while (file_contents[i] != '\"'){
                     if (i >= strlen(file_contents)){
-                        fprintf(stderr, "[Line %d] Error: Unterminated string.\n", line_num);
+                        fprintf(stderr, "[line %d] Error: Unterminated string.\n", line_num);
                         ret = 65;
                         break;
                     }
                     if (j >= 1023){
-                        fprintf(stderr, "[Line %d] Error: String too long.\n", line_num);
+                        fprintf(stderr, "[line %d] Error: String too long.\n", line_num);
                         ret = 65;
                         break;
                     }
