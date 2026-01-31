@@ -131,7 +131,7 @@ int scan_file(const char *file_contents){
                     token = find_lexeme(temp);
                 }    
             } else {
-                find_lexeme(temp);
+                token = find_lexeme(temp);
             }
 
             if (token != NULL){
