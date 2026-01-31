@@ -131,10 +131,18 @@ int scan_file(const char *file_contents){
                 char buff[1024];
                 int j = 0;
                 i++;
-                while (i < strlen(file_contents) && file_contents[i] != '\"'){
+                while (file_contents[i] != '\"'){
+                    if (i >= strlen(file_contents)){
+                        fprintf(stderr, "[Line %d] Error: Unterminated string.", line_num);
+                        ret = 65;
+                        break;
+                    }
                     buff[j] = file_contents[i];
                     j++;
                     i++;
+                }
+                if (i >= strlen(file_contents)){
+                    continue;
                 }
                 char value[j];
                 strncpy(value, buff, j);
