@@ -113,7 +113,7 @@ int scan_file(const char *file_contents){
         if (token != NULL){
             fprintf(stdout, "%s %c %s\n", token->token_name, token->key, token->value);
         } else {
-            fprintf(stderr, "[line %d] error: Unexpected character: %c\n", i++, file_contents[i]);
+            fprintf(stderr, "[line %d] error: Unexpected character: %c\n", i+1, file_contents[i]);
             ret = 65;
         }
     }
