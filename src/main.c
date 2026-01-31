@@ -141,7 +141,7 @@ int scan_file(const char *file_contents){
                 char key[j+2];
                 key[0] = '\"';
                 key[j+1] = '\"';
-                strncpy(value + 1, buff, j);
+                strncpy(key + 1, buff, j);
                 fprintf(stdout, "STRING %s %s\n", key, value);
                 continue;
             }
