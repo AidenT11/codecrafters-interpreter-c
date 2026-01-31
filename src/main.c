@@ -127,6 +127,18 @@ int scan_file(const char *file_contents){
                 continue;
             }
 
+            if (file_contents[i] == '"'){
+                char buff[1024];
+                int j = 0;
+                i++;
+                while (i < strlen(file_contents) && file_contents[i] != '"'){
+                    buff[j] = file_contents[i];
+                    j++;
+                    i++;
+                }
+                continue;
+            }
+
             const Token *token = NULL;
             char temp[3] = {file_contents[i], '\0', '\0'};
 
