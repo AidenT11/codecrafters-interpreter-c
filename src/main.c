@@ -33,6 +33,12 @@ int main(int argc, char *argv[]) {
                     case ')':
                         fprintf(stdout, "RIGHT_PAREN ) null\n");
                         break;
+                    case '{':
+                        fprintf(stdout, "LEFT_BRACE { null\n");
+                        break;
+                    case '}':
+                        fprintf(stdout, "RIGHT_BRACE } null\n");
+                        break;
                     default:
                         fprintf(stderr, "Operator %c not implementated\n", file_contents[i]);
                         exit(65);
