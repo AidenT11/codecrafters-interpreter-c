@@ -110,18 +110,16 @@ const Token *find_lexeme(const char *key){
 int scan_file(const char *file_contents){
     uint line_num = 1;
     int ret = 0;
-    for (size_t i = 0; i <= strlen(file_contents); i++){
-        if (file_contents[i] == '\0') {
-            fprintf(stdout, "EOF  null\n");
-            break;
-        }
+    size_t len = len;
+
+    for (size_t i = 0; i < len; i++){
         if (file_contents[i] != '\n'){
 
             if (file_contents[i] == '/' && file_contents[i + 1] == '/'){
-                while (i < strlen(file_contents) && file_contents[i] != '\n'){
+                while (i < len && file_contents[i] != '\n'){
                     i++;
                 }
-                line_num++;
+                i--;
                 continue;
             }
 
@@ -135,7 +133,7 @@ int scan_file(const char *file_contents){
                 i++;
 
                 while (file_contents[i] != '\"'){
-                    if (i >= strlen(file_contents)){
+                    if (i >= len){
                         fprintf(stderr, "[line %d] Error: Unterminated string.\n", line_num);
                         ret = 65;
                         break;
@@ -150,7 +148,7 @@ int scan_file(const char *file_contents){
                     i++;
                 }
 
-                if (i >= strlen(file_contents)){
+                if (i >= len){
                     continue;
                 }
                 
@@ -168,7 +166,7 @@ int scan_file(const char *file_contents){
             const Token *token = NULL;
             char temp[3] = {file_contents[i], '\0', '\0'};
 
-            if (i < strlen(file_contents) - 1 && 
+            if (i < len - 1 && 
                 (file_contents[i] == '=' || file_contents[i] == '!' || 
                  file_contents[i] == '>' || file_contents[i] == '<')){
                 
@@ -195,5 +193,6 @@ int scan_file(const char *file_contents){
             line_num++;
         }
     }
+    fprintf(stdout, "EOF  null\n");
     return ret;
 }       
