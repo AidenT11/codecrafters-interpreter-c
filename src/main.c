@@ -17,7 +17,9 @@ static Token tokens[] = {
     {".", "DOT", "null"},        {"-", "MINUS", "null"},
     {"+", "PLUS", "null"},       {"/", "SLASH", "null"},
     {"=", "EQUAL", "null"},      {"==", "EQUAL_EQUAL", "null"},
-    {"!", "BANG", "null"},      {"!=", "BANG_EQUAL", "null"},
+    {">", "GREATER", "null"},    {">=", "GREATER_EQUAL", "null"},
+    {"<", "LESS", "null"},       {"<=", "LESS_EQUAL", "null"},
+    {"!", "BANG", "null"},       {"!=", "BANG_EQUAL", "null"},
     {"*", "STAR", "null"},       {"\0", "EOF", "null"},
 };
 
@@ -113,7 +115,8 @@ int scan_file(const char *file_contents){
     for (size_t i = 0; i < strlen(file_contents); i++){
         if (file_contents[i] != '\n'){
             const Token *token = NULL;
-            if ((file_contents[i] == '=' && file_contents[i + 1] == '=') || (file_contents[i] == '!' && file_contents[i + 1] == '=')){
+            if ((file_contents[i] == '=' && file_contents[i + 1] == '=') || (file_contents[i] == '!' && file_contents[i + 1] == '=')
+                (file_contents[i] == '<' && file_contents[i + 1] == '=') || (file_contents[i] == '>' && file_contents[i + 1] == '=')){
                 char temp[3] = {file_contents[i], file_contents[i + 1], '\0'};
                 token = find_lexeme(temp);
                 i++;
