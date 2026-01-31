@@ -111,12 +111,13 @@ int scan_file(const char *file_contents){
     int ret = 0;
     for (size_t i = 0; i < strlen(file_contents); i++){
         if (file_contents[i] != '\n'){
+            const Token *token = NULL;
             if (file_contents[i] == '=' && file_contents[i + 1] == '='){
-                const Token *token = find_lexeme("==");
+                token = find_lexeme("==");
                 i++;
             } else {
                 char temp[2] = {file_contents[i], '\0'};
-                const Token *token = find_lexeme(temp);
+                token = find_lexeme(temp);
             }
             if (token != NULL){
                 fprintf(stdout, "%s %s %s\n", token->token_name, token->key, token->value);
