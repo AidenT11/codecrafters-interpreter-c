@@ -31,7 +31,7 @@ int main(int argc, char *argv[]) {
                         fprintf(stdout, "LEFT_PAREN ( NULL\n");
                         break;
                     case ')':
-                        fprintf(stdout, "RIGHT_PAREN ( NULL\n");
+                        fprintf(stdout, "RIGHT_PAREN ) NULL\n");
                         break;
                     default:
                         fprintf(stderr, "Operator %c not implementated\n", file_contents[i]);
