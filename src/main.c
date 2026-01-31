@@ -99,7 +99,7 @@ char *read_file_contents(const char *filename) {
 
 const Token *find_lexeme(const char *key){
     for (int i = 0; i < sizeof(tokens) / sizeof(Token); i++){
-        if (strcmp(tokens[i].key, key) != 0){
+        if (strcmp(tokens[i].key, key) == 0){
             return &tokens[i];
         }
     }
