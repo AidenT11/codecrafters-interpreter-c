@@ -119,7 +119,7 @@ int scan_file(const char *file_contents){
                 return ret;
             }
 
-            if (file_contents[i] == ' '){
+            if (file_contents[i] == ' ' || file_contents[i] == "    "){
                 continue;
             }
 
