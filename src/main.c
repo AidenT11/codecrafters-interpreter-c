@@ -127,11 +127,11 @@ int scan_file(const char *file_contents){
                 continue;
             }
 
-            if (file_contents[i] == '"'){
+            if (file_contents[i] == '\"'){
                 char buff[1024];
                 int j = 0;
                 i++;
-                while (i < strlen(file_contents) && file_contents[i] != '"'){
+                while (i < strlen(file_contents) && file_contents[i] != '\"'){
                     buff[j] = file_contents[i];
                     j++;
                     i++;
@@ -139,8 +139,8 @@ int scan_file(const char *file_contents){
                 char value[j];
                 strncpy(value, buff, j);
                 char key[j+2];
-                key[0] = '"';
-                key[j+1] = '"';
+                key[0] = '\"';
+                key[j+1] = '\"';
                 strncpy(value + 1, buff, j);
                 fprintf(stdout, "STRING %s %s\n", key, value);
                 continue;
