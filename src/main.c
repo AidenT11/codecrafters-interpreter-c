@@ -116,7 +116,7 @@ int scan_file(const char *file_contents){
         if (file_contents[i] != '\n'){
             const Token *token = NULL;
             if (file_contents[i] == '=' || file_contents[i] == '!' || file_contents[i] == '>' || file_contents[i] == '<'){
-                if (i != strlen(file_contents) - 2){
+                if (i != strlen(file_contents) - 1){
                     char temp[3] = {file_contents[i], file_contents[i + 1], '\0'};
                     token = find_lexeme(temp);
                     if (token == NULL) {
