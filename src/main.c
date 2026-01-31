@@ -16,6 +16,7 @@ static Token tokens[] = {
     {';', "SEMICOLON", "null"},  {',', "COMMA", "null"},
     {'.', "DOT", "null"},        {'-', "MINUS", "null"},
     {'+', "PLUS", "null"},       {'/', "SLASH", "null"},
+    {'=', "EQUAL", "null"},
     {'*', "STAR", "null"},       {'\0', "EOF", "null"},
 };
 
@@ -110,7 +111,11 @@ int scan_file(const char *file_contents){
     int ret = 0;
     for (size_t i = 0; i < strlen(file_contents); i++){
         if (file_contents[i] != '\n'){
-            const Token *token = find_lexeme(file_contents[i]);
+            if (file_contents[i] == '=' && file_contents[i + 1] == '='){
+                const Token *token = {'==', "EQUAL_EQUAL", "null"};
+            } else {
+                const Token *token = find_lexeme(file_contents[i]);
+            }
             if (token != NULL){
                 fprintf(stdout, "%s %c %s\n", token->token_name, token->key, token->value);
             } else {
