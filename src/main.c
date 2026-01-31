@@ -119,6 +119,10 @@ int scan_file(const char *file_contents){
                 return ret;
             }
 
+            if (file_contents[i] == ' '){
+                continue;
+            }
+
             const Token *token = NULL;
             char temp[3] = {file_contents[i], '\0', '\0'};
 
