@@ -52,8 +52,6 @@ int main(int argc, char *argv[]) {
             error_val = scan_file(file_contents);
         } 
 
-        printf("EOF  null\n"); // Placeholder, remove this line when implementing the scanner
-
         free(file_contents);
 
         if (error_val == 65){
