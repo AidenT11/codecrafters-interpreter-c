@@ -43,49 +43,9 @@ int main(int argc, char *argv[]) {
         if (strlen(file_contents) > 0) {
             // fprintf(stderr, "Scanner not implemented\n");
             // exit(1);
-            for(int i = 0; i < strlen(file_contents); i++){
-                switch (file_contents[i]){
-                    case '(':
-                        fprintf(stdout, "LEFT_PAREN ( null\n");
-                        break;
-                    case ')':
-                        fprintf(stdout, "RIGHT_PAREN ) null\n");
-                        break;
-                    case '{':
-                        fprintf(stdout, "LEFT_BRACE { null\n");
-                        break;
-                    case '}':
-                        fprintf(stdout, "RIGHT_BRACE } null\n");
-                        break;
-                    case ',':
-                        fprintf(stdout, "COMMA , null\n");
-                        break;
-                    case '.':
-                        fprintf(stdout, "DOT . null\n");
-                        break;
-                    case '-':
-                        fprintf(stdout, "MINUS - null\n");
-                        break;
-                    case '+':
-                        fprintf(stdout, "PLUS + null\n");
-                        break;
-                    case ';':
-                        fprintf(stdout, "SEMICOLON ; null\n");
-                        break;
-                    case '/':
-                        fprintf(stdout, "SLASH / null\n");
-                        break;
-                    case '*':
-                        fprintf(stdout, "STAR * null\n");
-                        break;
-                    default:
-                        fprintf(stderr, "Operator %c not implementated\n", file_contents[i]);
-                        exit(65);
-                }
-            }
+            scan_file(file_contents);
         } 
-        printf("EOF  null\n"); // Placeholder, replace this line when implementing the scanner
-        
+                
         free(file_contents);
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
