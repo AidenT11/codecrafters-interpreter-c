@@ -28,10 +28,10 @@ int main(int argc, char *argv[]) {
             for(int i = 0; i < strlen(file_contents); i++){
                 switch (file_contents[i]){
                     case '(':
-                        fprintf(stderr, "LEFT_PAREN ( NULL\n");
+                        fprintf(stdout, "LEFT_PAREN ( NULL\n");
                         break;
                     case ')':
-                        fprintf(stderr, "RIGHT_PAREN ( NULL\n");
+                        fprintf(stdout, "RIGHT_PAREN ( NULL\n");
                         break;
                     default:
                         fprintf(stderr, "Operator %c not implementated\n", file_contents[i]);
