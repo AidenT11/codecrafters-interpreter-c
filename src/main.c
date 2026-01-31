@@ -100,6 +100,8 @@ const Token *find_lexeme(char key){
     for (int i = 0; i < sizeof(tokens) / sizeof(Token); i++){
         if (tokens[i].key == key){
             return &tokens[i];
+        } else {
+            return NULL;
         }
     }
 }
