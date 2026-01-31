@@ -115,11 +115,20 @@ int scan_file(const char *file_contents){
     for (size_t i = 0; i < strlen(file_contents); i++){
         if (file_contents[i] != '\n'){
             const Token *token = NULL;
-            if ((file_contents[i] == '=' && file_contents[i + 1] == '=') || (file_contents[i] == '!' && file_contents[i + 1] == '=')
-                (file_contents[i] == '<' && file_contents[i + 1] == '=') || (file_contents[i] == '>' && file_contents[i + 1] == '=')){
-                char temp[3] = {file_contents[i], file_contents[i + 1], '\0'};
-                token = find_lexeme(temp);
-                i++;
+            if (file_contents[i] == '=' || file_contents[i] == '!' || file_contents[i] == '>' || file_contents[i] == '<'){
+                if (i != strlen(file_contents) - 2){
+                    char temp[3] = {file_contents[i], file_contents[i + 1], '\0'};
+                    token = find_lexeme(temp);
+                    if (token == NULL) {
+                        char temp[2] = {file_contents[i], '\0'};
+                        token = find_lexeme(temp);
+                    } else {
+                        i++;
+                    }
+                } else {
+                    char temp[2] = {file_contents[i], '\0'};
+                    token = find_lexeme(temp);
+                }
             } else {
                 char temp[2] = {file_contents[i], '\0'};
                 token = find_lexeme(temp);
