@@ -46,6 +46,8 @@ int main(int argc, char *argv[]) {
             scan_file(file_contents);
         } 
 
+        printf("EOF  null\n"); // Placeholder, remove this line when implementing the scanner
+
         free(file_contents);
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
@@ -101,7 +103,7 @@ void scan_file(const char *file_contents){
         if (token != NULL){
             fprintf(stdout, "%s %c %s\n", token->token_name, token->key, token->value);
         } else {
-            exit(65);
+            fprintf(stdout, "[line %d] error: Unexpected character: %c", i, file_contents[i]);
         }
     }
 }
