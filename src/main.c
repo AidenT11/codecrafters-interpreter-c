@@ -129,9 +129,10 @@ int scan_file(const char *file_contents){
                 char buff[1024];
                 int j = 0;
                 i++;
+
                 while (file_contents[i] != '\"'){
                     if (i >= strlen(file_contents)){
-                        fprintf(stderr, "[Line %d] Error: Unterminated string.", line_num);
+                        fprintf(stderr, "[Line %d] Error: Unterminated string.\n", line_num);
                         ret = 65;
                         break;
                     }
