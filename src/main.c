@@ -110,7 +110,7 @@ const Token *find_lexeme(const char *key){
 int scan_file(const char *file_contents){
     uint line_num = 1;
     int ret = 0;
-    for (size_t i = 0; i < strlen(file_contents); i++){
+    for (size_t i = 0; i <= strlen(file_contents); i++){
         if (file_contents[i] != '\n'){
 
             if (file_contents[i] == '/' && file_contents[i + 1] == '/'){
