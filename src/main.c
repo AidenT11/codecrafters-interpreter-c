@@ -198,7 +198,7 @@ int scan_file(const char *file_contents){
                 if (decimal_count == 0){
                     fprintf(stdout, "NUMBER %s %.1f\n", buff, value);
                 } else {
-                    fprintf(stdout, "NUMBER %s %.*f\n", buff, decimal_count, value);
+                    fprintf(stdout, "NUMBER %s %.*g\n", buff, decimal_count, value);
                 }
                 continue;
             }
