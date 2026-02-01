@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 
 char *read_file_contents(const char *filename);
 
@@ -161,6 +162,27 @@ int scan_file(const char *file_contents){
                 key[j+1] = '\"';
                 key[j+2] = '\0';
                 fprintf(stdout, "STRING %s %s\n", key, buff);
+                i--;
+                continue;
+            }
+
+            if (isalpha(file_contents[i]) == 1){
+                char buff[1024];
+                buff[0]= file_contents[i];
+                i++;
+                int j = 1;
+                while (isalpha(file_contents[i]) == 1){
+                    if (i >= len){
+                        break;
+                    }
+                    buff[j] = file_contents[i];
+                    i++;
+                    j++;
+                }
+
+                buff[j] = '\0';
+                fprintf(stdout, "IDENTIFIER %s null", buff);
+                i--;
                 continue;
             }
 
@@ -194,8 +216,7 @@ int scan_file(const char *file_contents){
                 }
                 if (decimal == true){
                     int k = j - 1;
-                    while (file_contents[k] != '.' && file_contents[k] != '1' && file_contents[k] != '2' && file_contents[k] != '3' && file_contents[k] != '4' && 
-                       file_contents[k] != '5' && file_contents[k] != '6' && file_contents[k] != '7' && file_contents[k] != '8' && file_contents[k] != '9'){
+                    while (file_contents[k] != '.' && file_contents[k] == '0'){
                         decimal_count--;
                         k--;
                     }
