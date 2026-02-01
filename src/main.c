@@ -162,6 +162,7 @@ int scan_file(const char *file_contents){
                 key[j+1] = '\"';
                 key[j+2] = '\0';
                 fprintf(stdout, "STRING %s %s\n", key, buff);
+                i--;
                 continue;
             }
 
@@ -181,6 +182,7 @@ int scan_file(const char *file_contents){
 
                 buff[j] = '\0';
                 fprintf(stdout, "IDENTIFIER %s null\n", buff);
+                i--;
                 continue;
             }
 
@@ -222,6 +224,7 @@ int scan_file(const char *file_contents){
                 buff[j] = '\0';
                 double value = atof(buff);
                 fprintf(stdout, "NUMBER %s %.*f\n", buff, decimal_count, value);
+                i--;
                 continue;
             }
 
