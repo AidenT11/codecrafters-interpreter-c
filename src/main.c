@@ -181,7 +181,6 @@ int scan_file(const char *file_contents){
 
                 buff[j] = '\0';
                 fprintf(stdout, "IDENTIFIER %s null\n", buff);
-                i--;
                 continue;
             }
 
@@ -212,7 +211,7 @@ int scan_file(const char *file_contents){
                 }
                 if (decimal == true){
                     int k = j - 1;
-                    while (file_contents[k] != '.' && file_contents[k] == '0'){
+                    while (file_contents[k] == '0'){
                         decimal_count--;
                         k--;
                     }
@@ -221,7 +220,6 @@ int scan_file(const char *file_contents){
                     decimal_count = 1;
                 }
                 buff[j] = '\0';
-                i--;
                 double value = atof(buff);
                 fprintf(stdout, "NUMBER %s %.*f\n", buff, decimal_count, value);
                 continue;
