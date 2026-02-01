@@ -171,7 +171,7 @@ int scan_file(const char *file_contents){
                 buff[0]= file_contents[i];
                 i++;
                 int j = 1;
-                while (isalpha(file_contents[i]) != 0 || file_contents[i] == '_'){
+                while (isalpha(file_contents[i]) != 0 || file_contents[i] == '_' || isdigit(file_contents[i]) != 0){
                     if (i >= len){
                         break;
                     }
@@ -186,17 +186,14 @@ int scan_file(const char *file_contents){
                 continue;
             }
 
-            if (file_contents[i] == '0' || file_contents[i] == '1' || file_contents[i] == '2' || file_contents[i] == '3' || file_contents[i] == '4' || 
-                file_contents[i] == '5' || file_contents[i] == '6' || file_contents[i] == '7' || file_contents[i] == '8' || file_contents[i] == '9'){
+            if (isdigit(file_contents[i]) != 0){
                     char buff[1024];
                     bool decimal = false;
                     buff[0] = file_contents[i];
                     int j = 1;
                     int decimal_count = 0;
                     i++;
-                while (file_contents[i] == '0' || file_contents[i] == '1' || file_contents[i] == '2' || file_contents[i] == '3' || file_contents[i] == '4' || 
-                       file_contents[i] == '5' || file_contents[i] == '6' || file_contents[i] == '7' || file_contents[i] == '8' || file_contents[i] == '9' ||
-                       file_contents[i] == '.'){
+                while (isdigit(file_contents[i]) != 0 || file_contents[i] == '.'){
                     if (i >= len){
                         break;
                     }
