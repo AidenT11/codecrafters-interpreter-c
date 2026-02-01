@@ -193,6 +193,8 @@ int scan_file(const char *file_contents){
                     i++;
                 }
                 buff[j] = '\0';
+                i++;
+                j++;
                 float value = atof(buff);
                 if (decimal_count == 0){
                     fprintf(stdout, "NUMBER %s %.1f\n", buff, value);
