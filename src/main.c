@@ -211,7 +211,7 @@ int scan_file(const char *file_contents){
                 }
                 if (decimal == true){
                     int k = j - 1;
-                    while (file_contents[k] == '0'){
+                    while (buff[k] == '0'){
                         decimal_count--;
                         k--;
                     }
