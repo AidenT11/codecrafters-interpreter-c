@@ -192,10 +192,20 @@ int scan_file(const char *file_contents){
                     j++;
                     i++;
                 }
+                if (decimal == true){
+                    int k = j - 1;
+                    while (file_contents[k] != '.' && file_contents[i] != '1' && file_contents[i] != '2' && file_contents[i] != '3' && file_contents[i] != '4' && 
+                       file_contents[i] != '5' && file_contents[i] != '6' && file_contents[i] != '7' && file_contents[i] != '8' && file_contents[i] != '9'){
+                        decimal_count--;
+                    }
+                }
+                if (decimal_count == 0){
+                    decimal_count = 1;
+                }
                 buff[j] = '\0';
                 i--;
                 double value = atof(buff);
-                fprintf(stdout, "NUMBER %s %.*f\n", buff, decimal_count + 1, value);
+                fprintf(stdout, "NUMBER %s %.*f\n", buff, decimal_count, value);
                 continue;
             }
 
