@@ -170,6 +170,7 @@ int scan_file(const char *file_contents){
                     bool decimal = false;
                     int j = 1;
                     buff[0] = file_contents[i];
+                    i++
                 while (file_contents[i] == '0' || file_contents[i] == '1' || file_contents[i] == '2' || file_contents[i] == '3' || file_contents[i] == '4' || 
                        file_contents[i] == '5' || file_contents[i] == '6' || file_contents[i] == '7' || file_contents[i] == '8' || file_contents[i] == '9' ||
                        file_contents[i] == '.'){
