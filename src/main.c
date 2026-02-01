@@ -164,6 +164,38 @@ int scan_file(const char *file_contents){
                 continue;
             }
 
+            if (file_contents[i] == '0' || file_contents[i] == '1' || file_contents[i] == '2' || file_contents[i] == '3' || file_contents[i] == '4' || 
+                file_contents[i] == '5' || file_contents[i] == '6' || file_contents[i] == '7' || file_contents[i] == '8' || file_contents[i] == '9'){
+                    char buff[1024];
+                    bool decimal = false;
+                    int j = 1;
+                    buff[0] = file_contents[i];
+                while (file_contents[i] == '0' || file_contents[i] == '1' || file_contents[i] == '2' || file_contents[i] == '3' || file_contents[i] == '4' || 
+                       file_contents[i] == '5' || file_contents[i] == '6' || file_contents[i] == '7' || file_contents[i] == '8' || file_contents[i] == '9' ||
+                       file_contents[i] == '.'){
+                    if (i >= len){
+                        break;
+                    }
+                    if (file_contents[i] == '.'){
+                        if (decimal == true){
+                            buff[j] = '\0';
+                            float value = atof(buff);
+                            fprintf(stdout, "NUMBER %s %f\n", buff, value);
+                            break;
+                        } else {
+                            decimal = true;
+                        }
+                    }
+                    buff[j] = file_contents[i];
+                    j++;
+                    i++;
+                }
+                buff[j] = '\0';
+                float value = atof(buff);
+                fprintf(stdout, "NUMBER %s %f\n", buff, value);
+                continue;
+            }
+
             const Token *token = NULL;
             char temp[3] = {file_contents[i], '\0', '\0'};
 
