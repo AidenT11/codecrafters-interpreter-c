@@ -178,9 +178,6 @@ int scan_file(const char *file_contents){
                     if (i >= len){
                         break;
                     }
-                    if (decimal == true){
-                        decimal_count++;
-                    }
                     if (file_contents[i] == '.'){
                         if (decimal == true){
                             break;
@@ -188,13 +185,20 @@ int scan_file(const char *file_contents){
                             decimal = true;
                         }
                     }
+                    if (decimal == true && file_contents[i] != '.'){
+                        decimal_count++;
+                    }
                     buff[j] = file_contents[i];
                     j++;
                     i++;
                 }
                 buff[j] = '\0';
                 float value = atof(buff);
-                fprintf(stdout, "NUMBER %s %.1f\n", buff, value);
+                if (decimal_count == 0){
+                    fprintf(stdout, "NUMBER %s %.1f\n", buff, value);
+                } else {
+                    fprintf(stdout, "NUMBER %s %.*f\n", decimal_count, buff, value);
+                }
                 continue;
             }
 
