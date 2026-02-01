@@ -197,7 +197,7 @@ int scan_file(const char *file_contents){
                 }
                 buff[j] = '\0';
                 float value = atof(buff);
-                fprintf(stdout, "NUMBER %s %f\n", buff, value);
+                fprintf(stdout, "NUMBER %s %.f\n", buff, value);
                 continue;
             }
 
