@@ -171,7 +171,7 @@ int scan_file(const char *file_contents){
                 buff[0]= file_contents[i];
                 i++;
                 int j = 1;
-                while (isalpha(file_contents[i]) != 0 file_contents[i] = '_'){
+                while (isalpha(file_contents[i]) != 0 || file_contents[i] = '_'){
                     if (i >= len){
                         break;
                     }
