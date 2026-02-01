@@ -21,7 +21,15 @@ static Token tokens[] = {
     {">", "GREATER", "null"},    {">=", "GREATER_EQUAL", "null"},
     {"<", "LESS", "null"},       {"<=", "LESS_EQUAL", "null"},
     {"!", "BANG", "null"},       {"!=", "BANG_EQUAL", "null"},
-    {"*", "STAR", "null"},
+    {"*", "STAR", "null"},       {"and", "AND", "null"},
+    {"class", "CLASS", "null"},  {"else", "ELSE", "null"},
+    {"false", "FALSE", "null"},  {"for", "FOR", "null"},
+    {"fun", "FUN", "null"},      {"if", "IF", "null"},
+    {"nil", "NIL", "null"},      {"or", "OR", "null"},
+    {"print", "PRINT", "null"},  {"return", "RETURN", "null"},
+    {"super", "SUPER", "null"},  {"this", "THIS", "null"},
+    {"true", "TRUE", "null"},    {"var", "VAR", "null"},
+    {"while", "WHILE", "null"},
 };
 
 const Token *find_lexeme(const char *key);
@@ -115,6 +123,9 @@ int scan_file(const char *file_contents){
     size_t len = strlen(file_contents);
 
     for (size_t i = 0; i < len; i++){
+        const Token *token = NULL;
+        char temp[3] = {file_contents[i], '\0', '\0'};
+
         if (file_contents[i] != '\n'){
 
             if (file_contents[i] == '/' && file_contents[i + 1] == '/'){
@@ -180,7 +191,12 @@ int scan_file(const char *file_contents){
                 }
 
                 buff[j] = '\0';
-                fprintf(stdout, "IDENTIFIER %s null\n", buff);
+                token = find_lexeme(buff);
+                if (token != NULL){
+                    fprintf(stdout, "%s %s %s\n", token->token_name, token->key, token->value);
+                } else {
+                    fprintf(stdout, "IDENTIFIER %s null\n", buff);
+                }
                 i--;
                 continue;
             }
@@ -226,9 +242,6 @@ int scan_file(const char *file_contents){
                 i--;
                 continue;
             }
-
-            const Token *token = NULL;
-            char temp[3] = {file_contents[i], '\0', '\0'};
 
             if (i < len - 1 && 
                 (file_contents[i] == '=' || file_contents[i] == '!' || 
