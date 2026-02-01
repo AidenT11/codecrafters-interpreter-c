@@ -195,11 +195,7 @@ int scan_file(const char *file_contents){
                 buff[j] = '\0';
                 i--;
                 double value = atof(buff);
-                if (decimal_count == 0){
-                    fprintf(stdout, "NUMBER %s %.1f\n", buff, value);
-                } else {
-                    fprintf(stdout, "NUMBER %s %.10g\n", buff, value);
-                }
+                fprintf(stdout, "NUMBER %s %.10g\n", buff, value);
                 continue;
             }
 
