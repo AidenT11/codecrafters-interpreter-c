@@ -170,6 +170,7 @@ int scan_file(const char *file_contents){
                     bool decimal = false;
                     buff[0] = file_contents[i];
                     int j = 1;
+                    int decimal_count = 0;
                     i++;
                 while (file_contents[i] == '0' || file_contents[i] == '1' || file_contents[i] == '2' || file_contents[i] == '3' || file_contents[i] == '4' || 
                        file_contents[i] == '5' || file_contents[i] == '6' || file_contents[i] == '7' || file_contents[i] == '8' || file_contents[i] == '9' ||
@@ -177,11 +178,14 @@ int scan_file(const char *file_contents){
                     if (i >= len){
                         break;
                     }
+                    if (decimal == true){
+                        decimal_count++;
+                    }
                     if (file_contents[i] == '.'){
                         if (decimal == true){
                             buff[j] = '\0';
                             float value = atof(buff);
-                            fprintf(stdout, "NUMBER %s %f\n", buff, value);
+                            fprintf(stdout, "NUMBER %s %.f\n", buff, value);
                             break;
                         } else {
                             decimal = true;
