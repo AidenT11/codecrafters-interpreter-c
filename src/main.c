@@ -181,7 +181,7 @@ int scan_file(const char *file_contents){
                 }
 
                 buff[j] = '\0';
-                fprintf(stdout, "IDENTIFIER %s null", buff);
+                fprintf(stdout, "IDENTIFIER %s null\n", buff);
                 i--;
                 continue;
             }
