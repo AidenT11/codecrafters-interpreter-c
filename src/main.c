@@ -194,9 +194,10 @@ int scan_file(const char *file_contents){
                 }
                 if (decimal == true){
                     int k = j - 1;
-                    while (file_contents[k] != '.' && file_contents[i] != '1' && file_contents[i] != '2' && file_contents[i] != '3' && file_contents[i] != '4' && 
-                       file_contents[i] != '5' && file_contents[i] != '6' && file_contents[i] != '7' && file_contents[i] != '8' && file_contents[i] != '9'){
+                    while (file_contents[k] != '.' && file_contents[k] != '1' && file_contents[k] != '2' && file_contents[k] != '3' && file_contents[k] != '4' && 
+                       file_contents[k] != '5' && file_contents[k] != '6' && file_contents[k] != '7' && file_contents[k] != '8' && file_contents[k] != '9'){
                         decimal_count--;
+                        k--;
                     }
                 }
                 if (decimal_count == 0){
