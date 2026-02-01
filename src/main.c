@@ -162,7 +162,6 @@ int scan_file(const char *file_contents){
                 key[j+1] = '\"';
                 key[j+2] = '\0';
                 fprintf(stdout, "STRING %s %s\n", key, buff);
-                i--;
                 continue;
             }
 
