@@ -167,7 +167,7 @@ int scan_file(const char *file_contents){
 
             if (isalpha(file_contents[i]) != 0 || file_contents[i] == '_'){
                 char buff[1024];
-                buff[0]= file_contents[i];
+                buff[0] = file_contents[i];
                 i++;
                 int j = 1;
                 while (isalpha(file_contents[i]) != 0 || file_contents[i] == '_' || isdigit(file_contents[i]) != 0){
