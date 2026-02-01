@@ -166,12 +166,12 @@ int scan_file(const char *file_contents){
                 continue;
             }
 
-            if (isalpha(file_contents[i]) == 1){
+            if (isalpha(file_contents[i]) != 0){
                 char buff[1024];
                 buff[0]= file_contents[i];
                 i++;
                 int j = 1;
-                while (isalpha(file_contents[i]) == 1){
+                while (isalpha(file_contents[i]) != 0){
                     if (i >= len){
                         break;
                     }
