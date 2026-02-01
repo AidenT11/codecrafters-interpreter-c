@@ -117,14 +117,42 @@ const Token *find_lexeme(const char *key){
     return NULL;
 }
 
+void scan_string_literal(const char *file_contents, size_t *pos, size_t len, uint line_num, uint *return_val){
+    const uint buffer_len = 1024;
+    char buffer[buffer_len];
+    uint i = 0;
+    (*pos)++;
+
+    while (file_contents[*pos] != '\"'){
+        if (*pos >= len){
+            fprintf(stderr, "[line %d] Error: Unterminated string.\n", line_num);
+            *return_val = 65;
+            return;
+        }
+        if (i >= buffer_len - 1){
+            fprintf(stderr, "[line %d] Error: String too long.\n", line_num);
+            *return_val = 65;
+            return;
+        }
+        buffer[i] = file_contents[*pos];
+        i++;
+        (*pos)++;
+    }
+    
+    buffer[i] = '\0';
+    fprintf(stdout, "STRING \"%s\" %s\n", buffer, buffer);
+    return;
+}
+
 int scan_file(const char *file_contents){
     uint line_num = 1;
-    int ret = 0;
+    uint ret = 0;
+    const uint buffer_len = 1024;
     size_t len = strlen(file_contents);
 
     for (size_t i = 0; i < len; i++){
         const Token *token = NULL;
-        char temp[3] = {file_contents[i], '\0', '\0'};
+        char temp_string[3] = {file_contents[i], '\0', '\0'};
 
         if (file_contents[i] != '\n'){
 
@@ -141,7 +169,7 @@ int scan_file(const char *file_contents){
             }
 
             if (file_contents[i] == '\"'){
-                char buff[1024];
+                char buffer[buffer_len];
                 int j = 0;
                 i++;
 
@@ -151,12 +179,12 @@ int scan_file(const char *file_contents){
                         ret = 65;
                         break;
                     }
-                    if (j >= 1023){
+                    if (j >= buffer_len - 1){
                         fprintf(stderr, "[line %d] Error: String too long.\n", line_num);
                         ret = 65;
                         break;
                     }
-                    buff[j] = file_contents[i];
+                    buffer[j] = file_contents[i];
                     j++;
                     i++;
                 }
@@ -165,46 +193,46 @@ int scan_file(const char *file_contents){
                     continue;
                 }
                 
-                buff[j] = '\0';
+                buffer[j] = '\0';
 
                 char key[j+3];
                 key[0] = '\"';
-                strncpy(key + 1, buff, j);
+                strncpy(key + 1, buffer, j);
                 key[j+1] = '\"';
                 key[j+2] = '\0';
-                fprintf(stdout, "STRING %s %s\n", key, buff);
+                fprintf(stdout, "STRING %s %s\n", key, buffer);
                 continue;
             }
 
             if (isalpha(file_contents[i]) != 0 || file_contents[i] == '_'){
-                char buff[1024];
-                buff[0] = file_contents[i];
+                char buffer[buffer_len];
+                buffer[0] = file_contents[i];
                 i++;
                 int j = 1;
                 while (isalpha(file_contents[i]) != 0 || file_contents[i] == '_' || isdigit(file_contents[i]) != 0){
                     if (i >= len){
                         break;
                     }
-                    buff[j] = file_contents[i];
+                    buffer[j] = file_contents[i];
                     i++;
                     j++;
                 }
 
-                buff[j] = '\0';
-                token = find_lexeme(buff);
+                buffer[j] = '\0';
+                token = find_lexeme(buffer);
                 if (token != NULL){
                     fprintf(stdout, "%s %s %s\n", token->token_name, token->key, token->value);
                 } else {
-                    fprintf(stdout, "IDENTIFIER %s null\n", buff);
+                    fprintf(stdout, "IDENTIFIER %s null\n", buffer);
                 }
                 i--;
                 continue;
             }
 
             if (isdigit(file_contents[i]) != 0){
-                    char buff[1024];
+                    char buffer[buffer_len];
                     bool decimal = false;
-                    buff[0] = file_contents[i];
+                    buffer[0] = file_contents[i];
                     int j = 1;
                     int decimal_count = 0;
                     i++;
@@ -222,13 +250,13 @@ int scan_file(const char *file_contents){
                     if (decimal == true && file_contents[i] != '.'){
                         decimal_count++;
                     }
-                    buff[j] = file_contents[i];
+                    buffer[j] = file_contents[i];
                     j++;
                     i++;
                 }
                 if (decimal == true){
                     int k = j - 1;
-                    while (buff[k] == '0'){
+                    while (buffer[k] == '0'){
                         decimal_count--;
                         k--;
                     }
@@ -236,9 +264,9 @@ int scan_file(const char *file_contents){
                 if (decimal_count == 0){
                     decimal_count = 1;
                 }
-                buff[j] = '\0';
-                double value = atof(buff);
-                fprintf(stdout, "NUMBER %s %.*f\n", buff, decimal_count, value);
+                buffer[j] = '\0';
+                double value = atof(buffer);
+                fprintf(stdout, "NUMBER %s %.*f\n", buffer, decimal_count, value);
                 i--;
                 continue;
             }
@@ -247,17 +275,17 @@ int scan_file(const char *file_contents){
                 (file_contents[i] == '=' || file_contents[i] == '!' || 
                  file_contents[i] == '>' || file_contents[i] == '<')){
                 
-                temp[1] = file_contents[i + 1];
-                token = find_lexeme(temp);
+                temp_string[1] = file_contents[i + 1];
+                token = find_lexeme(temp_string);
 
                 if (token != NULL) {
                     i++;
                 } else {
-                    temp[1] = '\0';
-                    token = find_lexeme(temp);
+                    temp_string[1] = '\0';
+                    token = find_lexeme(temp_string);
                 }    
             } else {
-                token = find_lexeme(temp);
+                token = find_lexeme(temp_string);
             }
 
             if (token != NULL){
