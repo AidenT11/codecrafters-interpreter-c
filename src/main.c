@@ -159,7 +159,7 @@ void scan_identifier(const char *file_contents, size_t *pos, size_t len){
     }
 
     buffer[i] = '\0';
-    Token *temp_token = find_lexeme(buffer);
+    const Token *temp_token = find_lexeme(buffer);
     if (temp_token != NULL){
         fprintf(stdout, "%s %s %s\n", temp_token->token_name, temp_token->key, temp_token->value);
     } else {
@@ -221,7 +221,6 @@ int scan_file(const char *file_contents){
         char temp_string[3] = {file_contents[i], '\0', '\0'};
 
         if (file_contents[i] != '\n'){
-
             if (file_contents[i] == '/' && file_contents[i + 1] == '/'){
                 while (i < len && file_contents[i] != '\n'){
                     i++;
