@@ -141,7 +141,73 @@ void scan_string_literal(const char *file_contents, size_t *pos, size_t len, uin
     
     buffer[i] = '\0';
     fprintf(stdout, "STRING \"%s\" %s\n", buffer, buffer);
-    return;
+}
+
+void scan_identifier(const char *file_contents, size_t *pos, size_t len){
+    const uint buffer_len = 1024;
+    char buffer[buffer_len];
+    uint i = 0;
+    (*pos)++;
+
+    while (isalpha(file_contents[*pos]) != 0 || file_contents[*pos] == '_' || isdigit(file_contents[*pos]) != 0){
+        if (*pos >= len){
+            break;
+        }
+        buffer[i] = file_contents[*pos];
+        (*pos)++;
+        i++;
+    }
+
+    buffer[i] = '\0';
+    Token *temp_token = find_lexeme(buffer);
+    if (temp_token != NULL){
+        fprintf(stdout, "%s %s %s\n", temp_token->token_name, temp_token->key, temp_token->value);
+    } else {
+        fprintf(stdout, "IDENTIFIER %s null\n", buffer);
+    }
+    (*pos)--;
+}
+
+void scan_number_literal(const char *file_contents, size_t *pos, size_t len){
+    const uint buffer_len = 1024;
+    char buffer[buffer_len];
+    uint i = 0;
+    bool decimal = false;
+    uint decimal_count = 0;
+    (*pos)++;
+
+    while (isdigit(file_contents[*pos]) != 0 || file_contents[*pos] == '.'){
+        if (i >= len){
+            break;
+        }
+        if (file_contents[*pos] == '.'){
+            if (decimal == true){
+                break;
+            } else {
+                decimal = true;
+            }
+        }
+        if (decimal == true && file_contents[*pos] != '.'){
+            decimal_count++;
+        }
+        buffer[i] = file_contents[*pos];
+        i++;
+        (*pos)++;
+    }
+    if (decimal == true){
+        int k = i - 1;
+        while (buffer[k] == '0'){
+            decimal_count--;
+            k--;
+        }
+    }
+    if (decimal_count == 0){
+        decimal_count = 1;
+    }
+    buffer[i] = '\0';
+    double value = atof(buffer);
+    fprintf(stdout, "NUMBER %s %.*f\n", buffer, decimal_count, value);
+    (*pos)--;
 }
 
 int scan_file(const char *file_contents){
@@ -169,105 +235,17 @@ int scan_file(const char *file_contents){
             }
 
             if (file_contents[i] == '\"'){
-                char buffer[buffer_len];
-                int j = 0;
-                i++;
-
-                while (file_contents[i] != '\"'){
-                    if (i >= len){
-                        fprintf(stderr, "[line %d] Error: Unterminated string.\n", line_num);
-                        ret = 65;
-                        break;
-                    }
-                    if (j >= buffer_len - 1){
-                        fprintf(stderr, "[line %d] Error: String too long.\n", line_num);
-                        ret = 65;
-                        break;
-                    }
-                    buffer[j] = file_contents[i];
-                    j++;
-                    i++;
-                }
-
-                if (i >= len){
-                    continue;
-                }
-                
-                buffer[j] = '\0';
-
-                char key[j+3];
-                key[0] = '\"';
-                strncpy(key + 1, buffer, j);
-                key[j+1] = '\"';
-                key[j+2] = '\0';
-                fprintf(stdout, "STRING %s %s\n", key, buffer);
+                scan_string_literal(file_contents, &i, len, line_num, &ret);
                 continue;
             }
 
             if (isalpha(file_contents[i]) != 0 || file_contents[i] == '_'){
-                char buffer[buffer_len];
-                buffer[0] = file_contents[i];
-                i++;
-                int j = 1;
-                while (isalpha(file_contents[i]) != 0 || file_contents[i] == '_' || isdigit(file_contents[i]) != 0){
-                    if (i >= len){
-                        break;
-                    }
-                    buffer[j] = file_contents[i];
-                    i++;
-                    j++;
-                }
-
-                buffer[j] = '\0';
-                token = find_lexeme(buffer);
-                if (token != NULL){
-                    fprintf(stdout, "%s %s %s\n", token->token_name, token->key, token->value);
-                } else {
-                    fprintf(stdout, "IDENTIFIER %s null\n", buffer);
-                }
-                i--;
+                scan_identifier(file_contents, &i, len);
                 continue;
             }
 
             if (isdigit(file_contents[i]) != 0){
-                    char buffer[buffer_len];
-                    bool decimal = false;
-                    buffer[0] = file_contents[i];
-                    int j = 1;
-                    int decimal_count = 0;
-                    i++;
-                while (isdigit(file_contents[i]) != 0 || file_contents[i] == '.'){
-                    if (i >= len){
-                        break;
-                    }
-                    if (file_contents[i] == '.'){
-                        if (decimal == true){
-                            break;
-                        } else {
-                            decimal = true;
-                        }
-                    }
-                    if (decimal == true && file_contents[i] != '.'){
-                        decimal_count++;
-                    }
-                    buffer[j] = file_contents[i];
-                    j++;
-                    i++;
-                }
-                if (decimal == true){
-                    int k = j - 1;
-                    while (buffer[k] == '0'){
-                        decimal_count--;
-                        k--;
-                    }
-                }
-                if (decimal_count == 0){
-                    decimal_count = 1;
-                }
-                buffer[j] = '\0';
-                double value = atof(buffer);
-                fprintf(stdout, "NUMBER %s %.*f\n", buffer, decimal_count, value);
-                i--;
+                scan_number_literal(file_contents, &i, len);
                 continue;
             }
 
