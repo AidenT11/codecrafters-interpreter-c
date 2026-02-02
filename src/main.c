@@ -147,7 +147,6 @@ void scan_identifier(const char *file_contents, size_t *pos, size_t len){
     const uint buffer_len = 1024;
     char buffer[buffer_len];
     uint i = 0;
-    (*pos)++;
 
     while (isalpha(file_contents[*pos]) != 0 || file_contents[*pos] == '_' || isdigit(file_contents[*pos]) != 0){
         if (*pos >= len){
@@ -174,8 +173,7 @@ void scan_number_literal(const char *file_contents, size_t *pos, size_t len){
     uint i = 0;
     bool decimal = false;
     uint decimal_count = 0;
-    (*pos)++;
-
+    
     while (isdigit(file_contents[*pos]) != 0 || file_contents[*pos] == '.'){
         if (i >= len){
             break;
