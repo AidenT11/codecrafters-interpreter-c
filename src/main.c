@@ -136,7 +136,7 @@ Token *find_lexeme(const char *key){
     return NULL;
 }
 
-void scan_string_literal(const char *file_contents, size_t *pos, size_t len, uint line_num, uint *return_val){
+void scan_string_literal(const char *file_contents, Token_Array *token_array, size_t *pos, size_t len, uint line_num, uint *return_val){
     const uint buffer_len = 1024;
     char buffer[buffer_len];
     uint i = 0;
@@ -159,10 +159,19 @@ void scan_string_literal(const char *file_contents, size_t *pos, size_t len, uin
     }
     
     buffer[i] = '\0';
-    fprintf(stdout, "STRING \"%s\" %s\n", buffer, buffer);
+
+    Token token;
+    token.token_name = "STRING";
+    token.value = buffer;
+
+    char temp_key[strlen(buffer) + 2];
+    snprintf(temp_key, strlen(buffer) + 2, "\"%s\"", buffer);
+    token.key = temp_key;
+    add_token_array(token_array, token);
+    //fprintf(stdout, "STRING \"%s\" %s\n", buffer, buffer);
 }
 
-void scan_identifier(const char *file_contents, size_t *pos, size_t len){
+void scan_identifier(const char *file_contents, Token_Array *token_array, size_t *pos, size_t len){
     const uint buffer_len = 1024;
     char buffer[buffer_len];
     uint i = 0;
@@ -177,16 +186,21 @@ void scan_identifier(const char *file_contents, size_t *pos, size_t len){
     }
 
     buffer[i] = '\0';
-    const Token *temp_token = find_lexeme(buffer);
+    Token *temp_token = find_lexeme(buffer);
     if (temp_token != NULL){
-        fprintf(stdout, "%s %s %s\n", temp_token->token_name, temp_token->key, temp_token->value);
+        add_token_array(token_array, *temp_token);
+        //fprintf(stdout, "%s %s %s\n", temp_token->token_name, temp_token->key, temp_token->value);
     } else {
-        fprintf(stdout, "IDENTIFIER %s null\n", buffer);
+        temp_token -> token_name = "IDENTIFIER";
+        temp_token -> key = buffer;
+        temp_token -> value = "null";
+        add_token_array(token_array, *temp_token);
+        //fprintf(stdout, "IDENTIFIER %s null\n", buffer);
     }
     (*pos)--;
 }
 
-void scan_number_literal(const char *file_contents, size_t *pos, size_t len){
+void scan_number_literal(const char *file_contents, Token_Array *token_array, size_t *pos, size_t len){
     const uint buffer_len = 1024;
     char buffer[buffer_len];
     uint i = 0;
@@ -227,7 +241,14 @@ void scan_number_literal(const char *file_contents, size_t *pos, size_t len){
     }
     buffer[i] = '\0';
     double value = atof(buffer);
-    fprintf(stdout, "NUMBER %s %.*f\n", buffer, decimal_count, value);
+    Token token;
+    token.token_name = "NUMBER";
+    token.key = buffer;
+    char temp_val[strlen(buffer)];
+    snprintf(temp_val, strlen(buffer), "%.*f", decimal_count, value);
+    token.value = temp_val;
+    add_token_array(token_array, token);
+    //fprintf(stdout, "NUMBER %s %.*f\n", buffer, decimal_count, value);
     (*pos)--;
 }
 
@@ -255,17 +276,17 @@ int scan_file(const char *file_contents, Token_Array *token_array){
             }
 
             if (file_contents[i] == '\"'){
-                scan_string_literal(file_contents, &i, len, line_num, &ret);
+                scan_string_literal(file_contents, token_array, &i, len, line_num, &ret);
                 continue;
             }
 
             if (isalpha(file_contents[i]) != 0 || file_contents[i] == '_'){
-                scan_identifier(file_contents, &i, len);
+                scan_identifier(file_contents, token_array, &i, len);
                 continue;
             }
 
             if (isdigit(file_contents[i]) != 0){
-                scan_number_literal(file_contents, &i, len);
+                scan_number_literal(file_contents, token_array, &i, len);
                 continue;
             }
 
