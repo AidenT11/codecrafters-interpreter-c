@@ -41,6 +41,10 @@ static Token tokens[] = {
 Token *find_lexeme(const char *key);
 int scan_file(const char *file_contents, Token_Array *token_array);
 
+Token_Array* innit_token_array();
+void add_token_array(Token_Array *token_array, Token token);
+void free_token_array(Token_Array *token_array); 
+
 int main(int argc, char *argv[]) {
     // Disable output buffering
     setbuf(stdout, NULL);
@@ -71,6 +75,7 @@ int main(int argc, char *argv[]) {
                 fprintf(stdout, "%s %s %s", token_array -> tokens[i].token_name, token_array -> tokens[i].key,
                     token_array -> tokens[i].value);
             }
+            free_token_array(token_array);
         }
         fprintf(stdout, "EOF  null\n");
 
