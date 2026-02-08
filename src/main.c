@@ -161,12 +161,14 @@ void scan_string_literal(const char *file_contents, Token_Array *token_array, si
     buffer[i] = '\0';
 
     Token token;
-    token.token_name = "STRING";
-    token.value = buffer;
+    token.token_name = strdup("STRING");
+    token.value = strdup(buffer);
 
-    char temp_key[strlen(buffer) + 3];
-    snprintf(temp_key, strlen(buffer) + 3, "\"%s\"", buffer);
+    size_t key_len = strlen(buffer) + 3;
+    char *temp_key = malloc(key_len);
+    snprintf(temp_key, key_len, "\"%s\"", buffer);
     token.key = temp_key;
+    
     add_token_array(token_array, token);
     //fprintf(stdout, "STRING \"%s\" %s\n", buffer, buffer);
 }
