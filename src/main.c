@@ -72,7 +72,7 @@ int main(int argc, char *argv[]) {
             // exit(1);
             error_val = scan_file(file_contents, token_array);
             for (int i = 0; i < token_array -> count; i++){
-                fprintf(stdout, "%s %s %s", token_array -> tokens[i].token_name, token_array -> tokens[i].key,
+                fprintf(stdout, "%s %s %s\n", token_array -> tokens[i].token_name, token_array -> tokens[i].key,
                     token_array -> tokens[i].value);
             }
             free_token_array(token_array);
