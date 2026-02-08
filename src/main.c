@@ -170,6 +170,8 @@ void scan_string_literal(const char *file_contents, Token_Array *token_array, si
     token.key = temp_key;
 
     add_token_array(token_array, token);
+
+    free(temp_key);
     //fprintf(stdout, "STRING \"%s\" %s\n", buffer, buffer);
 }
 
@@ -198,6 +200,7 @@ void scan_identifier(const char *file_contents, Token_Array *token_array, size_t
         token.key = buffer;
         token.value = "null";
         add_token_array(token_array, token);
+        free(token);
         //fprintf(stdout, "IDENTIFIER %s null\n", buffer);
     }
     (*pos)--;
@@ -258,6 +261,7 @@ void scan_number_literal(const char *file_contents, Token_Array *token_array, si
     add_token_array(token_array, token);
     //fprintf(stdout, "NUMBER %s %.*f\n", buffer, decimal_count, value);
     (*pos)--;
+    free(temp_value);
 }
 
 int scan_file(const char *file_contents, Token_Array *token_array){
