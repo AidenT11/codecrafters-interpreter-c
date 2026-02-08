@@ -249,7 +249,7 @@ void scan_number_literal(const char *file_contents, Token_Array *token_array, si
     token.token_name = strdup("NUMBER");
     token.key = strdup(buffer);
 
-    size_t value_len = strlen(buffer) + decimal_count + 1;
+    uint value_len = snprintf(NULL, 0, "%.*f", decimal_count, value) + 1;
     char *temp_value = malloc(value_len);
     snprintf(temp_value, value_len, "%.*f", decimal_count, value);
     token.value = temp_value;
