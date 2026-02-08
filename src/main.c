@@ -160,18 +160,19 @@ void scan_string_literal(const char *file_contents, Token_Array *token_array, si
     
     buffer[i] = '\0';
 
-    Token token;
-    token.token_name = strdup("STRING");
-    token.value = strdup(buffer);
+    Token *token = malloc(sizeof(Token));
+    token -> token_name = strdup("STRING");
+    token -> value = strdup(buffer);
 
     size_t key_len = strlen(buffer) + 3;
     char *temp_key = malloc(key_len);
     snprintf(temp_key, key_len, "\"%s\"", buffer);
-    token.key = temp_key;
+    token -> key = temp_key;
 
-    add_token_array(token_array, token);
+    add_token_array(token_array, *token);
 
     free(temp_key);
+    free(token);
     //fprintf(stdout, "STRING \"%s\" %s\n", buffer, buffer);
 }
 
@@ -249,19 +250,20 @@ void scan_number_literal(const char *file_contents, Token_Array *token_array, si
 
     double value = atof(buffer);
 
-    Token token;
-    token.token_name = strdup("NUMBER");
-    token.key = strdup(buffer);
+    Token *token = malloc(sizeof(Token));
+    token -> token_name = strdup("NUMBER");
+    token -> key = strdup(buffer);
 
     uint value_len = snprintf(NULL, 0, "%.*f", decimal_count, value) + 1;
     char *temp_value = malloc(value_len);
     snprintf(temp_value, value_len, "%.*f", decimal_count, value);
-    token.value = temp_value;
+    token -> value = temp_value;
 
-    add_token_array(token_array, token);
+    add_token_array(token_array, *token);
     //fprintf(stdout, "NUMBER %s %.*f\n", buffer, decimal_count, value);
     (*pos)--;
     free(temp_value);
+    free(token);
 }
 
 int scan_file(const char *file_contents, Token_Array *token_array){
