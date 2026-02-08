@@ -193,10 +193,11 @@ void scan_identifier(const char *file_contents, Token_Array *token_array, size_t
         add_token_array(token_array, *temp_token);
         //fprintf(stdout, "%s %s %s\n", temp_token->token_name, temp_token->key, temp_token->value);
     } else {
-        temp_token -> token_name = "IDENTIFIER";
-        temp_token -> key = buffer;
-        temp_token -> value = "null";
-        add_token_array(token_array, *temp_token);
+        Token token;
+        token.token_name = "IDENTIFIER";
+        token.key = buffer;
+        token.value = "null";
+        add_token_array(token_array, token);
         //fprintf(stdout, "IDENTIFIER %s null\n", buffer);
     }
     (*pos)--;
