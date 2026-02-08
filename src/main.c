@@ -11,6 +11,12 @@ typedef struct {
     const char *value;
 } Token;
 
+typedef struct {
+    Token *tokens;
+    size_t count;
+    size_t size;
+} Token_Array;
+
 static Token tokens[] = {
     {"(", "LEFT_PAREN", "null"}, {")", "RIGHT_PAREN", "null"},
     {"{", "LEFT_BRACE", "null"}, {"}", "RIGHT_BRACE", "null"},
@@ -32,8 +38,8 @@ static Token tokens[] = {
     {"while", "WHILE", "null"},
 };
 
-const Token *find_lexeme(const char *key);
-int scan_file(const char *file_contents);
+Token *find_lexeme(const char *key);
+int scan_file(const char *file_contents, Token_Array *token_array);
 
 int main(int argc, char *argv[]) {
     // Disable output buffering
@@ -47,6 +53,8 @@ int main(int argc, char *argv[]) {
 
     const char *command = argv[1];
 
+    Token_Array *token_array = innit_token_array();
+
     if (strcmp(command, "tokenize") == 0) {
         // You can use print statements as follows for debugging, they'll be visible when running tests.
         fprintf(stderr, "Logs from your program will appear here!\n");
@@ -58,7 +66,11 @@ int main(int argc, char *argv[]) {
         if (strlen(file_contents) > 0) {
             // fprintf(stderr, "Scanner not implemented\n");
             // exit(1);
-            error_val = scan_file(file_contents);
+            error_val = scan_file(file_contents, token_array);
+            for (int i = 0; i < token_array -> count; i++){
+                fprintf(stdout, "%s %s %s", token_array -> tokens[i].token_name, token_array -> tokens[i].key,
+                    token_array -> tokens[i].value);
+            }
         }
         fprintf(stdout, "EOF  null\n");
 
@@ -67,6 +79,8 @@ int main(int argc, char *argv[]) {
         if (error_val == 65){
             return 65;
         }
+    } else if (strcmp(command, "parse") == 0){
+        //Implement parsing
 
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
@@ -108,7 +122,7 @@ char *read_file_contents(const char *filename) {
     return file_contents;
 }
 
-const Token *find_lexeme(const char *key){
+Token *find_lexeme(const char *key){
     for (int i = 0; i < sizeof(tokens) / sizeof(Token); i++){
         if (strcmp(tokens[i].key, key) == 0){
             return &tokens[i];
@@ -173,7 +187,7 @@ void scan_number_literal(const char *file_contents, size_t *pos, size_t len){
     uint i = 0;
     bool decimal = false;
     uint decimal_count = 0;
-    
+
     while (isdigit(file_contents[*pos]) != 0 || file_contents[*pos] == '.'){
         if (i >= len){
             break;
@@ -192,6 +206,10 @@ void scan_number_literal(const char *file_contents, size_t *pos, size_t len){
         i++;
         (*pos)++;
     }
+    if (file_contents[(*pos) - 1] == '.'){
+        i--;
+        decimal = false;
+    }
     if (decimal == true){
         int k = i - 1;
         while (buffer[k] == '0'){
@@ -208,14 +226,14 @@ void scan_number_literal(const char *file_contents, size_t *pos, size_t len){
     (*pos)--;
 }
 
-int scan_file(const char *file_contents){
+int scan_file(const char *file_contents, Token_Array *token_array){
     uint line_num = 1;
     uint ret = 0;
     const uint buffer_len = 1024;
     size_t len = strlen(file_contents);
 
     for (size_t i = 0; i < len; i++){
-        const Token *token = NULL;
+        Token *token = NULL;
         char temp_string[3] = {file_contents[i], '\0', '\0'};
 
         if (file_contents[i] != '\n'){
@@ -264,7 +282,8 @@ int scan_file(const char *file_contents){
             }
 
             if (token != NULL){
-                fprintf(stdout, "%s %s %s\n", token->token_name, token->key, token->value);
+                add_token_array(token_array, *token);
+                //fprintf(stdout, "%s %s %s\n", token->token_name, token->key, token->value);
             } else {
                 fprintf(stderr, "[line %d] Error: Unexpected character: %c\n", line_num, file_contents[i]);
                 ret = 65;
@@ -274,4 +293,42 @@ int scan_file(const char *file_contents){
         }
     }
     return ret;
-}       
+}
+
+Token_Array* innit_token_array(){
+    Token_Array *arr = malloc(sizeof(Token_Array));
+    if (!arr) return NULL;
+
+    arr -> size = 32;
+    arr -> count = 0;
+    arr -> tokens = malloc(sizeof(Token) * arr->size);
+
+    if (!arr -> tokens) {
+        free(arr);
+        return NULL;
+    }
+
+    return arr;
+}
+
+void add_token_array(Token_Array *token_array, Token token){
+    if (token_array -> count == token_array -> size){
+        token_array -> size *= 2;
+        Token *temp_arr = realloc(token_array -> tokens, sizeof(Token) * token_array -> size);
+
+        if (!temp_arr){
+            fprintf(stderr, "Could not realloc token array");
+            return;
+        }
+
+        token_array -> tokens = temp_arr;
+    }
+
+    token_array -> tokens[token_array -> count] = token;
+    token_array -> count++;
+}
+
+void free_token_array(Token_Array *token_array){
+    free(token_array -> tokens);
+    free(token_array);
+}
