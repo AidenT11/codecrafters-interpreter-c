@@ -86,7 +86,7 @@ int main(int argc, char *argv[]) {
         }
     } else if (strcmp(command, "parse") == 0){
         //Implement parsing
-        fprintf(stdout, "parsing");
+        fprintf(stdout, "%d", token_array -> count);
         for (int i = 0; i < token_array -> count; i++){
             if (strcmp(token_array -> tokens[i].token_name, "TRUE") == 0 || strcmp(token_array -> tokens[i].token_name, "FALSE") == 0 || 
                 strcmp(token_array -> tokens[i].token_name, "NIL") == 0){
