@@ -58,19 +58,16 @@ int main(int argc, char *argv[]) {
     const char *command = argv[1];
 
     Token_Array *token_array = innit_token_array();
+    char *file_contents = read_file_contents(argv[2]);
+    int error_val = scan_file(file_contents, token_array);
 
     if (strcmp(command, "tokenize") == 0) {
         // You can use print statements as follows for debugging, they'll be visible when running tests.
         fprintf(stderr, "Logs from your program will appear here!\n");
-        
-        char *file_contents = read_file_contents(argv[2]);
-
-        int error_val = 0;
 
         if (strlen(file_contents) > 0) {
             // fprintf(stderr, "Scanner not implemented\n");
             // exit(1);
-            error_val = scan_file(file_contents, token_array);
             for (int i = 0; i < token_array -> count; i++){
                 fprintf(stdout, "%s %s %s\n", token_array -> tokens[i].token_name, token_array -> tokens[i].key,
                     token_array -> tokens[i].value);
@@ -86,7 +83,6 @@ int main(int argc, char *argv[]) {
         }
     } else if (strcmp(command, "parse") == 0){
         //Implement parsing
-        fprintf(stdout, "%d", token_array -> count);
         for (int i = 0; i < token_array -> count; i++){
             if (strcmp(token_array -> tokens[i].token_name, "TRUE") == 0 || strcmp(token_array -> tokens[i].token_name, "FALSE") == 0 || 
                 strcmp(token_array -> tokens[i].token_name, "NIL") == 0){
