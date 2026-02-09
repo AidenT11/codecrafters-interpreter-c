@@ -87,6 +87,8 @@ int main(int argc, char *argv[]) {
             if (strcmp(token_array -> tokens[i].token_name, "TRUE") == 0 || strcmp(token_array -> tokens[i].token_name, "FALSE") == 0 || 
                 strcmp(token_array -> tokens[i].token_name, "NIL") == 0){
                 fprintf(stdout, "%s", token_array -> tokens[i].key);
+            } else if (strcmp(token_array -> tokens[i].token_name, "NUMBER") == 0){
+                fprintf(stdout, "%s", token_array -> tokens[i].value);
             }
         }
     } else {
