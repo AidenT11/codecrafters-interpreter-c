@@ -86,7 +86,15 @@ int main(int argc, char *argv[]) {
         }
     } else if (strcmp(command, "parse") == 0){
         //Implement parsing
-
+        for (int i = 0; i < token_array -> count; i++){
+            if (strcmp(token_array -> tokens[i].token_name, "TRUE") == 0){
+                fprintf(stdout, "%s", token_array -> tokens[i].key);
+            } else if (strcmp(token_array -> tokens[i].token_name, "FALSE") == 0){
+                fprintf(stdout, "%s", token_array -> tokens[i].key);
+            } else if (strcmp(token_array -> tokens[i].token_name, "NIL") == 0){
+                fprintf(stdout, "%s", token_array -> tokens[i].key);
+            }
+        }
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
         return 1;
