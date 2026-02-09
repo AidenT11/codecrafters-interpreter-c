@@ -87,11 +87,10 @@ int main(int argc, char *argv[]) {
     } else if (strcmp(command, "parse") == 0){
         //Implement parsing
         for (int i = 0; i < token_array -> count; i++){
+            fprintf(stdout, "%s", token_array -> tokens[i].token_name);
             if (strcmp(token_array -> tokens[i].token_name, "TRUE") == 0 || strcmp(token_array -> tokens[i].token_name, "FALSE") == 0 || 
                 strcmp(token_array -> tokens[i].token_name, "NIL") == 0){
-                fprintf(stdout, "blank");
-            } else {
-                fprintf(stdout, "mild issue");
+                fprintf(stdout, "%s", token_array -> tokens[i].key);
             }
         }
     } else {
