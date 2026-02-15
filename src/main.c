@@ -99,7 +99,14 @@ int main(int argc, char *argv[]) {
             Expr* expression = primary(token, &i);
             if (expression -> type == Literal){
                 fprintf(stdout, "%s\n", expression -> parts.left);
-            }   
+            } else if (expression -> type == Grouping){
+                if (strcmp(expression -> parts.operator.token_name, "TRUE") == 0 || strcmp(expression -> parts.operator.token_name, "FALSE") == 0 || 
+                    strcmp(expression -> parts.operator.token_name, "NIL") == 0){
+                    fprintf(stdout, "%s %s %s\n", expression -> parts.left, expression -> parts.operator.key, expression -> parts.right);
+                } else if (strcmp(expression -> parts.operator.token_name, "NUMBER") == 0 || strcmp(expression -> parts.operator.token_name, "STRING") == 0){
+                    fprintf(stdout, "%s %s %s\n", expression -> parts.left, expression -> parts.operator.value, expression -> parts.right);
+                }
+            }
         }
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
@@ -394,6 +401,18 @@ Expr* primary(Token token, int *i){
         Expr *expression = malloc(sizeof(Expr));
         expression -> parts.left = token.value;
         expression -> type = Literal;
+        return expression;
+    }
+
+    if (strcmp(token.token_name, "LEFT_PAREN") == 0){
+        (*i)++;
+        Expr *expression = malloc(sizeof(Expr));
+        expression -> type = Grouping;
+        expression -> parts.left = "(group";
+        expression -> parts.operator = token;
+        expression -> parts.right = ")";
+
+
         return expression;
     }
 }
