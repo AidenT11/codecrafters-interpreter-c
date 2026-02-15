@@ -405,7 +405,7 @@ Expr* primary(Token token, int *i){
     }
 
     if (strcmp(token.token_name, "LEFT_PAREN") == 0){
-        (*i)++;
+        (*i)+= 2;
         Expr *expression = malloc(sizeof(Expr));
         expression -> type = Grouping;
         expression -> parts.left = "(group";
