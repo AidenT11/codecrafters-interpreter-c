@@ -17,6 +17,15 @@ typedef struct {
     size_t size;
 } Token_Array;
 
+typedef struct {
+    enum { Literal, Grouping } type;
+    union {
+        char *left;
+        Token operator;
+        char *right;
+    } parts;
+} Expr;
+
 static Token tokens[] = {
     {"(", "LEFT_PAREN", "null"}, {")", "RIGHT_PAREN", "null"},
     {"{", "LEFT_BRACE", "null"}, {"}", "RIGHT_BRACE", "null"},
@@ -84,12 +93,11 @@ int main(int argc, char *argv[]) {
     } else if (strcmp(command, "parse") == 0){
         //Implement parsing
         for (int i = 0; i < token_array -> count; i++){
-            if (strcmp(token_array -> tokens[i].token_name, "TRUE") == 0 || strcmp(token_array -> tokens[i].token_name, "FALSE") == 0 || 
-                strcmp(token_array -> tokens[i].token_name, "NIL") == 0){
-                fprintf(stdout, "%s", token_array -> tokens[i].key);
-            } else if (strcmp(token_array -> tokens[i].token_name, "NUMBER") == 0 || strcmp(token_array -> tokens[i].token_name, "STRING") == 0){
-                fprintf(stdout, "%s", token_array -> tokens[i].value);
-            }
+            Token token = token_array -> tokens[i];
+            Expr* expression = primary(token, &i);
+            if (expression -> type == Literal){
+                fprintf(stdout, "%s\n", expression -> parts.left);
+            }   
         }
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
@@ -369,4 +377,21 @@ void add_token_array(Token_Array *token_array, Token token){
 void free_token_array(Token_Array *token_array){
     free(token_array -> tokens);
     free(token_array);
+}
+
+Expr* primary(Token token, int *i){
+    if (strcmp(token.token_name, "TRUE") == 0 || strcmp(token.token_name, "FALSE") == 0 || 
+        strcmp(token.token_name, "NIL") == 0){
+        Expr *expression = malloc(sizeof(Expr));
+        expression -> parts.left = token.key;
+        expression -> type = Literal;
+        return expression;
+    }
+
+    if (strcmp(token.token_name, "NUMBER") == 0 || strcmp(token.token_name, "STRING") == 0){
+        Expr *expression = malloc(sizeof(Expr));
+        expression -> parts.left = token.value;
+        expression -> type = Literal;
+        return expression;
+    }
 }
