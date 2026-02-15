@@ -20,9 +20,9 @@ typedef struct {
 typedef struct {
     enum { Literal, Grouping } type;
     union {
-        char *left;
+        const char *left;
         Token operator;
-        char *right;
+        const char *right;
     } parts;
 } Expr;
 
