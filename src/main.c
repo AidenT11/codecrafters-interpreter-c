@@ -54,6 +54,8 @@ Token_Array* innit_token_array();
 void add_token_array(Token_Array *token_array, Token token);
 void free_token_array(Token_Array *token_array); 
 
+Expr* primary(Token token, int *i);
+
 int main(int argc, char *argv[]) {
     // Disable output buffering
     setbuf(stdout, NULL);
