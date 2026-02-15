@@ -97,6 +97,10 @@ int main(int argc, char *argv[]) {
         for (int i = 0; i < token_array -> count; i++){
             Token token = token_array -> tokens[i];
             Expr* expression = primary(token, &i);
+            if (expression == NULL){
+                continue;
+            }
+            
             if (expression -> type == Literal){
                 fprintf(stdout, "%s\n", expression -> parts.left);
             } else if (expression -> type == Grouping){
@@ -415,4 +419,6 @@ Expr* primary(Token token, int *i){
 
         return expression;
     }
+
+    return NULL;
 }
