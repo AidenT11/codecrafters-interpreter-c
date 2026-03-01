@@ -87,10 +87,8 @@ int main(int argc, char *argv[]) {
         // You can use print statements as follows for debugging, they'll be visible when running tests.
         fprintf(stderr, "Logs from your program will appear here!\n");
 
-        if (strlen(source) > 0) {
-            tokenise(source);
-        }
-
+        tokenise(source);        
+        
     } else if (strcmp(command, "parse") == 0){
         //Implement parsing
     } else {
