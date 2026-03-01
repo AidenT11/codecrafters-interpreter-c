@@ -8,7 +8,7 @@
 void tokenise(const char* source){
     init_scanner(source);
     
-    error_occured = false;
+    bool error_occured = false;
 
     for (;;){
         Token token = scan_token();
