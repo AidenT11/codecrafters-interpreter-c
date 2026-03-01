@@ -88,13 +88,12 @@ int main(int argc, char *argv[]) {
         fprintf(stderr, "Logs from your program will appear here!\n");
 
         if (strlen(source) > 0) {
-            tokenise();
+            tokenise(source);
         }
         fprintf(stdout, "EOF  null\n");
 
     } else if (strcmp(command, "parse") == 0){
         //Implement parsing
-        break;
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
         return 1;
