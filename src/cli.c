@@ -59,6 +59,11 @@ void disassemble_token(Token token){
             fprintf(stdout, "STAR * null\n");
             break;
         
+        //Error token
+        case TOKEN_ERROR:
+            fprintf(stderr, "%s\n", token.start);
+            break;
+
         //End of file token
         case TOKEN_EOF:
             fprintf(stdout, "EOF  null\n");
