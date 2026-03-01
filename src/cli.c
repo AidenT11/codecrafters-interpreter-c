@@ -36,7 +36,7 @@ void disassemble_token(Token token){
         case TOKEN_SEMICOLON:
         case TOKEN_SLASH:
         case TOKEN_STAR: 
-            fprinf(stdout, "%s %.*s null\n", token.type, token.length, token.start);
+            fprintf(stdout, "%s %.*s null\n", token.type, token.length, token.start);
             break;
     }
 }
