@@ -3,6 +3,10 @@
 #include <string.h>
 #include <ctype.h>
 
+#include "common.h"
+#include "scanner.h"
+#include "cli.h"
+
 char *read_file_contents(const char *filename);
 
 typedef struct {
@@ -17,14 +21,22 @@ typedef struct {
     size_t size;
 } Token_Array;
 
-typedef struct {
-    enum { Literal, Grouping } type;
+typedef enum {
+    LITERAL,
+    GROUPING,
+} Expr_Type;
+
+typedef struct Expr Expr;
+
+struct Expr {
+    Expr_Type type;
     union {
-        const char *left;
-        Token operator;
-        const char *right;
-    } parts;
-} Expr;
+        Token literal;
+        struct {
+            Expr *expression;
+        } grouping;
+    } as;
+};
 
 static Token tokens[] = {
     {"(", "LEFT_PAREN", "null"}, {")", "RIGHT_PAREN", "null"},
@@ -68,26 +80,16 @@ int main(int argc, char *argv[]) {
 
     const char *command = argv[1];
 
-    Token_Array *token_array = innit_token_array();
-    char *file_contents = read_file_contents(argv[2]);
-    int error_val = scan_file(file_contents, token_array);
+    char *source = read_file_contents(argv[2]);
 
     if (strcmp(command, "tokenize") == 0) {
         // You can use print statements as follows for debugging, they'll be visible when running tests.
         fprintf(stderr, "Logs from your program will appear here!\n");
 
-        if (strlen(file_contents) > 0) {
-            // fprintf(stderr, "Scanner not implemented\n");
-            // exit(1);
-            for (int i = 0; i < token_array -> count; i++){
-                fprintf(stdout, "%s %s %s\n", token_array -> tokens[i].token_name, token_array -> tokens[i].key,
-                    token_array -> tokens[i].value);
-            }
-            free_token_array(token_array);
+        if (strlen(source) > 0) {
+            tokenise();
         }
         fprintf(stdout, "EOF  null\n");
-
-        free(file_contents);
 
         if (error_val == 65){
             return 65;
@@ -95,28 +97,15 @@ int main(int argc, char *argv[]) {
     } else if (strcmp(command, "parse") == 0){
         //Implement parsing
         for (int i = 0; i < token_array -> count; i++){
-            Token token = token_array -> tokens[i];
-            Expr* expression = primary(token, &i);
-            if (expression == NULL){
-                continue;
-            }
             
-            if (expression -> type == Literal){
-                fprintf(stdout, "%s\n", expression -> parts.left);
-            } else if (expression -> type == Grouping){
-                if (strcmp(expression -> parts.operator.token_name, "TRUE") == 0 || strcmp(expression -> parts.operator.token_name, "FALSE") == 0 || 
-                    strcmp(expression -> parts.operator.token_name, "NIL") == 0){
-                    fprintf(stdout, "%s %s %s\n", expression -> parts.left, expression -> parts.operator.key, expression -> parts.right);
-                } else if (strcmp(expression -> parts.operator.token_name, "NUMBER") == 0 || strcmp(expression -> parts.operator.token_name, "STRING") == 0){
-                    fprintf(stdout, "%s %s %s\n", expression -> parts.left, expression -> parts.operator.value, expression -> parts.right);
-                }
-            }
         }
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
         return 1;
     }
 
+    free(source);
+    free_token_array(token_array);
     return 0;
 }
 
@@ -390,35 +379,4 @@ void add_token_array(Token_Array *token_array, Token token){
 void free_token_array(Token_Array *token_array){
     free(token_array -> tokens);
     free(token_array);
-}
-
-Expr* primary(Token token, int *i){
-    if (strcmp(token.token_name, "TRUE") == 0 || strcmp(token.token_name, "FALSE") == 0 || 
-        strcmp(token.token_name, "NIL") == 0){
-        Expr *expression = malloc(sizeof(Expr));
-        expression -> parts.left = token.key;
-        expression -> type = Literal;
-        return expression;
-    }
-
-    if (strcmp(token.token_name, "NUMBER") == 0 || strcmp(token.token_name, "STRING") == 0){
-        Expr *expression = malloc(sizeof(Expr));
-        expression -> parts.left = token.value;
-        expression -> type = Literal;
-        return expression;
-    }
-
-    if (strcmp(token.token_name, "LEFT_PAREN") == 0){
-        (*i)+= 2;
-        Expr *expression = malloc(sizeof(Expr));
-        expression -> type = Grouping;
-        expression -> parts.left = "(group";
-        expression -> parts.operator = token;
-        expression -> parts.right = ")";
-
-
-        return expression;
-    }
-
-    return NULL;
 }
