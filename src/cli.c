@@ -8,7 +8,7 @@
 void tokenise(const char* source){
     init_scanner(source);
     
-    int line = -1;
+    error_occured = false;
 
     for (;;){
         Token token = scan_token();
@@ -18,8 +18,11 @@ void tokenise(const char* source){
         if (token.type == TOKEN_EOF)
             break;
         if (token.type == TOKEN_ERROR)
-            exit(65);
+            error_occured = true;
     }
+
+    if (error_occured)
+        exit(65);
 }
 
 void disassemble_token(Token token){
