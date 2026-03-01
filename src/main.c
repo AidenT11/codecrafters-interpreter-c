@@ -8,7 +8,7 @@
 #include "cli.h"
 
 char *read_file_contents(const char *filename);
-
+/*
 typedef struct {
     const char *key;
     const char *token_name;
@@ -67,6 +67,7 @@ void add_token_array(Token_Array *token_array, Token token);
 void free_token_array(Token_Array *token_array); 
 
 Expr* primary(Token token, int *i);
+*/
 
 int main(int argc, char *argv[]) {
     // Disable output buffering
@@ -135,6 +136,7 @@ char *read_file_contents(const char *filename) {
     return file_contents;
 }
 
+/*
 Token *find_lexeme(const char *key){
     for (int i = 0; i < sizeof(tokens) / sizeof(Token); i++){
         if (strcmp(tokens[i].key, key) == 0){
@@ -374,3 +376,4 @@ void free_token_array(Token_Array *token_array){
     free(token_array -> tokens);
     free(token_array);
 }
+*/
