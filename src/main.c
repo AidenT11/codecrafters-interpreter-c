@@ -90,7 +90,6 @@ int main(int argc, char *argv[]) {
         if (strlen(source) > 0) {
             tokenise(source);
         }
-        fprintf(stdout, "EOF  null\n");
 
     } else if (strcmp(command, "parse") == 0){
         //Implement parsing
