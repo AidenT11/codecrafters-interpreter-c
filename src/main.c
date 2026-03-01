@@ -91,9 +91,6 @@ int main(int argc, char *argv[]) {
         }
         fprintf(stdout, "EOF  null\n");
 
-        if (error_val == 65){
-            return 65;
-        }
     } else if (strcmp(command, "parse") == 0){
         //Implement parsing
         break;
