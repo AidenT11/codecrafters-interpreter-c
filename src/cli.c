@@ -6,7 +6,7 @@
 #include "scanner.h"
 
 void tokenise(const char* source){
-    init_scanner(source)
+    init_scanner(source);
     
     int line = -1;
 
