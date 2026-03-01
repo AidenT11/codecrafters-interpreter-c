@@ -61,7 +61,7 @@ void disassemble_token(Token token){
         
         //Error token
         case TOKEN_ERROR:
-            fprintf(stderr, "%s\n", token.start);
+            fprintf(stderr, "%.*s\n", token.length, token.start);
             break;
 
         //End of file token
