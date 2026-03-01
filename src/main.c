@@ -96,16 +96,13 @@ int main(int argc, char *argv[]) {
         }
     } else if (strcmp(command, "parse") == 0){
         //Implement parsing
-        for (int i = 0; i < token_array -> count; i++){
-            
-        }
+        break;
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
         return 1;
     }
 
     free(source);
-    free_token_array(token_array);
     return 0;
 }
 
