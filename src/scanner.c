@@ -82,6 +82,6 @@ Token scan_token(){
     }
 
     char message[256];
-    snprintf(message, sizeof(message), "[line %d]: Unexpected character: %c", scanner.line, c)
+    snprintf(message, sizeof(message), "[line %d]: Unexpected character: %c", scanner.line, c);
     return error_token(message);
 }
