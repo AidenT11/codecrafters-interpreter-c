@@ -26,37 +26,37 @@ void disassemble_token(Token token){
     switch (token.type){
         //Single character tokens
         case TOKEN_LEFT_PAREN: 
-            fprintf(stdout, "LEFT_PAREN ( null");
+            fprintf(stdout, "LEFT_PAREN ( null\n");
             break;
         case TOKEN_RIGHT_PAREN:
-            fprintf(stdout, "RIGHT_PAREN ) null");
+            fprintf(stdout, "RIGHT_PAREN ) null\n");
             break;
         case TOKEN_LEFT_BRACE:
-            fprintf(stdout, "LEFT_BRACE { null");
+            fprintf(stdout, "LEFT_BRACE { null\n");
             break;
         case TOKEN_RIGHT_BRACE:
-            fprintf(stdout, "RIGHT_BRACE } null");
+            fprintf(stdout, "RIGHT_BRACE } null\n");
             break;
         case TOKEN_COMMA:
-            fprintf(stdout, "COMMA , null");
+            fprintf(stdout, "COMMA , null\n");
             break;
         case TOKEN_DOT:
-            fprintf(stdout, "DOT . null");
+            fprintf(stdout, "DOT . null\n");
             break;
         case TOKEN_MINUS:
-            fprintf(stdout, "MINUS - null");
+            fprintf(stdout, "MINUS - null\n");
             break;
         case TOKEN_PLUS:
-            fprintf(stdout, "PLUS + null");
+            fprintf(stdout, "PLUS + null\n");
             break;
         case TOKEN_SEMICOLON:
-            fprintf(stdout, "SEMICOLON ; null");
+            fprintf(stdout, "SEMICOLON ; null\n");
             break;
         case TOKEN_SLASH:
-            fprintf(stdout, "SLASH / null");
+            fprintf(stdout, "SLASH / null\n");
             break;
         case TOKEN_STAR: 
-            fprintf(stdout, "STAR * null");
+            fprintf(stdout, "STAR * null\n");
             break;
         
         //End of file token
