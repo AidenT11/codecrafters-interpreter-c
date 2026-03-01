@@ -81,5 +81,5 @@ Token scan_token(){
         case '>': return make_token(match('=') ? TOKEN_GREATER_EQUAL : TOKEN_GREATER);
     }
 
-    return error_token("Unexpected character.");
+    return error_token("[line %d]: Unexpected character: %s", scanner.line, c);
 }
