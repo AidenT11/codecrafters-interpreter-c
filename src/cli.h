@@ -4,6 +4,8 @@
 #include "scanner.h"
 #include "common.h"
 #include "ast.h"
+#include "value.h"
+#include "object.h"
 
 void tokenise(const char* source);
 void parse(const char* source)
