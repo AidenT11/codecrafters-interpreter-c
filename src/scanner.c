@@ -109,6 +109,7 @@ static TokenType check_keyword(int start, int length, const char* rest, TokenTyp
 }
 
 static TokenType identifier_type(){
+    //Finding branches of all reserved keywords
     switch(scanner.start[0]){
         case 'a': return check_keyword(1, 2, "nd", TOKEN_AND);
         case 'c': return check_keyword(1, 4, "class", TOKEN_CLASS);
