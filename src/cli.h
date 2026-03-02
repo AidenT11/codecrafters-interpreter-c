@@ -2,6 +2,7 @@
 #define clox_cli_h
 
 #include "scanner.h"
+#include "common.h"
 
 void tokenise(const char* source);
 

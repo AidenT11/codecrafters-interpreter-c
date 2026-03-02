@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>  
 
-#include "common.h"
 #include "cli.h"
 #include "scanner.h"
 

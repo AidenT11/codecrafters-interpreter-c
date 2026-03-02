@@ -101,7 +101,7 @@ static Token number(){
     if (peek() == '.' && is_digit(peek_next())){
         advance();
 
-        while(is_digit(peek())) advance;
+        while(is_digit(peek())) advance();
     }
 
     return make_token(TOKEN_NUMBER);
