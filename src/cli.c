@@ -86,6 +86,56 @@ void disassemble_token(Token token){
         case TOKEN_LESS_EQUAL:
             fprintf(stdout, "LESS_EQUAL <= null\n");
             break;
+
+        //Reserved keywords
+        case TOKEN_AND:
+            fprintf(stdout, "AND and null\n");
+            break;
+        case TOKEN_CLASS:
+            fprintf(stdout, "CLASS class null\n");
+            break;
+        case TOKEN_ELSE:
+            fprintf(stdout, "ELSE else null\n");
+            break;
+        case TOKEN_FALSE:
+            fprintf(stdout, "FALSE false null\n");
+            break;
+        case TOKEN_FOR:
+            fprintf(stdout, "FOR for null\n");
+            break;
+        case TOKEN_FUN:
+            fprintf(stdout, "FUN fun null\n");
+            break;
+        case TOKEN_IF:
+            fprintf(stdout, "IF if null\n");
+            break;
+        case TOKEN_NIL:
+            fprintf(stdout, "NIL nil null\n");
+            break;
+        case TOKEN_OR:
+            fprintf(stdout, "OR or null\n");
+            break;
+        case TOKEN_PRINT:
+            fprintf(stdout, "PRINT print null\n");
+            break;
+        case TOKEN_RETURN:
+            fprintf(stdout, "RETURN return null\n");
+            break;
+        case TOKEN_SUPER:
+            fprintf(stdout, "SUPER super null\n");
+            break;
+        case TOKEN_THIS:
+            fprintf(stdout, "THIS this null\n");
+            break;
+        case TOKEN_TRUE:
+            fprintf(stdout, "TRUE true null\n");
+            break;
+        case TOKEN_VAR:
+            fprintf(stdout, "VAR var null\n");
+            break;
+        case TOKEN_WHILE:
+            fprintf(stdout, "WHILE while null\n");
+            break;
         
         //Number literal
         case TOKEN_NUMBER:
@@ -105,6 +155,11 @@ void disassemble_token(Token token){
         //String literal
         case TOKEN_STRING:
             fprintf(stdout, "STRING %.*s %.*s\n", token.length, token.start, token.length - 2, token.start + 1);
+            break;
+
+        //Identifier
+        case TOKEN_IDENTIFIER:
+            fprintf(stdout, "IDENTIFIER %.*s null\n", token.length, token.start);
             break;
         
         //Error token
