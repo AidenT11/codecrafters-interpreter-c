@@ -216,6 +216,6 @@ Token scan_token(){
     }
 
     char *message = malloc(23);
-    snprintf(message, sizeof(message), "Unexpected character: %c", c);
+    sprintf(message, "Unexpected character: %c", c);
     return error_token(message);
 }
