@@ -90,7 +90,7 @@ void disassemble_token(Token token){
         
         //Number literal
         case TOKEN_NUMBER:
-            char[256] number_string;
+            char number_string[256];
             snprintf(number_string, sizeof(number_string), %.*s, token.length, token.start);
             double number = strtod(number_string, NULL);
             if ((int)number == number){
