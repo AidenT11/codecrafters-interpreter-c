@@ -31,7 +31,7 @@ int main(int argc, char *argv[]) {
         tokenise(source);        
 
     } else if (strcmp(command, "parse") == 0){
-        //Implement parsing
+        parse(source);
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
         return 1;
