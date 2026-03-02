@@ -94,7 +94,7 @@ void disassemble_token(Token token){
             snprintf(number_string, sizeof(number_string), "%.*s", token.length, token.start);
             double number = strtod(number_string, NULL);
             if (number == (int)number){
-                fprintf(stdout, "NUMBER %ss %.1f\n", number_string, number);
+                fprintf(stdout, "NUMBER %s %.1f\n", number_string, number);
             } else {
                 fprintf(stdout, "NUMBER %s %s\n", number_string, number_string);
             }
