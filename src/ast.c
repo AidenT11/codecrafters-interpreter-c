@@ -2,6 +2,7 @@
 
 #include "common.h"
 #include "ast.h"
+#include "value.h"
 #include "object.h"
 
 typedef struct {
