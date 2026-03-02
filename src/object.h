@@ -32,4 +32,6 @@ static bool is_obj_type(Value value, ObjType type){
     return IS_OBJ(value) && AS_OBJ(value)->type == type;
 }
 
+void print_object(Value value);
+
 #endif
