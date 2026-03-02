@@ -61,6 +61,49 @@ void disassemble_token(Token token){
         case TOKEN_STAR: 
             fprintf(stdout, "STAR * null\n");
             break;
+        case TOKEN_BANG:
+            fprintf(stdout, "BANG ! null\n");
+            break;
+        case TOKEN_BANG:
+            fprintf(stdout, "EQUAL = null\n");
+            break;
+        case TOKEN_BANG:
+            fprintf(stdout, "GREATER > null\n");
+            break;
+        case TOKEN_BANG:
+            fprintf(stdout, "LESS < null\n");
+            break;
+
+        //Double character tokens
+        case TOKEN_BANG:
+            fprintf(stdout, "BANG_EQUAL != null\n");
+            break;
+        case TOKEN_BANG:
+            fprintf(stdout, "EQUAL_EQUAL == null\n");
+            break;
+        case TOKEN_BANG:
+            fprintf(stdout, "GREATER_EQUAL >= null\n");
+            break;
+        case TOKEN_BANG:
+            fprintf(stdout, "LESS_EQUAL <= null\n");
+            break;
+        
+        //Number literal
+        case TOKEN_NUMBER:
+            char[256] number_string;
+            snprintf(number_string, sizeof(number_string), %.*s, token.length, token.start);
+            double number = strtod(number_string, NULL);
+            if ((int)number == number){
+                fprintf("NUMBER %.*s %.1f", token.length, token.start, number);
+            } else {
+                fprintf("NUMBER %.*s %.*s", token.length, token.start, token.length, token.start);
+            }
+            break;
+
+        //String literal
+        case TOKEN_STRING:
+            fprintf("STRING %.*s %.*s", token.length, token.start, token.length - 2, token.start + 1);
+            break;
         
         //Error token
         case TOKEN_ERROR:
