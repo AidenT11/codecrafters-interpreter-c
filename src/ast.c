@@ -94,7 +94,7 @@ static Expr *primary(){
         return make_literal_expr(OBJ_VAL(copy_string(parser.previous.start + 1, parser.previous.length - 2)));
 
     if (match(TOKEN_LEFT_PAREN)){
-        Expr *expr = expression();
+        Expr *expr = parse_expression();
         advance();
         return make_grouping_expr(expr);
     }
