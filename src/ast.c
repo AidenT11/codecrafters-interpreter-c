@@ -1,9 +1,9 @@
 #include <stdlib.h>
 
-#include "common.h"
 #include "ast.h"
-#include "value.h"
 #include "object.h"
+#include "scanner.h"
+#include "value.h"
 
 typedef struct {
     Token current;

@@ -167,11 +167,8 @@ static Token string(){
         advance();
     }
 
-    if (is_at_end()){
-        static char message[256];
-        snprintf(message, sizeof(message), "[line %d] Error: Unterminated string.", scanner.line);
-        return error_token(message);
-    }
+    if (is_at_end())
+        return error_token("Unterminated string.");
 
     //Closing quotation mark
     advance();
@@ -217,7 +214,7 @@ Token scan_token(){
         case '"': return string();
     }
 
-    static char message[256];
-    snprintf(message, sizeof(message), "[line %d] Error: Unexpected character: %c", scanner.line, c);
+    char *message = malloc(23);
+    snprintf(message, sizeof(message), "Unexpected character: %c", scanner.line, c);
     return error_token(message);
 }
