@@ -91,7 +91,7 @@ void disassemble_token(Token token){
         //Number literal
         case TOKEN_NUMBER:
             char number_string[256];
-            snprintf(number_string, sizeof(number_string), "%.*s", token.length, token.start);
+            snprintf(number_string, token.length, "%.*s", token.length, token.start);
             double number = strtod(number_string, NULL);
             if (number == (int)number){
                 fprintf(stdout, "NUMBER %s %.1f\n", number_string, number);
