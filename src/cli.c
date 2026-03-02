@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>   
 
 #include "common.h"
 #include "cli.h"
@@ -90,10 +91,10 @@ void disassemble_token(Token token){
         
         //Number literal
         case TOKEN_NUMBER:
-            char number_string[256];
+            char number_string[token.length + 1];
             sprintf(number_string, "%.*s", token.length, token.start);
             double number = strtod(number_string, NULL);
-            if (number == (int)number){
+            if (number == floor(number)){
                 fprintf(stdout, "NUMBER %s %.1f\n", number_string, number);
             } else {
                 fprintf(stdout, "NUMBER %s %s\n", number_string, number_string);
