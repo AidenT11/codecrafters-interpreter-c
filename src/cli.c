@@ -64,27 +64,27 @@ void disassemble_token(Token token){
         case TOKEN_BANG:
             fprintf(stdout, "BANG ! null\n");
             break;
-        case TOKEN_BANG:
+        case TOKEN_EQUAL:
             fprintf(stdout, "EQUAL = null\n");
             break;
-        case TOKEN_BANG:
+        case TOKEN_GREATER:
             fprintf(stdout, "GREATER > null\n");
             break;
-        case TOKEN_BANG:
+        case TOKEN_LESS:
             fprintf(stdout, "LESS < null\n");
             break;
 
         //Double character tokens
-        case TOKEN_BANG:
+        case TOKEN_BANG_EQUAL:
             fprintf(stdout, "BANG_EQUAL != null\n");
             break;
-        case TOKEN_BANG:
+        case TOKEN_EQUAL_EQUAL:
             fprintf(stdout, "EQUAL_EQUAL == null\n");
             break;
-        case TOKEN_BANG:
+        case TOKEN_GREATER_EQUAL:
             fprintf(stdout, "GREATER_EQUAL >= null\n");
             break;
-        case TOKEN_BANG:
+        case TOKEN_LESS_EQUAL:
             fprintf(stdout, "LESS_EQUAL <= null\n");
             break;
         
