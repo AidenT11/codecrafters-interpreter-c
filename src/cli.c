@@ -92,7 +92,7 @@ void disassemble_token(Token token){
         //Number literal
         case TOKEN_NUMBER:
             char number_string[token.length + 1];
-            sprintf(number_string, "%.*s", token.length, token.start);
+            snprintf(number_string, token.length + 1, "%.*s", token.length, token.start);
             double number = strtod(number_string, NULL);
             if (number == floor(number)){
                 fprintf(stdout, "NUMBER %s %.1f\n", number_string, number);
