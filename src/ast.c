@@ -43,7 +43,7 @@ static Token advance() {
     if(!is_at_end())
         parser.current = scan_token();
 
-    return parser.previous;
+    return parser.current;
 }
 
 static Token peek(){
