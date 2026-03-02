@@ -112,7 +112,7 @@ static TokenType identifier_type(){
     //Finding branches of all reserved keywords
     switch(scanner.start[0]){
         case 'a': return check_keyword(1, 2, "nd", TOKEN_AND);
-        case 'c': return check_keyword(1, 4, "class", TOKEN_CLASS);
+        case 'c': return check_keyword(1, 4, "lass", TOKEN_CLASS);
         case 'e': return check_keyword(1, 3, "lse", TOKEN_ELSE);
         case 'f':
             if (scanner.current - scanner.start > 1){
