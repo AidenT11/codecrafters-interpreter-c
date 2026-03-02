@@ -94,15 +94,15 @@ void disassemble_token(Token token){
             snprintf(number_string, sizeof(number_string), "%.*s", token.length, token.start);
             double number = strtod(number_string, NULL);
             if ((int)number == number){
-                fprintf(stdout, "NUMBER %.*s %.1f", token.length, token.start, number);
+                fprintf(stdout, "NUMBER %.*s %.1f\n", token.length, token.start, number);
             } else {
-                fprintf(stdout, "NUMBER %.*s %.*s", token.length, token.start, token.length, token.start);
+                fprintf(stdout, "NUMBER %.*s %.*s\n", token.length, token.start, token.length, token.start);
             }
             break;
 
         //String literal
         case TOKEN_STRING:
-            fprintf(stdout, "STRING %.*s %.*s", token.length, token.start, token.length - 2, token.start + 1);
+            fprintf(stdout, "STRING %.*s %.*s\n", token.length, token.start, token.length - 2, token.start + 1);
             break;
         
         //Error token
