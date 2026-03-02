@@ -30,6 +30,9 @@ Expr *make_grouping_expr(Expr *expression){
     returne expr;
 }
 
+static Expr *expression();
+static Expr *primary();
+
 static bool is_at_end(){
     return parser.current.type == TOKEN_EOF;
 }
