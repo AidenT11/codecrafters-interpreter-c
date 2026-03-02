@@ -189,6 +189,7 @@ void disassemble_expression(Expr* expr){
     switch(expr->type){
         case EXPR_LITERAL:
             print_value(expr->as.literal);
+            break;
         case EXPR_GROUPING:
             fprintf(stdout, "(group ");
             disassemble_expression(expr->as.grouping.expression);
