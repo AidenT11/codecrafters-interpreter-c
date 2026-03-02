@@ -81,6 +81,7 @@ static void skip_whitespace(){
                 advance();
                 break;
             case '/':
+            {
                 if (peek_next() == '/'){
                     //Comment goes till end of line
                     while(peek() != '\n' && !is_at_end()) advance;
@@ -88,6 +89,7 @@ static void skip_whitespace(){
                     return;
                 }
                 break;
+            }
             default:
                 return;
         }
