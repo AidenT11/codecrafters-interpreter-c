@@ -102,7 +102,7 @@ void disassemble_token(Token token){
 
         //String literal
         case TOKEN_STRING:
-            fprintf("STRING %.*s %.*s", token.length, token.start, token.length - 2, token.start + 1);
+            fprintf(stdout, "STRING %.*s %.*s", token.length, token.start, token.length - 2, token.start + 1);
             break;
         
         //Error token
