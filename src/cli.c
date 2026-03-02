@@ -4,6 +4,7 @@
 #include "cli.h"
 #include "scanner.h"
 #include "ast.h"
+#include "object.h"
 
 void tokenise(const char* source){
     init_scanner(source);
