@@ -64,7 +64,7 @@ static Token make_token(TokenType type){
     return token;
 }
 
-static Token error_token(const char* message){
+static Token error_token(const char *message){
     Token token;
     token.type = TOKEN_ERROR;
     token.start = message;
@@ -216,6 +216,6 @@ Token scan_token(){
     }
 
     char *message = malloc(23);
-    snprintf(message, sizeof(message), "Unexpected character: %c", scanner.line, c);
+    snprintf(message, sizeof(message), "Unexpected character: %c", c);
     return error_token(message);
 }
