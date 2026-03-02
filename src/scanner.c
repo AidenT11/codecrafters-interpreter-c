@@ -113,7 +113,11 @@ static Token string(){
         advance();
     }
 
-    if (is_at_end()) return error_token("Unterminated string");
+    if (is_at_end()){
+        static char message[256];
+        snprintf(message, sizeof(message), "[line %d] Error: Unterminated string.", scanner.line);
+        return error_token(message);
+    }
 
     //Closing quotation mark
     advance();
