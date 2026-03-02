@@ -25,7 +25,7 @@ struct Expr{
 Expr *make_literal_expr(Value value);
 Expr *make_grouping_expr(Expr* expression);
 
-void free_expr(Expr* expr);
+void free_expression(Expr* expr);
 
 Expr *parse_expression();
 

@@ -100,6 +100,6 @@ static Expr *primary(){
     }
 }
 
-void free_expr(Expr *expr){
+void free_expression(Expr *expr){
     free(expr);
 }
