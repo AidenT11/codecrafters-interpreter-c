@@ -86,12 +86,12 @@ static Expr *primary(){
     if (match(TOKEN_TRUE)) return make_literal_expr(BOOL_VAL(true));
 
     if (match(TOKEN_NUMBER)){
-        double num = strtod(parser.current.start, NULL);
+        double num = strtod(parser.previous.start, NULL);
         return make_literal_expr(NUMBER_VAL(num));
     }
 
     if (match(TOKEN_STRING))
-        return make_literal_expr(OBJ_VAL(copy_string(parser.current.start + 1, parser.current.length - 2)));
+        return make_literal_expr(OBJ_VAL(copy_string(parser.previous.start + 1, parser.previous.length - 2)));
 
     if (match(TOKEN_LEFT_PAREN)){
         Expr *expr = parse_expression();
