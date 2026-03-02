@@ -1,0 +1,102 @@
+#include <stdlib.h>
+
+#include "common.h"
+#include "ast.h"
+#include "object.h"
+
+typedef struct {
+    Token current;
+    Token previous;
+} Parser;
+
+Parser parser;
+
+Expr *make_literal_expr(Value value){
+    Expr *expr = malloc(sizeof(Expr));
+
+    expr->type = EXPR_LITERAL;
+    expr->as.literal = value;
+
+    return expr;
+}
+
+Expr *make_grouping_expr(Expr *expression){
+    Expr *expr = malloc(sizeof(Expr));
+
+    expr->type = EXPR_GROUPING;
+    expr->as.grouping.expression = expression;
+
+    returne expr;
+}
+
+static bool is_at_end(){
+    return parser.current.type == TOKEN_EOF;
+}
+
+static Token advance() {
+    parser.previous = parser.current;
+
+    if(!is_at_end())
+        parser.current = scan_token();
+
+    return parser.previous;
+}
+
+static Token peek(){
+    return parser.current;
+}
+
+static bool check(TokenType type){
+    if (is_at_end())
+        return false;
+    
+    return peek().type == type;
+}
+
+static bool match(TokenType type){
+    if (check(type)){
+        advance();
+        return true;
+    }
+
+    return false;
+}
+
+Expr *parse_expression(){
+    advance();
+
+    return expression();
+}
+
+// expression -> primary
+static Expr *expression(){
+    return primary();
+}
+
+//primary -> "nil" | "false" | "true" | NUMBER | STRING | "(" EXPRESSION ")"
+static Expr *primary(){
+    if(match(TOKEN_NIL)) return make_literal_expr(NIL_VAL);
+
+    if (match(TOKEN_FALSE)) return make_literal_expr(BOOL_VAL(false));
+    
+    if (match(TOKEN_TRUE)) return make_literal_expr(BOOL_VAL(true));
+
+    if (match(TOKEN_NUMBER)){
+        double num = strtod(parser.previous.start, NULL);
+        return make_literal_expr(NUMBER_VAL(num));
+    }
+
+    if (match(TOKEN_STRING)):
+        return make_literal_expr(OBJ_VAL(AS_STRING(copy_string(parser.previous.start + 1, parser.previous.length - 2))));
+
+    if (match(TOKEN_LEFT_PAREN)):
+    {
+        Expr *expr = expression();
+        advance();
+        return make_grouping_expr(expr);
+    }
+}
+
+void free_expr(Expr *expr){
+    free(expr);
+}

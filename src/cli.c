@@ -3,6 +3,7 @@
 
 #include "cli.h"
 #include "scanner.h"
+#include "ast.h"
 
 void tokenise(const char* source){
     init_scanner(source);
@@ -22,6 +23,16 @@ void tokenise(const char* source){
 
     if (error_occured)
         exit(65);
+}
+
+void parse(const char* source){
+    init_scanner(source);
+
+    Expr* expr = parse_expression();
+
+    disassemble_expression(expr);
+
+    free_expression(expr);
 }
 
 void disassemble_token(Token token){
@@ -170,6 +181,18 @@ void disassemble_token(Token token){
         //End of file token
         case TOKEN_EOF:
             fprintf(stdout, "EOF  null\n");
+            break;
+    }
+}
+
+void disassemble_expression(Expr* expr){
+    switch(expr->type){
+        case EXPR_LITERAL:
+            print_value(expr->as.literal);
+        case EXPR_GROUPING:
+            fprintf(stdout, "(group ");
+            disassemble_expression(expr->as.grouping.expression);
+            fprintf(")");
             break;
     }
 }
