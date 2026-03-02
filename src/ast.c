@@ -27,7 +27,7 @@ Expr *make_grouping_expr(Expr *expression){
     expr->type = EXPR_GROUPING;
     expr->as.grouping.expression = expression;
 
-    returne expr;
+    return expr;
 }
 
 static Expr *expression();
