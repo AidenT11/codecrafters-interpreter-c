@@ -91,7 +91,7 @@ static Expr *primary(){
     }
 
     if (match(TOKEN_STRING))
-        return make_literal_expr(OBJ_VAL(AS_STRING(copy_string(parser.previous.start + 1, parser.previous.length - 2))));
+        return make_literal_expr(OBJ_VAL(copy_string(parser.previous.start + 1, parser.previous.length - 2)));
 
     if (match(TOKEN_LEFT_PAREN)){
         Expr *expr = expression();
