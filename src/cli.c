@@ -91,6 +91,7 @@ void disassemble_token(Token token){
         
         //Number literal
         case TOKEN_NUMBER:
+        {
             char number_string[token.length + 1];
             snprintf(number_string, token.length + 1, "%.*s", token.length, token.start);
             double number = strtod(number_string, NULL);
@@ -100,7 +101,8 @@ void disassemble_token(Token token){
                 fprintf(stdout, "NUMBER %s %s\n", number_string, number_string);
             }
             break;
-
+        }
+        
         //String literal
         case TOKEN_STRING:
             fprintf(stdout, "STRING %.*s %.*s\n", token.length, token.start, token.length - 2, token.start + 1);
