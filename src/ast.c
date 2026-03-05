@@ -44,7 +44,7 @@ Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_r
     Expr *expr = malloc(sizeof(Expr));
 
     expr->type = EXPR_BINARY;
-    expr->as.binary.expression_left = expr_left;
+    expr->as.binary.expression_left = expression_left;
     expr->as.binary.operator = operator;
     expr->as.binary.expression_right;
 
