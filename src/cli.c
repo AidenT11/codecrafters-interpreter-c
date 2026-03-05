@@ -198,14 +198,14 @@ void disassemble_expression(Expr* expr){
             break;
         case EXPR_UNARY:
             fprintf(stdout, "(");
-            print_operator(expr->as.unary.operator);
+            disassemble_operator(expr->as.unary.operator);
             disassemble_expression(expr->as.unary.expression);
             fprintf(stdout, ")\n");
             break;
     }
 }
 
-void print_operator(Token operator){
+void disassemble_operator(Token operator){
     switch (operator.type){
         case TOKEN_BANG:
             fprintf(stdout, "!");

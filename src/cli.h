@@ -12,5 +12,6 @@ void parse(const char* source);
 
 void disassemble_token(Token token);
 void disassemble_expression(Expr* expr);
+void disassemble_operator(Token operator);
 
 #endif
