@@ -40,7 +40,19 @@ Expr *make_unary_expr(Token operator, Expr *expression){
     return expr;
 }
 
+Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_right){
+    Expr *expr = malloc(sizeof(Expr));
+
+    expr->type = EXPR_BINARY;
+    expr->as.binary.expression_left = expr_left;
+    expr->as.binary.operator = operator;
+    expr->as.binary.expression_right;
+
+    return expr;
+}
+
 static Expr *expression();
+static Expr *factor();
 static Expr *unary();
 static Expr *primary();
 
@@ -86,6 +98,19 @@ Expr *parse_expression(){
 //expression -> primary
 static Expr *expression(){
     return unary();
+}
+
+//factor -> unary ( ( "/" | "*" ) unary )*
+static Expr *factor(){
+    Expr *expr = unary();
+
+    while (match(TOKEN_SLASH) || match(TOKEN_STAR)){
+        Token operator = parser.previous;
+        Expr *expr_right = unary();
+        expr = make_binary_expr(expr, operator, expr_right);
+    }
+
+    return expr;
 }
 
 //unary -> ( "!" | "-" ) unary | primary
