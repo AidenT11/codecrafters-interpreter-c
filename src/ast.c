@@ -97,7 +97,7 @@ Expr *parse_expression(){
 
 //expression -> primary
 static Expr *expression(){
-    return unary();
+    return factor();
 }
 
 //factor -> unary ( ( "/" | "*" ) unary )*
