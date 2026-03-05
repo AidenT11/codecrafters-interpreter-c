@@ -203,6 +203,7 @@ void disassemble_expression(Expr* expr){
             fprintf(stdout, ")");
             break;
         case EXPR_BINARY:
+            fprintf(stdout, "Printing binary expression");
             disassemble_expression(expr->as.binary.expression_left);
             disassemble_operator(expr->as.binary.operator);
             disassemble_expression(expr->as.binary.expression_right);

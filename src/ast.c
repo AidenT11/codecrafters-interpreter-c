@@ -104,7 +104,6 @@ static Expr *expression(){
 static Expr *factor(){
     Expr *expr = unary();
 
-    bool operator_occured = false;
     while (match(TOKEN_SLASH) || match(TOKEN_STAR)){
         Token operator = parser.previous;
         Expr *expr_right = unary();
