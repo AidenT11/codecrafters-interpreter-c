@@ -30,7 +30,18 @@ Expr *make_grouping_expr(Expr *expression){
     return expr;
 }
 
+Expr *make_unary_expr(Token operator, Expr *expression){
+    Expr *expr = malloc(sizeof(Expr));
+
+    expr->type = EXPR_UNARY;
+    expr->as.unary.operator = operator;
+    expr->as.unary.expression = expression;
+
+    return expr;
+}
+
 static Expr *expression();
+static Expr *unary();
 static Expr *primary();
 
 static bool is_at_end(){
@@ -72,14 +83,25 @@ Expr *parse_expression(){
     return expression();
 }
 
-// expression -> primary
+//expression -> primary
 static Expr *expression(){
+    return unary();
+}
+
+//unary -> ( "!" | "-" ) unary | primary
+static Expr *unary(){
+    if (match(TOKEN_BANG) || match(TOKEN_MINUS)){
+        Token operator = parser.previous;
+        Expr *expr = unary();
+        return make_unary_expr(operator, expr);
+    }
+
     return primary();
 }
 
 //primary -> "nil" | "false" | "true" | NUMBER | STRING | "(" EXPRESSION ")"
 static Expr *primary(){
-    if(match(TOKEN_NIL)) return make_literal_expr(NIL_VAL);
+    if (match(TOKEN_NIL)) return make_literal_expr(NIL_VAL);
 
     if (match(TOKEN_FALSE)) return make_literal_expr(BOOL_VAL(false));
     
@@ -95,6 +117,7 @@ static Expr *primary(){
 
     if (match(TOKEN_LEFT_PAREN)){
         Expr *expr = expression();
+        //Consume ")"
         advance();
         return make_grouping_expr(expr);
     }

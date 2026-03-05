@@ -8,6 +8,7 @@
 typedef enum{
     EXPR_LITERAL,
     EXPR_GROUPING,
+    EXPR_UNARY,
 } ExprType;
 
 typedef struct Expr Expr;
@@ -19,6 +20,10 @@ struct Expr{
         struct{
             Expr *expression;
         } grouping;
+        struct{
+            Token operator;
+            Expr *expression;
+        } unary;
     } as;
 };
 

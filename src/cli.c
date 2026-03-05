@@ -194,7 +194,24 @@ void disassemble_expression(Expr* expr){
         case EXPR_GROUPING:
             fprintf(stdout, "(group ");
             disassemble_expression(expr->as.grouping.expression);
-            fprintf(stdout, ")");
+            fprintf(stdout, ")\n");
+            break;
+        case EXPR_UNARY:
+            fprintf(stdout, "(");
+            print_operator(expr->as.unary.operator);
+            disassemble_expression(expr->as.unary.expression);
+            fprintf(stdout, ")\n");
+            break;
+    }
+}
+
+void print_operator(Token operator){
+    switch (operator.type){
+        case TOKEN_BANG:
+            fprintf(stdout, "!");
+            break;
+        case TOKEN_MINUS:
+            fprintf(stdout, "-");
             break;
     }
 }
