@@ -194,13 +194,13 @@ void disassemble_expression(Expr* expr){
         case EXPR_GROUPING:
             fprintf(stdout, "(group ");
             disassemble_expression(expr->as.grouping.expression);
-            fprintf(stdout, ")\n");
+            fprintf(stdout, ")");
             break;
         case EXPR_UNARY:
             fprintf(stdout, "(");
             disassemble_operator(expr->as.unary.operator);
             disassemble_expression(expr->as.unary.expression);
-            fprintf(stdout, ")\n");
+            fprintf(stdout, ")");
             break;
     }
 }
