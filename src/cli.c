@@ -219,5 +219,11 @@ void disassemble_operator(Token operator){
         case TOKEN_MINUS:
             fprintf(stdout, "- ");
             break;
+        case TOKEN_SLASH:
+            fprintf(stdout, "/ ");
+            break;
+        case TOKEN_STAR:
+            fprintf(stdout, "* ");
+            break;
     }
 }
