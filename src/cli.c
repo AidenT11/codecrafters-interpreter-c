@@ -208,10 +208,10 @@ void disassemble_expression(Expr* expr){
 void disassemble_operator(Token operator){
     switch (operator.type){
         case TOKEN_BANG:
-            fprintf(stdout, "!");
+            fprintf(stdout, "! ");
             break;
         case TOKEN_MINUS:
-            fprintf(stdout, "-");
+            fprintf(stdout, "- ");
             break;
     }
 }
