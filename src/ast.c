@@ -95,27 +95,23 @@ Expr *parse_expression(){
     return expression();
 }
 
-//expression -> primary
+//expression -> factor
 static Expr *expression(){
     return factor();
 }
 
 //factor -> unary ( ( "/" | "*" ) unary )*
 static Expr *factor(){
-    Expr *expr_left = unary();
-    Expr *expr;
+    Expr *expr = unary();
 
     bool operator_occured = false;
     while (match(TOKEN_SLASH) || match(TOKEN_STAR)){
-        if (!operator_occured) operator_occured = true;
         Token operator = parser.previous;
         Expr *expr_right = unary();
-        expr = make_binary_expr(expr_left, operator, expr_right);
+        expr = make_binary_expr(expr, operator, expr_right);
     }
 
-    if (operator_occured) return expr;
-
-    return expr_left;
+    return expr;
 }
 
 //unary -> ( "!" | "-" ) unary | primary
