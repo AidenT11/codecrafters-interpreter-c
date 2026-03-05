@@ -102,15 +102,19 @@ static Expr *expression(){
 
 //factor -> unary ( ( "/" | "*" ) unary )*
 static Expr *factor(){
-    Expr *expr = unary();
+    Expr *expr_left = unary();
 
+    bool operator_occured = false;
     while (match(TOKEN_SLASH) || match(TOKEN_STAR)){
+        if (!operator_occured) operator_occured = true;
         Token operator = parser.previous;
         Expr *expr_right = unary();
-        expr = make_binary_expr(expr, operator, expr_right);
+        Expr *expr = make_binary_expr(expr_left, operator, expr_right);
     }
 
-    return expr;
+    if (operator_occured) return expr;
+
+    return expr_left;
 }
 
 //unary -> ( "!" | "-" ) unary | primary
