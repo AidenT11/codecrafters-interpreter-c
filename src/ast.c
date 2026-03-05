@@ -103,13 +103,14 @@ static Expr *expression(){
 //factor -> unary ( ( "/" | "*" ) unary )*
 static Expr *factor(){
     Expr *expr_left = unary();
+    Expr *expr;
 
     bool operator_occured = false;
     while (match(TOKEN_SLASH) || match(TOKEN_STAR)){
         if (!operator_occured) operator_occured = true;
         Token operator = parser.previous;
         Expr *expr_right = unary();
-        Expr *expr = make_binary_expr(expr_left, operator, expr_right);
+        expr = make_binary_expr(expr_left, operator, expr_right);
     }
 
     if (operator_occured) return expr;
