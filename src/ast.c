@@ -103,6 +103,7 @@ static Token consume(TokenType type, const char *message){
 
 static void error(Token token, const char *message){
     fprintf(stderr, "[line %d] Error at '%.*s': %s", token.line, token.length, token.start, message);
+    exit(65);
 }
 
 static void synchronise(){
