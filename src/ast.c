@@ -46,7 +46,7 @@ Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_r
     expr->type = EXPR_BINARY;
     expr->as.binary.expression_left = expression_left;
     expr->as.binary.operator = operator;
-    expr->as.binary.expression_right;
+    expr->as.binary.expression_right = expression_right;
 
     return expr;
 }
