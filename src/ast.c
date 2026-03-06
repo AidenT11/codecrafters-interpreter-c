@@ -52,6 +52,7 @@ Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_r
 }
 
 static Expr *expression();
+static Expr *term();
 static Expr *factor();
 static Expr *unary();
 static Expr *primary();
