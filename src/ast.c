@@ -92,6 +92,38 @@ static bool match(TokenType type){
     return false;
 }
 
+static Token consume(TokenType type, const char *message){
+    if (check(type)) return advance();
+
+    error(peek(), message);
+}
+
+static void error(Token token, const char *message){
+    fprintf(stderr, "[line %d] Error at '%.*s': %s", token.line, token.length, token.start, message);
+}
+
+static void synchronise(){
+    advance();
+
+    while (!is_at_end()){
+        if (parser.previous.type == TOKEN_SEMICOLON) return;
+
+        switch (peek().type){
+            case TOKEN_CLASS:
+            case TOKEN_FUN:
+            case TOKEN_VAR:
+            case TOKEN_FOR:
+            case TOKEN_IF:
+            case TOKEN_WHILE:
+            case TOKEN_PRINT:
+            case TOKEN_RETURN:
+                return;
+        }
+
+        advance();
+    }
+}
+
 Expr *parse_expression(){
     advance();
 
@@ -184,10 +216,11 @@ static Expr *primary(){
 
     if (match(TOKEN_LEFT_PAREN)){
         Expr *expr = expression();
-        //Consume ")"
-        advance();
+        consume(TOKEN_RIGHT_PAREN, "Expect ')' after expression.")
         return make_grouping_expr(expr);
     }
+
+    error(peek(), "Expect expression.");
 }
 
 void free_expression(Expr *expr){
