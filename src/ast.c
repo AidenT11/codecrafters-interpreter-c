@@ -52,6 +52,7 @@ Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_r
 }
 
 static Expr *expression();
+static Expr *comparison();
 static Expr *term();
 static Expr *factor();
 static Expr *unary();
@@ -96,9 +97,22 @@ Expr *parse_expression(){
     return expression();
 }
 
-//expression -> factor
+//expression -> comparison
 static Expr *expression(){
-    return term();
+    return comparison();
+}
+
+//term -> term ( ( ">" | ">=" | "<" | "<=" ) term )*
+static Expr *comparison(){
+    Expr *expr = term();
+
+    while (match(TOKEN_GREATER) || match(TOKEN_GREATER_EQUAL) || match(TOKEN_LESS) || match(TOKEN_LESS_EQUAL)){
+        Token operator = parser.previous;
+        Expr *expr_right = term();
+        expr = make_binary_expr(expr, operator, expr_right);
+    }
+
+    return expr;
 }
 
 //term -> factor ( ( "-" | "+" ) factor )*
