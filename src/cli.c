@@ -162,7 +162,7 @@ void disassemble_token(Token token){
                 int i = token.length - 1;
                 while (number_string[i] == '0') i--;
                 number_string[i+1] = '\0';
-                fprintf(stdout, "NUMBER %s %s\n", number_string, number_string);
+                fprintf(stdout, "NUMBER %.*s %s\n", token.length, token.start, number_string);
             }
             break;
         }
