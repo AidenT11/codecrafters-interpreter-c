@@ -12,12 +12,17 @@ void print_value(Value value){
         case VAL_NIL:
             fprintf(stdout, "nil");
             break;
+        /*
         case VAL_NUMBER:
             double num = AS_NUMBER(value);
             if (num == (int)num)
                 fprintf(stdout, "%.1lf", num);
             else
                 fprintf(stdout, "%g", num);
+            break;
+        */
+        case VAL_NUMBER: 
+            fprintf(stdout, "%g", AS_NUMBER(value)); 
             break;
         case VAL_OBJ:
             print_object(value);

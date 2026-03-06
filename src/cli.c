@@ -157,9 +157,9 @@ void disassemble_token(Token token){
             number_string[token.length] = '\0'; 
             double number = strtod(number_string, NULL);
             if (number == (int)number){
-                fprintf(stdout, "NUMBER %s %.1lf\n", number_string, number);
+                fprintf(stdout, "NUMBER %s %1.lf\n", number_string, number);
             } else {
-                fprintf(stdout, "NUMBER %s %s\n", number_string, number_string);
+                fprintf(stdout, "NUMBER %s %g\n", number_string, number);
             }
             break;
         }
