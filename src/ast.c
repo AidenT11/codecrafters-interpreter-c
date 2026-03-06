@@ -100,6 +100,19 @@ static Expr *expression(){
     return factor();
 }
 
+//term -> factor ( ( "-" | "+" ) factor )*
+static Expr *term(){
+    Expr *expr = factor();
+
+    while (match(TOKEN_MINUS) || match(TOKEN_PLUS)){
+        Token operator = parser.previous;
+        Expr *expr_right = factor();
+        expr = make_binary_expr(expr, operator, expr_right);
+    }
+
+    return expr;
+}
+
 //factor -> unary ( ( "/" | "*" ) unary )*
 static Expr *factor(){
     Expr *expr = unary();
