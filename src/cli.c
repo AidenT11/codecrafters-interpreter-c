@@ -233,5 +233,17 @@ void disassemble_operator(Token operator){
         case TOKEN_PLUS:
             fprintf(stdout, "+ ");
             break;
+        case TOKEN_GREATER:
+            fprintf(stdout, "> ");
+            break;
+        case TOKEN_GREATER_EQUAL:
+            fprintf(stdout, ">= ");
+            break;
+        case TOKEN_LESS:
+            fprintf(stdout, "< ");
+            break;
+        case TOKEN_LESS_EQUAL:
+            fprintf(stdout, "<= ");
+            break;
     }
 }
