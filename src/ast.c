@@ -60,7 +60,7 @@ static Expr *factor();
 static Expr *unary();
 static Expr *primary();
 
-static void error();
+static void error(Token token, const char *message);
 
 static bool is_at_end(){
     return parser.current.type == TOKEN_EOF;
