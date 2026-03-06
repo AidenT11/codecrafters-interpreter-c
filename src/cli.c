@@ -245,5 +245,11 @@ void disassemble_operator(Token operator){
         case TOKEN_LESS_EQUAL:
             fprintf(stdout, "<= ");
             break;
+        case TOKEN_BANG_EQUAL:
+            fprintf(stdout, "!= ");
+            break;
+        case TOKEN_EQUAL_EQUAL:
+            fprintf(stdout, "== ");
+            break;
     }
 }
