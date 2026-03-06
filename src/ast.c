@@ -216,7 +216,7 @@ static Expr *primary(){
 
     if (match(TOKEN_LEFT_PAREN)){
         Expr *expr = expression();
-        consume(TOKEN_RIGHT_PAREN, "Expect ')' after expression.")
+        consume(TOKEN_RIGHT_PAREN, "Expect ')' after expression.");
         return make_grouping_expr(expr);
     }
 
