@@ -157,7 +157,7 @@ void disassemble_token(Token token){
             number_string[token.length] = '\0'; 
             double number = strtod(number_string, NULL);
             if (number == (int)number){
-                fprintf(stdout, "NUMBER %s %s.0\n", number_string, number_string);
+                fprintf(stdout, "NUMBER %s %.1f\n", number_string, number);
             } else {
                 int i = token.length - 1;
                 while (number_string[i] == '0') i--;
