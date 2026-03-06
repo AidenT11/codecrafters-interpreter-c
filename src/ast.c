@@ -97,7 +97,7 @@ Expr *parse_expression(){
 
 //expression -> factor
 static Expr *expression(){
-    return factor();
+    return term();
 }
 
 //term -> factor ( ( "-" | "+" ) factor )*
