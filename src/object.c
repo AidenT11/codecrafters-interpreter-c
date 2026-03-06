@@ -31,7 +31,7 @@ ObjString* copy_string(const char* chars, int length){
 void print_object(Value value){
     switch(OBJ_TYPE(value)){
         case OBJ_STRING:
-            fprintf(stdout, "%s", AS_CSTRING(value));
+            fprintf(stdout, "%s ", AS_CSTRING(value));
             break;
     }
 }

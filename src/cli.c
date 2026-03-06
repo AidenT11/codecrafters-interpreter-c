@@ -207,7 +207,7 @@ void disassemble_expression(Expr* expr){
             disassemble_operator(expr->as.binary.operator);
             disassemble_expression(expr->as.binary.expression_left);
             disassemble_expression(expr->as.binary.expression_right);
-            fprintf(stdout, ")");
+            fprintf(stdout, ") ");
             break;
     }
 }
