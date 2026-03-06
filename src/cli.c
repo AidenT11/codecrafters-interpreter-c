@@ -159,7 +159,10 @@ void disassemble_token(Token token){
             if (number == (int)number){
                 fprintf(stdout, "NUMBER %s %1.lf\n", number_string, number);
             } else {
-                fprintf(stdout, "NUMBER %s %g\n", number_string, number);
+                int i = token.length - 1;
+                while (number_string[i] == '0') i--;
+                number_string[i+1] = '\0';
+                fprintf(stdout, "NUMBER %s %s\n", number_string, number_string);
             }
             break;
         }
