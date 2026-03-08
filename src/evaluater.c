@@ -10,6 +10,8 @@ Value evaluate(Expr *expr){
     switch (expr->type){
         case EXPR_LITERAL:
             return visit_literal_expr(expr);
+        case EXPR_GROUPING:
+            return visit_grouping_expr(expr);
     }
 
     return NIL_VAL;
