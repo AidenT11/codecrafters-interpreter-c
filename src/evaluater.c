@@ -21,7 +21,7 @@ Value evaluate(Expr *expr){
             return visit_binary_expr(expr);
     }
 
-    return NULL;
+    return NIL_VAL;
 }
 
 static Value visit_literal_expr(Expr *expr){
@@ -40,5 +40,5 @@ static Value visit_unary_expr(Expr *expr){
             return NUMBER_VAL(-AS_NUMBER(right));
     }
 
-    return NULL;
+    return NIL_VAL;
 }
