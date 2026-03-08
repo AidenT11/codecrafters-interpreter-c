@@ -2,6 +2,7 @@
 #include <stdio.h>
 
 #include "value.h"
+#include "object.h"
 #include "ast.h"
 
 static Value visit_literal_expr(Expr *expr);
@@ -61,6 +62,10 @@ static Value visit_binary_expr(Expr *expr){
         case TOKEN_PLUS:
             if (IS_NUMBER(left) && IS_NUMBER(right)){
                 return NUMBER_VAL(AS_NUMBER(left) + AS_NUMBER(right));
+            }
+
+            if (IS_OBJ(left) && IS_OBJ(right)){
+                return OBJ_VAL(concat_strings(AS_CSTRING(left), AS_CSTRING(right)))
             }
             
             break;

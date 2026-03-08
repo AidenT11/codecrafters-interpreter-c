@@ -29,7 +29,8 @@ static bool is_obj_type(Value value, ObjType type){
 #define AS_STRING(value) ((ObjString*)AS_OBJ(value))
 #define AS_CSTRING(value) (((ObjString*)AS_OBJ(value))->chars)
 
-ObjString* copy_string(const char* chars, int length);
+ObjString *copy_string(const char* chars, int length);
+ObjString *concat_strings(const char* chars_one, const char* chars_two);
 void print_object(Value value);
 
 #endif
