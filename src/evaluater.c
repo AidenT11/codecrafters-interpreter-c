@@ -40,7 +40,8 @@ static Value visit_unary_expr(Expr *expr){
 
     switch (expr->as.unary.operator.type){
         case TOKEN_MINUS:
-            return NUMBER_VAL(-AS_NUMBER(right));
+            if (IS_NUMBER(right)) return NUMBER_VAL(-AS_NUMBER(right));
+            error(right, "Operand must be a number.");
         case TOKEN_BANG:
             return BOOL_VAL(!AS_BOOL(is_truthy(right)));
     }
@@ -84,6 +85,11 @@ static Value visit_binary_expr(Expr *expr){
     }
 
     return NIL_VAL;
+}
+
+static void error(Value value, const char *message){
+    fprintf(stderr, "%s\n[line %d]", message, scanner.line);
+    exit(70);
 }
 
 static Value is_truthy(Value value){
