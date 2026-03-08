@@ -40,10 +40,10 @@ static Value visit_unary_expr(Expr *expr){
 
     switch (expr->as.unary.operator.type){
         case TOKEN_MINUS:
-            if (IS_NUMBER(right)) return NUMBER_VAL(-AS_NUMBER(right));
+            if (IS_NUMBER(right)) return NUMBER_VAL(-AS_NUMBER(right), right.line);
             error(right, "Operand must be a number.");
         case TOKEN_BANG:
-            return BOOL_VAL(!AS_BOOL(is_truthy(right)));
+            return BOOL_VAL(!AS_BOOL(is_truthy(right)), right.line);
     }
 
     return NIL_VAL;
@@ -95,5 +95,5 @@ static void error(Value value, const char *message){
 static Value is_truthy(Value value){
     if (IS_NIL(value)) return BOOL_VAL(false, value.line);
     if (IS_BOOL(value)) return BOOL_VAL(AS_BOOL(value), value.line);
-    return BOOL_VAL(true);
+    return BOOL_VAL(true, value.line);
 }
