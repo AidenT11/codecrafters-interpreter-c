@@ -32,7 +32,7 @@ int main(int argc, char *argv[]) {
 
     } else if (strcmp(command, "parse") == 0){
         parse(source);
-    } else if (strcmp(command, "parse") == 0){
+    } else if (strcmp(command, "evaluate") == 0){
         interpret(source);
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
