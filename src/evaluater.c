@@ -12,7 +12,7 @@ Value evaluate(Expr *expr){
             return visit_literal_expr(expr);
     }
 
-    return NULL;
+    return NIL_VAL;
 }
 
 static Value visit_literal_expr(Expr *expr){
