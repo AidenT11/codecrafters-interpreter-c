@@ -18,3 +18,7 @@ Value evaluate(Expr *expr){
 static Value visit_literal_expr(Expr *expr){
     return expr->as.literal;
 }
+
+static Value visit_grouping_expr(Expr *expr){
+    return evaluate(expr->as.grouping.expression);
+}
