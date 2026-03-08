@@ -36,9 +36,14 @@ static Value visit_unary_expr(Expr *expr){
         case TOKEN_MINUS:
             return NUMBER_VAL(-AS_NUMBER(right));
         case TOKEN_BANG:
-            if(IS_NIL(right)) return BOOL_VAL(true);
-            return BOOL_VAL(!AS_BOOL(right));
+            return BOOL_VAL(!AS_BOOL(is_truthy(Value value)));
     }
 
     return NIL_VAL;
+}
+
+static Value is_truthy(Value value){
+    if (IS_NIL(value)) return BOOL_VAL(true);
+    if (IS_BOOL(value)) return BOOL_VAL(!AS_BOOL(value));
+    return BOOL_VAL(true);
 }
