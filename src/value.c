@@ -15,7 +15,7 @@ void print_value(Value value){
         case VAL_NUMBER:
             double num = AS_NUMBER(value);
             if (num == (int)num)
-                fprintf(stdout, "%d", num);
+                fprintf(stdout, "%f", num);
             else
                 fprintf(stdout, "%g", num);
             break;
