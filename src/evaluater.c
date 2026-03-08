@@ -5,6 +5,7 @@
 #include "ast.h"
 
 static Value visit_literal_expr(Expr *expr);
+static Value visit_grouping_expr(Expr *expr);
 
 Value evaluate(Expr *expr){
     switch (expr->type){
