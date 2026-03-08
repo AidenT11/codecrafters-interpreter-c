@@ -24,6 +24,7 @@ typedef struct{
 
 bool values_equal(Value a, Value b);
 void print_value(Value value);
+void evaluate_value(Value value);
 
 #define IS_BOOL(value)       ((value).type == VAL_BOOL)
 #define IS_NIL(value)        ((value).type == VAL_NIL)
