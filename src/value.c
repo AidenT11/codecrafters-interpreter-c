@@ -15,6 +15,27 @@ void print_value(Value value){
         case VAL_NUMBER:
             double num = AS_NUMBER(value);
             if (num == (int)num)
+                fprintf(stdout, "%.1lf", num);
+            else
+                fprintf(stdout, "%g", num);
+            break;
+        case VAL_OBJ:
+            print_object(value);
+            break;
+    }
+}
+
+void evaluate_value(Value value){
+    switch(value.type){
+        case VAL_BOOL:
+            fprintf(stdout, AS_BOOL(value) ? "true" : "false");
+            break;
+        case VAL_NIL:
+            fprintf(stdout, "nil");
+            break;
+        case VAL_NUMBER:
+            double num = AS_NUMBER(value);
+            if (num == (int)num)
                 fprintf(stdout, "%d", (int)num);
             else
                 fprintf(stdout, "%g", num);

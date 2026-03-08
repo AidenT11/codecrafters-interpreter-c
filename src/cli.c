@@ -44,7 +44,7 @@ void interpret(const char* source){
 
     Value value = evaluate(expr);
 
-    print_value(value);
+    evaluate_value(value);
 
     free_expression(expr);
 }
