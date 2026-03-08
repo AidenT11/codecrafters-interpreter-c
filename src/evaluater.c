@@ -7,6 +7,7 @@
 static Value visit_literal_expr(Expr *expr);
 static Value visit_grouping_expr(Expr *expr);
 static Value visit_unary_expr(Expr *expr);
+static Value visit_binary_expr(Expr *expr);
 
 static Value is_truthy(Value value);
 
@@ -18,6 +19,8 @@ Value evaluate(Expr *expr){
             return visit_grouping_expr(expr);
         case EXPR_UNARY:
             return visit_unary_expr(expr);
+        case EXPR_BINARY:
+            return visit_binary_expr(expr);
     }
 
     return NIL_VAL;
@@ -34,11 +37,33 @@ static Value visit_grouping_expr(Expr *expr){
 static Value visit_unary_expr(Expr *expr){
     Value right = evaluate(expr->as.unary.expression);
 
-    switch(expr->as.unary.operator.type){
+    switch (expr->as.unary.operator.type){
         case TOKEN_MINUS:
             return NUMBER_VAL(-AS_NUMBER(right));
         case TOKEN_BANG:
             return BOOL_VAL(!AS_BOOL(is_truthy(right)));
+    }
+
+    return NIL_VAL;
+}
+
+static Value visit_binary_expr(Expr *expr){
+    Value left = evaluate(expr->as.binary.expression_left);
+    Value right = evaluate(expr->as.binary.expression_right);
+
+    switch (expr->as.binary.operator.type){
+        case TOKEN_MINUS:
+            return NUMBER_VAL(AS_NUMBER(left) - AS_NUMBER(right));
+        case TOKEN_SLASH:
+            return NUMBER_VAL(AS_NUMBER(left) / AS_NUMBER(right));
+        case TOKEN_STAR:
+            return NUMBER_VAL(AS_NUMBER(left) * AS_NUMBER(right));
+        case TOKEN_PLUS:
+            if (IS_NUMBER(left) && IS_NUMBER(right)){
+                return NUMBER_VAL(AS_NUMBER(left) + AS_NUMBER(right));
+            }
+            
+            break;
     }
 
     return NIL_VAL;
