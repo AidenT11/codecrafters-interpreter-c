@@ -8,6 +8,8 @@ static Value visit_literal_expr(Expr *expr);
 static Value visit_grouping_expr(Expr *expr);
 static Value visit_unary_expr(Expr *expr);
 
+static Value is_truthy(Value value);
+
 Value evaluate(Expr *expr){
     switch (expr->type){
         case EXPR_LITERAL:
