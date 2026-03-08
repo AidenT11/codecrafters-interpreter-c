@@ -58,9 +58,11 @@ static Value visit_binary_expr(Expr *expr){
         case TOKEN_MINUS:
             return NUMBER_VAL(AS_NUMBER(left) - AS_NUMBER(right), left.line);
         case TOKEN_SLASH:
-            return NUMBER_VAL(AS_NUMBER(left) / AS_NUMBER(right), left.line);
+            if (IS_NUMBER(left) && IS_NUMBER(right)) return NUMBER_VAL(AS_NUMBER(left) / AS_NUMBER(right), left.line);
+            error(left, "Operands must be numbers.");
         case TOKEN_STAR:
-            return NUMBER_VAL(AS_NUMBER(left) * AS_NUMBER(right), left.line);
+            if (IS_NUMBER(left) && IS_NUMBER(right)) return NUMBER_VAL(AS_NUMBER(left) * AS_NUMBER(right), left.line);
+            Operands must be numbers.
         case TOKEN_PLUS:
             if (IS_NUMBER(left) && IS_NUMBER(right)){
                 return NUMBER_VAL(AS_NUMBER(left) + AS_NUMBER(right), left.line);
