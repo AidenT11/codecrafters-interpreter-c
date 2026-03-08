@@ -204,19 +204,19 @@ static Expr *unary(){
 
 //primary -> "nil" | "false" | "true" | NUMBER | STRING | "(" EXPRESSION ")"
 static Expr *primary(){
-    if (match(TOKEN_NIL)) return make_literal_expr(NIL_VAL);
+    if (match(TOKEN_NIL)) return make_literal_expr(NIL_VAL(parser.previous.line));
 
-    if (match(TOKEN_FALSE)) return make_literal_expr(BOOL_VAL(false));
+    if (match(TOKEN_FALSE)) return make_literal_expr(BOOL_VAL(false, parser.previous.line));
     
-    if (match(TOKEN_TRUE)) return make_literal_expr(BOOL_VAL(true));
+    if (match(TOKEN_TRUE)) return make_literal_expr(BOOL_VAL(true, parser.previous.line));
 
     if (match(TOKEN_NUMBER)){
         double num = strtod(parser.previous.start, NULL);
-        return make_literal_expr(NUMBER_VAL(num));
+        return make_literal_expr(NUMBER_VAL(num, parser.previous.line));
     }
 
     if (match(TOKEN_STRING))
-        return make_literal_expr(OBJ_VAL(copy_string(parser.previous.start + 1, parser.previous.length - 2)));
+        return make_literal_expr(OBJ_VAL(copy_string(parser.previous.start + 1, parser.previous.length - 2), parser.previous.line));
 
     if (match(TOKEN_LEFT_PAREN)){
         Expr *expr = expression();

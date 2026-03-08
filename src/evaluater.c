@@ -88,7 +88,7 @@ static Value visit_binary_expr(Expr *expr){
 }
 
 static void error(Value value, const char *message){
-    fprintf(stderr, "%s\n[line %d]", message, scanner.line);
+    fprintf(stderr, "%s\n[line %d]", message, value.line);
     exit(70);
 }
 

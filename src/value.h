@@ -15,6 +15,7 @@ typedef enum{
 
 typedef struct{
     ValueType type;
+    int line;
     union{
         bool boolean;
         double number;
@@ -35,9 +36,9 @@ void evaluate_value(Value value);
 #define AS_NUMBER(value)     ((value).as.number)
 #define AS_OBJ(value)        ((value).as.obj)
 
-#define BOOL_VAL(value)      ((Value){VAL_BOOL, {.boolean = value}})
-#define NIL_VAL              ((Value){VAL_NIL, {.number = 0}})
-#define NUMBER_VAL(value)    ((Value){VAL_NUMBER, {.number = value}})
-#define OBJ_VAL(object)      ((Value){VAL_OBJ, {.obj = (Obj*)object}})
+#define BOOL_VAL(value, line)      ((Value){VAL_BOOL, {.boolean = value}})
+#define NIL_VAL(line)              ((Value){VAL_NIL, {.number = 0}})
+#define NUMBER_VAL(value, line)    ((Value){VAL_NUMBER, {.number = value}})
+#define OBJ_VAL(object, line)      ((Value){VAL_OBJ, {.obj = (Obj*)object}})
 
 #endif
