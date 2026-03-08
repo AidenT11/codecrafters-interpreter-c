@@ -45,7 +45,7 @@ static Value visit_unary_expr(Expr *expr){
 }
 
 static Value is_truthy(Value value){
-    if (IS_NIL(value)) return BOOL_VAL(true);
-    if (IS_BOOL(value)) return BOOL_VAL(!AS_BOOL(value));
+    if (IS_NIL(value)) return BOOL_VAL(false);
+    if (IS_BOOL(value)) return BOOL_VAL(AS_BOOL(value));
     return BOOL_VAL(true);
 }
