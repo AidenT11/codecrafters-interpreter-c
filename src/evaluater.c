@@ -56,7 +56,8 @@ static Value visit_binary_expr(Expr *expr){
 
     switch (expr->as.binary.operator.type){
         case TOKEN_MINUS:
-            return NUMBER_VAL(AS_NUMBER(left) - AS_NUMBER(right), left.line);
+            if (IS_NUMBER(left) && IS_NUMBER(right)) return NUMBER_VAL(AS_NUMBER(left) - AS_NUMBER(right), left.line);
+            error(left, "Operands must be numbers.");
         case TOKEN_SLASH:
             if (IS_NUMBER(left) && IS_NUMBER(right)) return NUMBER_VAL(AS_NUMBER(left) / AS_NUMBER(right), left.line);
             error(left, "Operands must be numbers.");
