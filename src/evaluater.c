@@ -55,33 +55,33 @@ static Value visit_binary_expr(Expr *expr){
 
     switch (expr->as.binary.operator.type){
         case TOKEN_MINUS:
-            return NUMBER_VAL(AS_NUMBER(left) - AS_NUMBER(right));
+            return NUMBER_VAL(AS_NUMBER(left) - AS_NUMBER(right), left.line);
         case TOKEN_SLASH:
-            return NUMBER_VAL(AS_NUMBER(left) / AS_NUMBER(right));
+            return NUMBER_VAL(AS_NUMBER(left) / AS_NUMBER(right), left.line);
         case TOKEN_STAR:
-            return NUMBER_VAL(AS_NUMBER(left) * AS_NUMBER(right));
+            return NUMBER_VAL(AS_NUMBER(left) * AS_NUMBER(right), left.line);
         case TOKEN_PLUS:
             if (IS_NUMBER(left) && IS_NUMBER(right)){
-                return NUMBER_VAL(AS_NUMBER(left) + AS_NUMBER(right));
+                return NUMBER_VAL(AS_NUMBER(left) + AS_NUMBER(right), left.line);
             }
 
             if (IS_OBJ(left) && IS_OBJ(right)){
-                return OBJ_VAL(concat_strings(AS_CSTRING(left), AS_CSTRING(right)));
+                return OBJ_VAL(concat_strings(AS_CSTRING(left), AS_CSTRING(right)), left.line);
             }
             
             break;
         case TOKEN_GREATER:
-            return BOOL_VAL(AS_NUMBER(left) > AS_NUMBER(right));
+            return BOOL_VAL(AS_NUMBER(left) > AS_NUMBER(right), left.line);
         case TOKEN_GREATER_EQUAL:
-            return BOOL_VAL(AS_NUMBER(left) >= AS_NUMBER(right));
+            return BOOL_VAL(AS_NUMBER(left) >= AS_NUMBER(right), left.line);
         case TOKEN_LESS:
-            return BOOL_VAL(AS_NUMBER(left) < AS_NUMBER(right));
+            return BOOL_VAL(AS_NUMBER(left) < AS_NUMBER(right), left.line);
         case TOKEN_LESS_EQUAL:
-            return BOOL_VAL(AS_NUMBER(left) <= AS_NUMBER(right));
+            return BOOL_VAL(AS_NUMBER(left) <= AS_NUMBER(right), left.line);
         case TOKEN_BANG_EQUAL:
-            return BOOL_VAL(!values_equal(left, right));
+            return BOOL_VAL(!values_equal(left, right), left.line);
         case TOKEN_EQUAL_EQUAL:
-            return BOOL_VAL(values_equal(left, right));
+            return BOOL_VAL(values_equal(left, right), left.line);
     }
 
     return NIL_VAL;
@@ -93,7 +93,7 @@ static void error(Value value, const char *message){
 }
 
 static Value is_truthy(Value value){
-    if (IS_NIL(value)) return BOOL_VAL(false);
-    if (IS_BOOL(value)) return BOOL_VAL(AS_BOOL(value));
+    if (IS_NIL(value)) return BOOL_VAL(false, value.line);
+    if (IS_BOOL(value)) return BOOL_VAL(AS_BOOL(value), value.line);
     return BOOL_VAL(true);
 }
