@@ -75,13 +75,17 @@ static Value visit_binary_expr(Expr *expr){
 
             error(left, "Operands must be two numbers or two strings.");
         case TOKEN_GREATER:
-            return BOOL_VAL(AS_NUMBER(left) > AS_NUMBER(right), left.line);
+            if (IS_NUMBER(left) && IS_NUMBER(right)) return BOOL_VAL(AS_NUMBER(left) > AS_NUMBER(right), left.line);
+            error(left, "Operands must be numbers.");
         case TOKEN_GREATER_EQUAL:
-            return BOOL_VAL(AS_NUMBER(left) >= AS_NUMBER(right), left.line);
+            if (IS_NUMBER(left) && IS_NUMBER(right)) return BOOL_VAL(AS_NUMBER(left) >= AS_NUMBER(right), left.line);
+            error(left, "Operands must be numbers.");
         case TOKEN_LESS:
-            return BOOL_VAL(AS_NUMBER(left) < AS_NUMBER(right), left.line);
+            if (IS_NUMBER(left) && IS_NUMBER(right)) return BOOL_VAL(AS_NUMBER(left) < AS_NUMBER(right), left.line);
+            error(left, "Operands must be numbers.");
         case TOKEN_LESS_EQUAL:
-            return BOOL_VAL(AS_NUMBER(left) <= AS_NUMBER(right), left.line);
+            if (IS_NUMBER(left) && IS_NUMBER(right)) return BOOL_VAL(AS_NUMBER(left) <= AS_NUMBER(right), left.line);
+            error(left, "Operands must be numbers.");
         case TOKEN_BANG_EQUAL:
             return BOOL_VAL(!values_equal(left, right), left.line);
         case TOKEN_EQUAL_EQUAL:
