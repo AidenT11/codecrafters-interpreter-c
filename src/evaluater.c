@@ -72,8 +72,8 @@ static Value visit_binary_expr(Expr *expr){
             if (IS_OBJ(left) && IS_OBJ(right)){
                 return OBJ_VAL(concat_strings(AS_CSTRING(left), AS_CSTRING(right)), left.line);
             }
-            
-            break;
+
+            error(left, "Operands must be two numbers or two strings.");
         case TOKEN_GREATER:
             return BOOL_VAL(AS_NUMBER(left) > AS_NUMBER(right), left.line);
         case TOKEN_GREATER_EQUAL:
