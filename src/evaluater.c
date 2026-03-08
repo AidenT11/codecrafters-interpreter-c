@@ -65,7 +65,7 @@ static Value visit_binary_expr(Expr *expr){
             }
 
             if (IS_OBJ(left) && IS_OBJ(right)){
-                return OBJ_VAL(concat_strings(AS_CSTRING(left), AS_CSTRING(right)))
+                return OBJ_VAL(concat_strings(AS_CSTRING(left), AS_CSTRING(right)));
             }
             
             break;
