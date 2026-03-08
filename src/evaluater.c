@@ -69,6 +69,14 @@ static Value visit_binary_expr(Expr *expr){
             }
             
             break;
+        case TOKEN_GREATER:
+            return BOOL_VAL(AS_NUMBER(left) > AS_NUMBER(right));
+        case TOKEN_GREATER_EQUAL:
+            return BOOL_VAL(AS_NUMBER(left) >= AS_NUMBER(right));
+        case TOKEN_LESS:
+            return BOOL_VAL(AS_NUMBER(left) < AS_NUMBER(right));
+        case TOKEN_LESS_EQUAL:
+            return BOOL_VAL(AS_NUMBER(left) <= AS_NUMBER(right));
     }
 
     return NIL_VAL;
