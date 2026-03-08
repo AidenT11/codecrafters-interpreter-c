@@ -10,7 +10,7 @@ static Value visit_grouping_expr(Expr *expr);
 static Value visit_unary_expr(Expr *expr);
 static Value visit_binary_expr(Expr *expr);
 
-static void error(Value value, const char *message)
+static void error(Value value, const char *message);
 static Value is_truthy(Value value);
 
 Value evaluate(Expr *expr){
