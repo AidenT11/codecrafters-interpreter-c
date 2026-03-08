@@ -37,7 +37,7 @@ static Value visit_unary_expr(Expr *expr){
 
     switch(expr->as.unary.operator.type){
         case TOKEN_MINUS:
-            return -right;
+            return NUMBER_VAL(-AS_NUMBER(right));
     }
 
     return NULL;
