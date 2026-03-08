@@ -5,6 +5,7 @@
 #include "scanner.h"
 #include "ast.h"
 #include "object.h"
+#include "evaluater.h"
 
 void tokenise(const char* source){
     init_scanner(source);
@@ -32,6 +33,18 @@ void parse(const char* source){
     Expr* expr = parse_expression();
 
     disassemble_expression(expr);
+
+    free_expression(expr);
+}
+
+void interpret(const char* source){
+    init_scanner(source);
+
+    Expr* expr = parse_expression();
+
+    Value value = evaluate(expr);
+
+    print_value(value);
 
     free_expression(expr);
 }

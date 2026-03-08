@@ -35,6 +35,8 @@ struct Expr{
 
 Expr *make_literal_expr(Value value);
 Expr *make_grouping_expr(Expr* expression);
+Expr *make_unary_expr(Token operator, Expr *expression);
+Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_right);
 
 void free_expression(Expr* expr);
 

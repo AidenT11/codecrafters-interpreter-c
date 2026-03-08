@@ -32,6 +32,8 @@ int main(int argc, char *argv[]) {
 
     } else if (strcmp(command, "parse") == 0){
         parse(source);
+    } else if (strcmp(command, "parse") == 0){
+        interpret(source);
     } else {
         fprintf(stderr, "Unknown command: %s\n", command);
         return 1;
