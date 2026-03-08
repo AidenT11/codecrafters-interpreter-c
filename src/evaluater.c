@@ -77,6 +77,10 @@ static Value visit_binary_expr(Expr *expr){
             return BOOL_VAL(AS_NUMBER(left) < AS_NUMBER(right));
         case TOKEN_LESS_EQUAL:
             return BOOL_VAL(AS_NUMBER(left) <= AS_NUMBER(right));
+        case TOKEN_BANG_EQUAL:
+            return BOOL_VAL(!values_equal(left, right));
+        case TOKEN_EQUAL_EQUAL:
+            return BOOL_VAL(values_equal(left, right));
     }
 
     return NIL_VAL;
