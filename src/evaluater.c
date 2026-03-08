@@ -38,7 +38,7 @@ static Value visit_unary_expr(Expr *expr){
         case TOKEN_MINUS:
             return NUMBER_VAL(-AS_NUMBER(right));
         case TOKEN_BANG:
-            return BOOL_VAL(!AS_BOOL(is_truthy(value)));
+            return BOOL_VAL(!AS_BOOL(is_truthy(right)));
     }
 
     return NIL_VAL;
