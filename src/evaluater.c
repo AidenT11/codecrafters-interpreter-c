@@ -7,7 +7,6 @@
 static Value visit_literal_expr(Expr *expr);
 static Value visit_grouping_expr(Expr *expr);
 static Value visit_unary_expr(Expr *expr);
-static Value visit_binary_expr(Expr *expr);
 
 Value evaluate(Expr *expr){
     switch (expr->type){
@@ -17,8 +16,6 @@ Value evaluate(Expr *expr){
             return visit_grouping_expr(expr);
         case EXPR_UNARY:
             return visit_unary_expr(expr);
-        case EXPR_BINARY:
-            return visit_binary_expr(expr);
     }
 
     return NIL_VAL;
