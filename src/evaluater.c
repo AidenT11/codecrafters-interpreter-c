@@ -62,7 +62,7 @@ static Value visit_binary_expr(Expr *expr){
             error(left, "Operands must be numbers.");
         case TOKEN_STAR:
             if (IS_NUMBER(left) && IS_NUMBER(right)) return NUMBER_VAL(AS_NUMBER(left) * AS_NUMBER(right), left.line);
-            Operands must be numbers.
+            error(left, "Operands must be numbers.");
         case TOKEN_PLUS:
             if (IS_NUMBER(left) && IS_NUMBER(right)){
                 return NUMBER_VAL(AS_NUMBER(left) + AS_NUMBER(right), left.line);
