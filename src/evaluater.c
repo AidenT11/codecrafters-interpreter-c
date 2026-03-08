@@ -25,7 +25,7 @@ Value evaluate(Expr *expr){
             return visit_binary_expr(expr);
     }
 
-    return NIL_VAL;
+    return NIL_VAL(0);
 }
 
 static Value visit_literal_expr(Expr *expr){
@@ -47,7 +47,7 @@ static Value visit_unary_expr(Expr *expr){
             return BOOL_VAL(!AS_BOOL(is_truthy(right)), right.line);
     }
 
-    return NIL_VAL;
+    return NIL_VAL(0);
 }
 
 static Value visit_binary_expr(Expr *expr){
@@ -85,7 +85,7 @@ static Value visit_binary_expr(Expr *expr){
             return BOOL_VAL(values_equal(left, right), left.line);
     }
 
-    return NIL_VAL;
+    return NIL_VAL(0);
 }
 
 static void error(Value value, const char *message){
