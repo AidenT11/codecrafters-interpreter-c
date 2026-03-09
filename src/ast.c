@@ -263,7 +263,7 @@ Stmt *parse_statement(){
 static Stmt *print_statement(){
     Expr *expr = expression();
 
-    consume_runtime(TOKEN_SEMICOLON, "Expect ';' after value.", 70);
+    consume(TOKEN_SEMICOLON, "Expect ';' after value.", 70);
 
     return make_print_stmt(expr);
 }
@@ -271,7 +271,7 @@ static Stmt *print_statement(){
 static Stmt *expression_statement(){
     Expr *expr = expression();
 
-    consume_runtime(TOKEN_SEMICOLON, "Expect ';' after value.", 70);
+    consume(TOKEN_SEMICOLON, "Expect ';' after value.", 70);
 
     return make_expression_stmt(expr);
 }
