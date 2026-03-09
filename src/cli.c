@@ -7,7 +7,7 @@
 #include "object.h"
 #include "evaluater.h"
 
-void tokenise(const char* source){
+void tokenise(const char *source){
     init_scanner(source);
     
     bool error_occured = false;
@@ -27,7 +27,7 @@ void tokenise(const char* source){
         exit(65);
 }
 
-void parse(const char* source){
+void parse(const char *source){
     init_scanner(source);
 
     Expr* expr = parse_expression();
@@ -37,9 +37,20 @@ void parse(const char* source){
     free_expression(expr);
 }
 
-void interpret(const char* source){
+void evaluate(const char *source){
     init_scanner(source);
-    //init_parser();
+
+    Expr *expr = parse_expression();
+
+    Value value = evaluate_expression(expr);
+
+    evaluate_value(value);
+
+    free_expression(expr);
+}
+
+void interpret(const char *source){
+    init_scanner(source);
 
     for (;;){
         Stmt *stmt = parse_statement();
@@ -203,7 +214,7 @@ void disassemble_token(Token token){
     }
 }
 
-void disassemble_expression(Expr* expr){
+void disassemble_expression(Expr *expr){
     switch(expr->type){
         case EXPR_LITERAL:
             print_value(expr->as.literal);

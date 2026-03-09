@@ -52,8 +52,6 @@ Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_r
 Stmt *make_print_stmt(Expr *expression);
 Stmt *make_expression_stmt(Expr *expression);
 
-void init_parser();
-
 void free_statement(Stmt *stmt);
 void free_expression(Expr* expr);
 
