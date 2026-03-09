@@ -9,7 +9,7 @@
 
 void tokenise(const char *source);
 void parse(const char *source);
-void evaluate(const char *source)
+void evaluate(const char *source);
 void interpret(const char *source);
 
 void disassemble_token(Token token);
