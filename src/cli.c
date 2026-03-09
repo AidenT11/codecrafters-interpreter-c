@@ -41,7 +41,7 @@ void interpret(const char* source){
     init_scanner(source);
 
     for (;;){
-        Stmt *stmt = statement();
+        Stmt *stmt = parse_statement();
 
         execute_statement(stmt);
 

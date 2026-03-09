@@ -6,6 +6,7 @@
 #include "value.h"
 
 Value evaluate_expression(Expr *expr);
+void execute_statement(Stmt *stmt);
 
 static Value visit_literal_expr(Expr *expr);
 static Value visit_grouping_expr(Expr *expr);
