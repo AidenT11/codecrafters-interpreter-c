@@ -8,9 +8,4 @@
 Value evaluate_expression(Expr *expr);
 void execute_statement(Stmt *stmt);
 
-static Value visit_literal_expr(Expr *expr);
-static Value visit_grouping_expr(Expr *expr);
-static Value visit_unary_expr(Expr *expr);
-static Value visit_binary_expr(Expr *expr);
-
 #endif

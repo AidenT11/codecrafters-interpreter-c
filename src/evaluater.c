@@ -5,6 +5,14 @@
 #include "object.h"
 #include "ast.h"
 
+static Value visit_literal_expr(Expr *expr);
+static Value visit_grouping_expr(Expr *expr);
+static Value visit_unary_expr(Expr *expr);
+static Value visit_binary_expr(Expr *expr);
+
+static void visit_expression_statement(Stmt *stmt);
+static void visit_print_statement(Stmt *stmt);
+
 static void error(Value value, const char *message){
     fprintf(stderr, "%s\n[line %d]", message, value.line);
     exit(70);
@@ -114,6 +122,6 @@ static void visit_expression_statement(Stmt *stmt){
 }
 
 static void visit_print_statement(Stmt *stmt){
-    Value value = evaluate_expression(expr->expression)
+    Value value = evaluate_expression(expr->expression);
     evaluate_value(value);
 }
