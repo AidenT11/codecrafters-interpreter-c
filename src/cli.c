@@ -41,8 +41,6 @@ void interpret(const char* source){
     init_scanner(source);
 
     for (;;){
-        if (is_at_end()) break;
-
         Stmt *stmt = statement();
 
         execute_statement(stmt);

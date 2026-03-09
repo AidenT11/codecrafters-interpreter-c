@@ -248,6 +248,8 @@ static Expr *primary(){
 }
 
 Stmt *parse_statement(){
+    if (match(TOKEN_EOF)) exit(0);
+
     if (match(TOKEN_PRINT)) return print_statement();
 
     return expression_statement();
