@@ -256,7 +256,7 @@ Stmt *parse_statement(){
 }
 
 static Stmt *print_statement(){
-    Expr *expr = expression();
+    Expr *expr = parse_expression();
 
     consume(TOKEN_SEMICOLON, "Expect ';' after value.");
 
