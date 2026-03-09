@@ -55,11 +55,11 @@ static Value visit_literal_expr(Expr *expr){
 }
 
 static Value visit_grouping_expr(Expr *expr){
-    return evaluate(expr->as.grouping.expression);
+    return evaluate_expression(expr->as.grouping.expression);
 }
 
 static Value visit_unary_expr(Expr *expr){
-    Value right = evaluate(expr->as.unary.expression);
+    Value right = evaluate_expression(expr->as.unary.expression);
 
     switch (expr->as.unary.operator.type){
         case TOKEN_MINUS:
@@ -73,8 +73,8 @@ static Value visit_unary_expr(Expr *expr){
 }
 
 static Value visit_binary_expr(Expr *expr){
-    Value left = evaluate(expr->as.binary.expression_left);
-    Value right = evaluate(expr->as.binary.expression_right);
+    Value left = evaluate_expression(expr->as.binary.expression_left);
+    Value right = evaluate_expression(expr->as.binary.expression_right);
 
     switch (expr->as.binary.operator.type){
         case TOKEN_MINUS:
