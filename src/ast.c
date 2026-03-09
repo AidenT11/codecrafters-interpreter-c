@@ -119,15 +119,15 @@ void init_parser(){
     advance();
 }
 
-static Token consume(TokenType type, const char *message){
+static Token consume(TokenType type, const char *message, int code){
     if (check(type)) return advance();
 
-    error(peek(), message);
+    error(peek(), message, code);
 }
 
-static void error(Token token, const char *message){
+static void error(Token token, const char *message, int code){
     fprintf(stderr, "[line %d] Error at '%.*s': %s", token.line, token.length, token.start, message);
-    exit(65);
+    exit(code);
 }
 
 static void synchronise(){
@@ -244,11 +244,11 @@ static Expr *primary(){
 
     if (match(TOKEN_LEFT_PAREN)){
         Expr *expr = expression();
-        consume(TOKEN_RIGHT_PAREN, "Expect ')' after expression.");
+        consume(TOKEN_RIGHT_PAREN, "Expect ')' after expression.", 65);
         return make_grouping_expr(expr);
     }
 
-    error(peek(), "Expect expression.");
+    error(peek(), "Expect expression.", 65);
 }
 
 Stmt *parse_statement(){
@@ -263,7 +263,7 @@ Stmt *parse_statement(){
 static Stmt *print_statement(){
     Expr *expr = expression();
 
-    consume(TOKEN_SEMICOLON, "Expect ';' after value.");
+    consume_runtime(TOKEN_SEMICOLON, "Expect ';' after value.", 70);
 
     return make_print_stmt(expr);
 }
@@ -271,7 +271,7 @@ static Stmt *print_statement(){
 static Stmt *expression_statement(){
     Expr *expr = expression();
 
-    consume(TOKEN_SEMICOLON, "Expect ';' after value.");
+    consume_runtime(TOKEN_SEMICOLON, "Expect ';' after value.", 70);
 
     return make_expression_stmt(expr);
 }
