@@ -82,10 +82,6 @@ static Stmt *expression_statement();
 
 static void error(Token token, const char *message);
 
-static void init_parser(){
-    advance();
-}
-
 static bool is_at_end(){
     return parser.current.type == TOKEN_EOF;
 }
@@ -117,6 +113,10 @@ static bool match(TokenType type){
     }
 
     return false;
+}
+
+static void init_parser(){
+    advance();
 }
 
 static Token consume(TokenType type, const char *message){
