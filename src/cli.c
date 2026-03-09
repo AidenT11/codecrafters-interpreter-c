@@ -42,7 +42,7 @@ void interpret(const char* source){
 
     Expr* expr = parse_expression();
 
-    Value value = evaluate(expr);
+    Value value = evaluate_expression(expr);
 
     evaluate_value(value);
 

@@ -5,7 +5,7 @@
 #include "scanner.h"
 #include "value.h"
 
-Value evaluate(Expr *expr);
+Value evaluate_expression(Expr *expr);
 
 static Value visit_literal_expr(Expr *expr);
 static Value visit_grouping_expr(Expr *expr);

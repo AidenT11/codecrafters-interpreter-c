@@ -16,7 +16,7 @@ static Value is_truthy(Value value){
     return BOOL_VAL(true, value.line);
 }
 
-Value evaluate(Expr *expr){
+Value evaluate_expression(Expr *expr){
     switch (expr->type){
         case EXPR_LITERAL:
             return visit_literal_expr(expr);
