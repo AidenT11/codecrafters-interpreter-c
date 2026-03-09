@@ -39,6 +39,7 @@ void parse(const char* source){
 
 void interpret(const char* source){
     init_scanner(source);
+    init_parser();
 
     for (;;){
         Stmt *stmt = parse_statement();

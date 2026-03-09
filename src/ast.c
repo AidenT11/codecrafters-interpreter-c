@@ -82,6 +82,10 @@ static Stmt *expression_statement();
 
 static void error(Token token, const char *message);
 
+static void init_parser(){
+    advance();
+}
+
 static bool is_at_end(){
     return parser.current.type == TOKEN_EOF;
 }
@@ -248,8 +252,6 @@ static Expr *primary(){
 }
 
 Stmt *parse_statement(){
-    advance();
-    
     if (match(TOKEN_EOF)) exit(0);
 
     if (match(TOKEN_PRINT)) return print_statement();
