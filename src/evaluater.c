@@ -118,10 +118,10 @@ static Value visit_binary_expr(Expr *expr){
 }
 
 static void visit_expression_statement(Stmt *stmt){
-    evaluate_expression(expr->expression);
+    evaluate_expression(stmt->expression);
 }
 
 static void visit_print_statement(Stmt *stmt){
-    Value value = evaluate_expression(expr->expression);
+    Value value = evaluate_expression(stmt->expression);
     evaluate_value(value);
 }
