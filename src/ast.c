@@ -115,7 +115,7 @@ static bool match(TokenType type){
     return false;
 }
 
-static void init_parser(){
+void init_parser(){
     advance();
 }
 
