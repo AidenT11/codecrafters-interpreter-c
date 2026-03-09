@@ -5,13 +5,16 @@
 #include "object.h"
 #include "ast.h"
 
-static Value visit_literal_expr(Expr *expr);
-static Value visit_grouping_expr(Expr *expr);
-static Value visit_unary_expr(Expr *expr);
-static Value visit_binary_expr(Expr *expr);
+static void error(Value value, const char *message){
+    fprintf(stderr, "%s\n[line %d]", message, value.line);
+    exit(70);
+}
 
-static void error(Value value, const char *message);
-static Value is_truthy(Value value);
+static Value is_truthy(Value value){
+    if (IS_NIL(value)) return BOOL_VAL(false, value.line);
+    if (IS_BOOL(value)) return BOOL_VAL(AS_BOOL(value), value.line);
+    return BOOL_VAL(true, value.line);
+}
 
 Value evaluate(Expr *expr){
     switch (expr->type){
@@ -93,15 +96,4 @@ static Value visit_binary_expr(Expr *expr){
     }
 
     return NIL_VAL(0);
-}
-
-static void error(Value value, const char *message){
-    fprintf(stderr, "%s\n[line %d]", message, value.line);
-    exit(70);
-}
-
-static Value is_truthy(Value value){
-    if (IS_NIL(value)) return BOOL_VAL(false, value.line);
-    if (IS_BOOL(value)) return BOOL_VAL(AS_BOOL(value), value.line);
-    return BOOL_VAL(true, value.line);
 }
