@@ -52,6 +52,24 @@ Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_r
     return expr;
 }
 
+Stmt *make_print_stmt(Expr *expression){
+    Stmt *stmt = malloc(sizeof(Stmt));
+
+    stmt->type = STMT_PRINT;
+    stmt->expression = expression;
+
+    return stmt;
+}
+
+Stmt *make_expression_stmt(Expr *expression){
+    Stmt *stmt = malloc(sizeof(Stmt));
+
+    stmt->type = STMT_EXPRESSION;
+    stmt->expression = expression;
+
+    return stmt;
+}
+
 static Expr *expression();
 static Expr *equality();
 static Expr *comparison();
@@ -225,6 +243,32 @@ static Expr *primary(){
     }
 
     error(peek(), "Expect expression.");
+}
+
+Stmt *parse_statement(){
+    if (match(TOKEN_PRINT)) return print_statement();
+
+    return expression_statement();
+}
+
+static Stmt *print_statement(){
+    Expr *expr = expression();
+
+    consume(TOKEN_SEMICOLON, "Expect ';' after value.");
+
+    return make_print_stmt(expr);
+}
+
+static Stmt *expression_statement(){
+    Expr *expr = expression();
+
+    consume(TOKEN_SEMICOLON, "Expect ';' after value.");
+
+    return make_expression_stmt(expr);
+}
+
+void free_statement(Stmt *stmt){
+    free(stmt);
 }
 
 void free_expression(Expr *expr){

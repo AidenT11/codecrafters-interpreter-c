@@ -40,13 +40,15 @@ void parse(const char* source){
 void interpret(const char* source){
     init_scanner(source);
 
-    Expr* expr = parse_expression();
+    for (;;){
+        if (is_at_end()) break;
 
-    Value value = evaluate_expression(expr);
+        Stmt *stmt = statement();
 
-    evaluate_value(value);
+        execute_statement(stmt);
 
-    free_expression(expr);
+        free_statement(stmt);
+    }
 }
 
 void disassemble_token(Token token){

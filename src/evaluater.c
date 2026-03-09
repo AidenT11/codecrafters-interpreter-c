@@ -16,8 +16,19 @@ static Value is_truthy(Value value){
     return BOOL_VAL(true, value.line);
 }
 
+void execute_statement(Stmt *stmt){
+    switch(stmt->type){
+        case STMT_PRINT:
+            visit_print_statement(stmt);
+            break;
+        case STMT_EXPRESSION:
+            visit_expression_statement(stmt);
+            break;
+    }
+}
+
 Value evaluate_expression(Expr *expr){
-    switch (expr->type){
+    switch(expr->type){
         case EXPR_LITERAL:
             return visit_literal_expr(expr);
         case EXPR_GROUPING:
@@ -96,4 +107,13 @@ static Value visit_binary_expr(Expr *expr){
     }
 
     return NIL_VAL(0);
+}
+
+static void visit_expression_statement(Stmt *stmt){
+    evaluate_expression(expr->expression);
+}
+
+static void visit_print_statement(Stmt *stmt){
+    Value value = evaluate_expression(expr->expression)
+    evaluate_value(value);
 }
