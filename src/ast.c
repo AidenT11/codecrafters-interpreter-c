@@ -248,8 +248,9 @@ static Expr *primary(){
 }
 
 Stmt *parse_statement(){
+    if (is_at_end()) exit(0);
+    
     advance();
-    if (parser.current.type == TOKEN_EOF) fprintf(stdout, "%.*s, %s", parser.previous.length, parser.previous.start, parser.current.length, parser.current.start);
 
     if (match(TOKEN_PRINT)) return print_statement();
 
