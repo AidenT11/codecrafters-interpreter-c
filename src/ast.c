@@ -80,7 +80,7 @@ static Expr *primary();
 static Stmt *print_statement();
 static Stmt *expression_statement();
 
-static void error(Token token, const char *message);
+static void error(Token token, const char *message, int code);
 
 static bool is_at_end(){
     return parser.current.type == TOKEN_EOF;
