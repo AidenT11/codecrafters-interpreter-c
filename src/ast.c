@@ -115,6 +115,10 @@ static bool match(TokenType type){
     return false;
 }
 
+void init_parser(){
+    advance();
+}
+
 static Token consume(TokenType type, const char *message, int code){
     if (check(type)) return advance();
 
@@ -248,8 +252,6 @@ static Expr *primary(){
 }
 
 Stmt *parse_statement(){
-    advance();
-
     if (match(TOKEN_PRINT)) return print_statement();
 
     return expression_statement();
