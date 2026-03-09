@@ -32,6 +32,8 @@ typedef struct{
 
 void init_scanner(const char* source);
 
+bool is_at_end();
+
 Token scan_token();
 
 #endif

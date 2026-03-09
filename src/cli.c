@@ -42,6 +42,8 @@ void interpret(const char* source){
     init_parser();
 
     for (;;){
+        if (is_at_end()) exit(0);
+
         Stmt *stmt = parse_statement();
 
         execute_statement(stmt);
