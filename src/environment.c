@@ -160,7 +160,7 @@ Var *var_table_delete(VarHashTable *var_table, const char *name){
 
     if (var_table->vars[index] == NULL){
         return NULL;
-    } else if (strcmp(var_table->vars[index]->name, var->name) == 0){
+    } else if (strcmp(var_table->vars[index]->name, name) == 0){
         Var *var = var_table->vars[index];
         var_table->vars[index] = NULL;
         var_table->count--;
@@ -171,7 +171,7 @@ Var *var_table_delete(VarHashTable *var_table, const char *name){
 
             if (var_table->vars[check_index] == NULL){
                 return NULL;
-            } else if (strcmp(var_table->vars[check_index]->name, var->name) == 0){
+            } else if (strcmp(var_table->vars[check_index]->name, name) == 0){
                 Var *var = var_table->vars[check_index];
                 var_table->vars[check_index] = NULL;
                 var_table->count--;
