@@ -218,7 +218,7 @@ static Expr *assignment(){
         }
     }
 
-    fprintf("Hmmmm");
+    fprintf(stdout, "Hmmmm");
     return expr;
 }
 
