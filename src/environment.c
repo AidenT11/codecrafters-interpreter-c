@@ -22,6 +22,8 @@ VarHashTable *init_var_table(size_t size){
     return table;
 }
 
+static VarHashTable *var_table_rehash(VarHashTable *var_table);
+
 static bool is_prime(size_t n){
     size_t i = 2;
 
