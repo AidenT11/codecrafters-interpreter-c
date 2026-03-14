@@ -192,9 +192,7 @@ Expr *parse_expression(){
 Stmt *parse_statement(){
     advance();
 
-    if (is_at_end()){
-        fprintf(stdout, "At end on line %d", peek().line);
-    }
+    if (is_at_end()) exit(0);
 
     return program();
 }
