@@ -163,7 +163,7 @@ static void visit_expression_statement(Stmt *stmt){
 
 static void visit_print_statement(Stmt *stmt){
     Value value = evaluate_expression(stmt->expression);
-    print_value(value);
+    fprintf(stdout, "%f", value.as.number);
     evaluate_value(value);
     fprintf(stdout, "\n");
 }
