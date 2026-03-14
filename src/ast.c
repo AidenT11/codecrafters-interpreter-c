@@ -213,12 +213,11 @@ static Expr *assignment(){
 
         if (expr->type == EXPR_VARIABLE){
             Token name = expr->as.variable.name;
-            fprintf(stdout, "Yo we making assignment expression");
+
             return make_assignment_expr(name, value);
         }
     }
 
-    fprintf(stdout, "Hmmmm");
     return expr;
 }
 
