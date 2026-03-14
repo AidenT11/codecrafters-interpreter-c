@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <String.h>
 
 #include "environment.h"
 #include "value.h"
