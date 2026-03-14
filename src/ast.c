@@ -13,7 +13,7 @@ typedef struct {
 
 Parser parser;
 
-Expr *make_literal_expr(Value value){
+static Expr *make_literal_expr(Value value){
     Expr *expr = malloc(sizeof(Expr));
 
     expr->type = EXPR_LITERAL;
@@ -22,7 +22,7 @@ Expr *make_literal_expr(Value value){
     return expr;
 }
 
-Expr *make_grouping_expr(Expr *expression){
+static Expr *make_grouping_expr(Expr *expression){
     Expr *expr = malloc(sizeof(Expr));
 
     expr->type = EXPR_GROUPING;
@@ -31,7 +31,7 @@ Expr *make_grouping_expr(Expr *expression){
     return expr;
 }
 
-Expr *make_unary_expr(Token operator, Expr *expression){
+static Expr *make_unary_expr(Token operator, Expr *expression){
     Expr *expr = malloc(sizeof(Expr));
 
     expr->type = EXPR_UNARY;
@@ -41,7 +41,7 @@ Expr *make_unary_expr(Token operator, Expr *expression){
     return expr;
 }
 
-Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_right){
+static Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_right){
     Expr *expr = malloc(sizeof(Expr));
 
     expr->type = EXPR_BINARY;
@@ -52,7 +52,26 @@ Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_r
     return expr;
 }
 
-Stmt *make_print_stmt(Expr *expression){
+static Expr *make_variable_expr(Token name){
+    Expr *expr = malloc(sizeof(Expr));
+
+    expr->type = EXPR_VARIABLE;
+    expr->as.variable.name = name;
+
+    return expr;
+}
+
+static Expr *make_assignment_expr(Token name, Expr *expression){
+    Expr *expr = malloc(sizeof(Expr));
+
+    expr->type = EXPR_ASSIGNMENT;
+    expr->as.assignment.name = name;
+    expr->as.assignment.expression = expression;
+
+    return expr;
+}
+
+static Stmt *make_print_stmt(Expr *expression){
     Stmt *stmt = malloc(sizeof(Stmt));
 
     stmt->type = STMT_PRINT;
@@ -61,7 +80,7 @@ Stmt *make_print_stmt(Expr *expression){
     return stmt;
 }
 
-Stmt *make_expression_stmt(Expr *expression){
+static Stmt *make_expression_stmt(Expr *expression){
     Stmt *stmt = malloc(sizeof(Stmt));
 
     stmt->type = STMT_EXPRESSION;
@@ -70,7 +89,18 @@ Stmt *make_expression_stmt(Expr *expression){
     return stmt;
 }
 
+static Stmt *make_variable_expr(Token name, Expr* initialiser){
+    Stmt *stmt = malloc(sizeof(Stmt));
+
+    stmt->type = STMT_VAR;
+    stmt->expression = initialiser;
+    stmt->name = name;
+
+    return stmt;
+}
+
 static Expr *expression();
+static Expr *assignment();
 static Expr *equality();
 static Expr *comparison();
 static Expr *term();
@@ -160,7 +190,23 @@ Expr *parse_expression(){
 
 //expression -> equality
 static Expr *expression(){
-    return equality();
+    return assignment();
+}
+
+static Expr *assignment(){
+    Expr *expr = equality();
+
+    if (match(TOKEN_EQUAL)){
+        Token equals = parser.previous;
+        Expr *value = assignment();
+
+        if (expr->type == EXPR_VARIABLE){
+            Token name = expr->as.variable.name;
+            return make_assign_expr(name, value);
+        }
+    }
+
+    return expr;
 }
 
 //equality -> comparison ( ( "!=" | "==" ) comparison )*
@@ -242,6 +288,8 @@ static Expr *primary(){
     if (match(TOKEN_STRING))
         return make_literal_expr(OBJ_VAL(copy_string(parser.previous.start + 1, parser.previous.length - 2), parser.previous.line));
 
+    if (match(TOKEN_IDENTIFIER)) return make_variable_expr(parser.previous)
+
     if (match(TOKEN_LEFT_PAREN)){
         Expr *expr = expression();
         consume(TOKEN_RIGHT_PAREN, "Expect ')' after expression.", 65);
@@ -251,12 +299,31 @@ static Expr *primary(){
     error(peek(), "Expect expression.", 65);
 }
 
-Stmt *parse_statement(){
-    if (is_at_end()) exit(0);
+Stmt *program(){
+    return declaration();
+}
 
+Stmt *declaration(){
+    if (match(TOKEN_VAR)) return var_declaration();
+
+    return statement();
+}
+
+Stmt *statement(){
     if (match(TOKEN_PRINT)) return print_statement();
 
     return expression_statement();
+}
+
+static Stmt *var_declaration(){
+    Token name = consume(TOKEN_IDENTIFIER, "Expect variable name.", 70);
+
+    Expr *initialiser = NULL;
+    if (match(TOKEN_EQUAL)) initialiser = expression();
+
+    consume(TOKEN_SEMICOLON, "Expect ';' after variable declaration.", 70);
+
+    return make_variable_stmt(name, initialiser);
 }
 
 static Stmt *print_statement(){

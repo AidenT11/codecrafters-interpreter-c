@@ -4,14 +4,20 @@
 #include "value.h"
 #include "object.h"
 #include "ast.h"
+#include "environment.h"
 
 static Value visit_literal_expr(Expr *expr);
 static Value visit_grouping_expr(Expr *expr);
 static Value visit_unary_expr(Expr *expr);
 static Value visit_binary_expr(Expr *expr);
+static Value visit_var_expr(Expr *expr);
+static Value visit_assignment_expr(Expr *expr);
 
 static void visit_expression_statement(Stmt *stmt);
 static void visit_print_statement(Stmt *stmt);
+static void visit_var_statement(Stmt *stmt);
+
+VarHashTable* environment = init_var_table(32);
 
 static void error(Value value, const char *message){
     fprintf(stderr, "%s\n[line %d]", message, value.line);
@@ -32,6 +38,9 @@ void execute_statement(Stmt *stmt){
         case STMT_EXPRESSION:
             visit_expression_statement(stmt);
             break;
+        case STMT_VAR:
+            visit_var_statement(stmt);
+            break;
     }
 }
 
@@ -45,6 +54,10 @@ Value evaluate_expression(Expr *expr){
             return visit_unary_expr(expr);
         case EXPR_BINARY:
             return visit_binary_expr(expr);
+        case EXPR_VARIABLE:
+            return visit_var_expr(expr);
+        case EXPR_ASSIGNMENT:
+            return visit_assignment_expr(expr);
     }
 
     return NIL_VAL(0);
@@ -117,6 +130,25 @@ static Value visit_binary_expr(Expr *expr){
     return NIL_VAL(0);
 }
 
+static Value visit_var_expr(Expr *expr){
+    char *lookup_name = malloc(expr->as.variable.name.length);
+    snprintf(lookup_name, stmt->name.length, "%.*s", stmt->name.length, stmt->name.start);    
+
+    Var *var = var_table_lookup(environment, lookup_name);
+
+    return var->value;
+}
+
+static Value visit_assignment_expr(Expr *expr){
+    Value value = evaluate_expression(expr->as.assignment.expression);
+
+    char *assign_name = malloc(expr->as.assignment.name.length);
+    snprintf(assign_name, expr->as.assignment.name.length, "%s", expr->as.assignment.name.start);
+    var_table_assign(assign_name, value);
+
+    return value;
+}
+
 static void visit_expression_statement(Stmt *stmt){
     evaluate_expression(stmt->expression);
 }
@@ -125,4 +157,19 @@ static void visit_print_statement(Stmt *stmt){
     Value value = evaluate_expression(stmt->expression);
     evaluate_value(value);
     fprintf(stdout, "\n");
+}
+
+static void visit_var_statement(Stmt *stmt){
+    Value value = NIL_VAL(stmt->name.line);
+
+    if (stmt->expression != NULL){
+        value = evaluate_expression(stmt->expression);
+    }
+
+    Var *var = malloc(sizeof(Var));
+
+    var->value = value;
+    snprintf(var->name, stmt->name.length, "%.*s", stmt->name.length, stmt->name.start);
+
+    var_table_insert(environment, var);
 }

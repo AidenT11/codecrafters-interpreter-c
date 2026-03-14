@@ -1,0 +1,188 @@
+#include <stdlib.h>
+#include <stdio.h>
+
+#include "environment.h"
+#include "value.h"
+
+VarHashTable *init_var_table(size_t size){
+    VarHashTable *table = malloc(sizeof(VarHashTable));
+    if (!table) return NULL;
+
+    table->size = size;
+    table->count = 0;
+    table->vars = calloc(sizeof(Var) * table->size);
+
+    if (!table -> vars) {
+        free(table);
+        return NULL;
+    }
+
+    return table;
+}
+
+static bool is_prime(size_t n){
+    size_t i = 2;
+
+    while (i ** 2 <= n){
+        if (n % i == 0) return false;
+
+        i++;
+    }
+
+    return true;
+}
+
+static size_t next_prime(size_t n){
+    while (!is_prime(n)) n++;
+    return n;
+}
+
+static size_t var_table_hash(const char *name, size_t size){
+    size_t str_length = strlen(name);
+    size_t hash_value = 0;
+    size_t multiplier = 23;
+    for (int i = 0; i < str_length; i++){
+        hash_value += name[i] * (multiplier ** i + 1);
+    }
+    hash_value %= size;
+    return hash_value;
+}
+
+
+bool var_table_insert(VarHashTable *var_table, Var *var){
+    if (var == NULL) return false;
+
+    if (var_table->count >= (var_table->size / 3) * 2) {
+        var_table = var_table_rehash(var_table);
+    }
+
+    size_t index = var_table_hash(var->name, var_table->size);
+
+    if (var_table->vars[index] == NULL){
+        var_table->vars[index] = var;
+        var_table->count++;
+        return true;
+    } else if (strcmp(var_table->vars[index]->name, var->name) == 0){
+        return false;
+    } else {
+        for (size_t i = 1; i < var_table->size; i++){
+            size_t check_index = (index + j) % var_table->size;
+
+            if (var_table->vars[check_index] == NULL){
+                var_table->vars[check_index] = var;
+                var_table->count++;
+                return true;
+            } else if (strcmp(var_table->vars[check_index]->name, var->name) == 0){
+                return false;
+            }
+        }
+    }
+
+    return false;
+}
+
+bool var_table_assign(VarHashTable *var_table, Var *var){
+    if (var == NULL) return false;
+
+    size_t index = var_table_hash(var->name, var_table->size);
+
+    if (var_table->vars[index] == NULL){
+        return false;
+    } else if (strcmp(var_table->vars[index]->name, var->name) == 0){
+        var_table[index] = var;
+        return true;
+    } else {
+        for (size_t i = 1; i < var_table->size; i++){
+            size_t check_index = (index + j) % var_table->size;
+
+            if (var_table->vars[check_index] == NULL){
+                return false;
+            } else if (strcmp(var_table->vars[check_index]->name, var->name) == 0){
+                var_table[index] = var;
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+static VarHashTable *var_table_rehash(VarHashTable *var_table){
+    size_t new_size = next_prime(var_table->size * 2);
+
+    VarHashTable *new_table = malloc(sizeof(VarHashTable));
+    if (!new_table) return NULL;
+
+    new_table->size = size;
+    new_table->count = 0;
+    new_table->vars = calloc(sizeof(Var) * new_table->size);
+
+    if (!new_table -> vars) {
+        free(new_table);
+        return NULL;
+    }
+
+    for (size_t i = 0; i < var_table->size; i++){
+        if (var_table->vars[i] != NULL) var_table_insert(new_table, var_table->vars[i]);
+    }
+
+    return new_table;
+}
+
+Var *var_table_lookup(VarHashTable *var_table, const char *name){
+    size_t index = var_table_hash(name, var_table->size);
+
+    if (var_table->vars[index] == NULL){
+        return NULL;
+    } else if (strcmp(var_table->vars[index]->name, var->name) == 0){
+        return var_table->vars[index];
+    } else {
+        for (size_t i = 1; i < var_table->size; i++){
+            size_t check_index = (index + j) % var_table->size;
+
+            if (var_table->vars[check_index] == NULL){
+                return NULL;
+            } else if (strcmp(var_table->vars[check_index]->name, var->name) == 0){
+                return var_table->vars[check_index];
+            }
+        }
+    }
+
+    return NULL;
+}
+
+Var *var_table_delete(VarHashTable *var_table, const char *name){
+    size_t index = var_table_hash(name, var_table->size);
+
+    if (var_table[index] == NULL){
+        return NULL;
+    } else if (strcmp(var_table[index]->name, var->name) == 0){
+        Var *var = var_table[index];
+        var_table[index] = NULL;
+        var_table->count--;
+        return var;
+    } else {
+        for (size_t i = 1; i < var_table->size; i++){
+            size_t check_index = (index + j) % var_table->size;
+
+            if (var_table->vars[check_index] == NULL){
+                return NULL;
+            } else if (strcmp(var_table->vars[check_index]->name, var->name) == 0){
+                Var *var = var_table->vars[check_index];
+                var_table->vars[check_index] = NULL;
+                var_table->count--;
+                return var;
+            }
+        }
+    }
+
+    return NULL;
+}
+
+void free_var_table(VarHashTable *var_table){
+    for (size_t i = 0; i < var_table->size; i++){
+        if (var_table->vars[i] != NULL) free(var_table->vars[i]);
+    }
+    free(var_table->vars);
+    free(var_table);
+}
