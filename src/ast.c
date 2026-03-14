@@ -150,7 +150,7 @@ static bool match(TokenType type){
     return false;
 }
 
-static init_parser(){
+static void init_parser(){
     advance();
 }
 
