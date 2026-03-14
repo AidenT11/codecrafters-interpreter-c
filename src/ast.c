@@ -58,7 +58,7 @@ static Expr *make_variable_expr(Token name){
     expr->type = EXPR_VARIABLE;
     expr->as.variable.name = name;
 
-    fprintf("Omg making variable with name %.*s", name.length, name.start);
+    fprintf(stdout, "Omg making variable with name %.*s", name.length, name.start);
 
     return expr;
 }
