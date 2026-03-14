@@ -66,8 +66,6 @@ bool var_table_insert(VarHashTable *var_table, Var *var){
     if (var_table->vars[index] == NULL){
         var_table->vars[index] = var;
         var_table->count++;
-        fprintf(stdout, "inserting %s", var->name);
-        print_value(var->value);
         return true;
     } else if (strcmp(var_table->vars[index]->name, var->name) == 0){
         return false;
@@ -142,6 +140,7 @@ Var *var_table_lookup(VarHashTable *var_table, const char *name){
     if (var_table->vars[index] == NULL){
         return NULL;
     } else if (strcmp(var_table->vars[index]->name, name) == 0){
+        fprintf("Yo found %s", name);
         return var_table->vars[index];
     } else {
         for (size_t i = 1; i < var_table->size; i++){
