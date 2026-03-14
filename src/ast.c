@@ -196,6 +196,10 @@ Expr *parse_expression(){
 Stmt *parse_statement(){
     advance();
 
+    if (is_at_end()){
+        exit(0);
+    }
+
     return program();
 }
 

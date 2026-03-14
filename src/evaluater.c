@@ -137,7 +137,6 @@ static Value visit_binary_expr(Expr *expr){
 static Value visit_var_expr(Expr *expr){
     char *lookup_name = malloc(expr->as.variable.name.length + 1);
     sprintf(lookup_name, "%.*s", expr->as.variable.name.length, expr->as.variable.name.start);    
-    fprintf(stdout, "Looking up %s", lookup_name);
     Var *var = var_table_lookup(environment, lookup_name);
 
     return var->value;
@@ -146,7 +145,7 @@ static Value visit_var_expr(Expr *expr){
 static Value visit_assignment_expr(Expr *expr){
     Value value = evaluate_expression(expr->as.assignment.expression);
 
-    char *assign_name = malloc(expr->as.assignment.name.length);
+    char *assign_name = malloc(expr->as.assignment.name.length + 1);
     sprintf(assign_name, "%.*s", expr->as.assignment.name.length, expr->as.assignment.name.start);
 
     Var *var = malloc(sizeof(Var));
@@ -178,6 +177,7 @@ static void visit_var_statement(Stmt *stmt){
     Var *var = malloc(sizeof(Var));
 
     var->value = value;
+    var->name = malloc(stmt->name.length + 1)
     sprintf(var->name, "%.*s", stmt->name.length, stmt->name.start);
 
     var_table_insert(environment, var);
