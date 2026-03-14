@@ -35,6 +35,7 @@ static Value is_truthy(Value value){
 }
 
 void execute_statement(Stmt *stmt){
+    fprintf(stdout, "%d", stmt->type);
     switch(stmt->type){
         case STMT_PRINT:
             visit_print_statement(stmt);
@@ -49,7 +50,6 @@ void execute_statement(Stmt *stmt){
 }
 
 Value evaluate_expression(Expr *expr){
-    fprintf(stdout, "%d", expr->type);
     switch(expr->type){
         case EXPR_LITERAL:
             return visit_literal_expr(expr);
