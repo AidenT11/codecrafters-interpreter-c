@@ -150,7 +150,6 @@ static bool match(TokenType type){
     return false;
 }
 
-
 static Token consume(TokenType type, const char *message, int code){
     if (check(type)) return advance();
 
@@ -192,6 +191,10 @@ Expr *parse_expression(){
 
 Stmt *parse_statement(){
     advance();
+
+    if (is_at_end()){
+        fprintf(stdout, "At end on line %d", peek().line);
+    }
 
     return program();
 }
