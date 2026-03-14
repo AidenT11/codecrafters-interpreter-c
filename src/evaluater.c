@@ -181,6 +181,7 @@ static void visit_var_statement(Stmt *stmt){
     sprintf(var->name, "%.*s", stmt->name.length, stmt->name.start);
 
     fprintf(stdout, "%s", var->name);
+    print_value(var->value);
 
     var_table_insert(environment, var);
 }
