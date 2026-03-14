@@ -162,9 +162,7 @@ static void visit_expression_statement(Stmt *stmt){
 }
 
 static void visit_print_statement(Stmt *stmt){
-    fprintf(stdout, "yooo");
     Value value = evaluate_expression(stmt->expression);
-    fprintf(stdout, "yo %f", value.as.number);
     evaluate_value(value);
     fprintf(stdout, "\n");
 }
@@ -181,6 +179,8 @@ static void visit_var_statement(Stmt *stmt){
     var->value = value;
     var->name = malloc(stmt->name.length + 1);
     sprintf(var->name, "%.*s", stmt->name.length, stmt->name.start);
+
+    fprintf(stdout, "%s", var->name);
 
     var_table_insert(environment, var);
 }
