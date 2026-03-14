@@ -97,7 +97,7 @@ bool var_table_assign(VarHashTable *var_table, Var *var){
         return true;
     } else {
         for (size_t i = 1; i < var_table->size; i++){
-            size_t check_index = (index + j) % var_table->size;
+            size_t check_index = (index + i) % var_table->size;
 
             if (var_table->vars[check_index] == NULL){
                 return false;
@@ -142,7 +142,7 @@ Var *var_table_lookup(VarHashTable *var_table, const char *name){
         return var_table->vars[index];
     } else {
         for (size_t i = 1; i < var_table->size; i++){
-            size_t check_index = (index + j) % var_table->size;
+            size_t check_index = (index + i) % var_table->size;
 
             if (var_table->vars[check_index] == NULL){
                 return NULL;
@@ -167,7 +167,7 @@ Var *var_table_delete(VarHashTable *var_table, const char *name){
         return var;
     } else {
         for (size_t i = 1; i < var_table->size; i++){
-            size_t check_index = (index + j) % var_table->size;
+            size_t check_index = (index + i) % var_table->size;
 
             if (var_table->vars[check_index] == NULL){
                 return NULL;
