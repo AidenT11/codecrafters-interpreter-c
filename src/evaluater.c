@@ -137,7 +137,7 @@ static Value visit_binary_expr(Expr *expr){
 static Value visit_var_expr(Expr *expr){
     char *lookup_name = malloc(expr->as.variable.name.length);
     snprintf(lookup_name, expr->as.variable.name.length, "%.*s", expr->as.variable.name.length, expr->as.variable.name.start);    
-    fprintf("Looking up %s", lookup_name);
+    fprintf(stdout, "Looking up %s", lookup_name);
     Var *var = var_table_lookup(environment, lookup_name);
 
     return var->value;
