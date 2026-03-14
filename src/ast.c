@@ -213,7 +213,7 @@ static Expr *assignment(){
 
         if (expr->type == EXPR_VARIABLE){
             Token name = expr->as.variable.name;
-            return make_assign_expr(name, value);
+            return make_assignment_expr(name, value);
         }
     }
 
