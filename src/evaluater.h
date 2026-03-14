@@ -8,4 +8,6 @@
 Value evaluate_expression(Expr *expr);
 void execute_statement(Stmt *stmt);
 
+void init_environment(size_t size);
+
 #endif

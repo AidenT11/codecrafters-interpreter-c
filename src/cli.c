@@ -51,6 +51,7 @@ void evaluate(const char *source){
 
 void interpret(const char *source){
     init_scanner(source);
+    init_environment(32);
 
     for (;;){
         Stmt *stmt = parse_statement();

@@ -17,7 +17,11 @@ static void visit_expression_statement(Stmt *stmt);
 static void visit_print_statement(Stmt *stmt);
 static void visit_var_statement(Stmt *stmt);
 
-VarHashTable* environment = init_var_table(32);
+VarHashTable* environment;
+
+void init_environment(size_t size){
+    environment = init_var_table(size);
+}
 
 static void error(Value value, const char *message){
     fprintf(stderr, "%s\n[line %d]", message, value.line);
