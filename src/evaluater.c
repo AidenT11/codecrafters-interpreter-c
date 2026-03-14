@@ -172,7 +172,6 @@ static void visit_var_statement(Stmt *stmt){
     Value value = NIL_VAL(stmt->name.line);
 
     if (stmt->expression != NULL){
-        fprintf(stdout, "getting value");
         value = evaluate_expression(stmt->expression);
     }
 
@@ -180,6 +179,8 @@ static void visit_var_statement(Stmt *stmt){
 
     var->value = value;
     sprintf(var->name, "%.*s", stmt->name.length, stmt->name.start);
+
+    fprintf("yo we inserting");
 
     var_table_insert(environment, var);
 }
