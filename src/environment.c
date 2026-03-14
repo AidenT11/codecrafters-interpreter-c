@@ -117,7 +117,7 @@ static VarHashTable *var_table_rehash(VarHashTable *var_table){
     VarHashTable *new_table = malloc(sizeof(VarHashTable));
     if (!new_table) return NULL;
 
-    new_table->size = size;
+    new_table->size = var_table->size;
     new_table->count = 0;
     new_table->vars = calloc(size, sizeof(Var)) ;
 
