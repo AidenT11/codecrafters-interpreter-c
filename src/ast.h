@@ -44,7 +44,7 @@ struct Expr{
         } variable;
         struct{
             Token name;
-            Expr *expression
+            Expr *expression;
         } assignment;
     } as;
 };
@@ -62,7 +62,7 @@ Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_r
 Expr *make_variable_expr(Token name);
 Stmt *make_print_stmt(Expr *expression);
 Stmt *make_expression_stmt(Token name, Expr *expression);
-Stmt *make_variable_expr(Token name, Expr* initialiser)
+Stmt *make_variable_expr(Token name, Expr* initialiser);
 
 void init_parser();
 
