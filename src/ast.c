@@ -218,6 +218,7 @@ static Expr *assignment(){
         }
     }
 
+    fprintf("Hmmmm");
     return expr;
 }
 
