@@ -139,8 +139,6 @@ static Value visit_var_expr(Expr *expr){
     sprintf(lookup_name, "%.*s", expr->as.variable.name.length, expr->as.variable.name.start);    
     Var *var = var_table_lookup(environment, lookup_name);
 
-    fprintf(stdout, "Found %s", var->name);
-
     return var->value;
 }
 
@@ -165,6 +163,7 @@ static void visit_expression_statement(Stmt *stmt){
 
 static void visit_print_statement(Stmt *stmt){
     Value value = evaluate_expression(stmt->expression);
+    print_value(value);
     evaluate_value(value);
     fprintf(stdout, "\n");
 }
