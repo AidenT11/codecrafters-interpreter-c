@@ -107,6 +107,10 @@ static Expr *term();
 static Expr *factor();
 static Expr *unary();
 static Expr *primary();
+
+static Stmt *program();
+static Stmt *declaration();
+static Stmt *statement();
 static Stmt *print_statement();
 static Stmt *expression_statement();
 static Stmt *var_declaration();
@@ -187,6 +191,12 @@ Expr *parse_expression(){
     advance();
 
     return expression();
+}
+
+Stmt *parse_statement(){
+    advance();
+
+    return program();
 }
 
 //expression -> equality
@@ -289,7 +299,7 @@ static Expr *primary(){
     if (match(TOKEN_STRING))
         return make_literal_expr(OBJ_VAL(copy_string(parser.previous.start + 1, parser.previous.length - 2), parser.previous.line));
 
-    if (match(TOKEN_IDENTIFIER)) return make_variable_expr(parser.previous)
+    if (match(TOKEN_IDENTIFIER)) return make_variable_expr(parser.previous);
 
     if (match(TOKEN_LEFT_PAREN)){
         Expr *expr = expression();
@@ -300,17 +310,17 @@ static Expr *primary(){
     error(peek(), "Expect expression.", 65);
 }
 
-Stmt *program(){
+static Stmt *program(){
     return declaration();
 }
 
-Stmt *declaration(){
+static Stmt *declaration(){
     if (match(TOKEN_VAR)) return var_declaration();
 
     return statement();
 }
 
-Stmt *statement(){
+static Stmt *statement(){
     if (match(TOKEN_PRINT)) return print_statement();
 
     return expression_statement();
