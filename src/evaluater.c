@@ -49,6 +49,7 @@ void execute_statement(Stmt *stmt){
 }
 
 Value evaluate_expression(Expr *expr){
+    fprintf(stdout, "yo");
     switch(expr->type){
         case EXPR_LITERAL:
             return visit_literal_expr(expr);
