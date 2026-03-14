@@ -119,7 +119,7 @@ static VarHashTable *var_table_rehash(VarHashTable *var_table){
 
     new_table->size = var_table->size;
     new_table->count = 0;
-    new_table->vars = calloc(size, sizeof(Var)) ;
+    new_table->vars = calloc(var_table->size, sizeof(Var)) ;
 
     if (!new_table -> vars) {
         free(new_table);
