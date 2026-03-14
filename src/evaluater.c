@@ -177,7 +177,7 @@ static void visit_var_statement(Stmt *stmt){
     Var *var = malloc(sizeof(Var));
 
     var->value = value;
-    var->name = malloc(stmt->name.length + 1)
+    var->name = malloc(stmt->name.length + 1);
     sprintf(var->name, "%.*s", stmt->name.length, stmt->name.start);
 
     var_table_insert(environment, var);
