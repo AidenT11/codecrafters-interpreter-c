@@ -148,7 +148,12 @@ static Value visit_assignment_expr(Expr *expr){
 
     char *assign_name = malloc(expr->as.assignment.name.length);
     snprintf(assign_name, expr->as.assignment.name.length, "%s", expr->as.assignment.name.start);
-    var_table_assign(assign_name, value);
+
+    Var *var = malloc(sizeof(Var));
+    var->value = value;
+    var->name = assign_name;
+    
+    var_table_assign(environment, var);
 
     return value;
 }
