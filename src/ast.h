@@ -55,15 +55,6 @@ struct Stmt{
     Token name;
 };
 
-Expr *make_literal_expr(Value value);
-Expr *make_grouping_expr(Expr* expression);
-Expr *make_unary_expr(Token operator, Expr *expression);
-Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expression_right);
-Expr *make_variable_expr(Token name);
-Stmt *make_print_stmt(Expr *expression);
-Stmt *make_expression_stmt(Token name, Expr *expression);
-Stmt *make_variable_stmt(Token name, Expr* initialiser);
-
 void init_parser();
 
 void free_statement(Stmt *stmt);
