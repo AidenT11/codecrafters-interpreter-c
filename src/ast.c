@@ -341,6 +341,8 @@ static Stmt *print_statement(){
 
     consume(TOKEN_SEMICOLON, "Expect ';' after value.", 70);
 
+    fprintf(stdout, "making print stmt");
+
     return make_print_stmt(expr);
 }
 
