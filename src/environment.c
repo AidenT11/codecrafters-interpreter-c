@@ -138,7 +138,7 @@ Var *var_table_lookup(VarHashTable *var_table, const char *name){
 
     if (var_table->vars[index] == NULL){
         return NULL;
-    } else if (strcmp(var_table->vars[index]->name, var->name) == 0){
+    } else if (strcmp(var_table->vars[index]->name, name) == 0){
         return var_table->vars[index];
     } else {
         for (size_t i = 1; i < var_table->size; i++){
@@ -146,7 +146,7 @@ Var *var_table_lookup(VarHashTable *var_table, const char *name){
 
             if (var_table->vars[check_index] == NULL){
                 return NULL;
-            } else if (strcmp(var_table->vars[check_index]->name, var->name) == 0){
+            } else if (strcmp(var_table->vars[check_index]->name, name) == 0){
                 return var_table->vars[check_index];
             }
         }
