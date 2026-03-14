@@ -66,6 +66,7 @@ bool var_table_insert(VarHashTable *var_table, Var *var){
     if (var_table->vars[index] == NULL){
         var_table->vars[index] = var;
         var_table->count++;
+        fprintf(stdout, "Inserted");
         return true;
     } else if (strcmp(var_table->vars[index]->name, var->name) == 0){
         return false;
