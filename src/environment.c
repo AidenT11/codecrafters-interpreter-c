@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <math.h>
 
 #include "environment.h"
 #include "value.h"
@@ -24,7 +25,7 @@ VarHashTable *init_var_table(size_t size){
 static bool is_prime(size_t n){
     size_t i = 2;
 
-    while (i ** 2 <= n){
+    while (i * i <= n){
         if (n % i == 0) return false;
 
         i++;
@@ -43,7 +44,7 @@ static size_t var_table_hash(const char *name, size_t size){
     size_t hash_value = 0;
     size_t multiplier = 23;
     for (int i = 0; i < str_length; i++){
-        hash_value += name[i] * (multiplier ** i + 1);
+        hash_value += name[i] * (pow(multiplier, i) + 1);
     }
     hash_value %= size;
     return hash_value;
@@ -116,7 +117,7 @@ static VarHashTable *var_table_rehash(VarHashTable *var_table){
 
     new_table->size = size;
     new_table->count = 0;
-    new_table->vars = calloc(size, sizeof(Var));
+    new_table->vars = calloc(size, sizeof(Var)) ;
 
     if (!new_table -> vars) {
         free(new_table);
