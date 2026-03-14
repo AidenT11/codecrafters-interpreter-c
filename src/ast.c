@@ -322,6 +322,7 @@ static Stmt *declaration(){
 }
 
 static Stmt *statement(){
+    fprintf(stdout, "print line now innit");
     if (match(TOKEN_PRINT)) return print_statement();
 
     return expression_statement();
