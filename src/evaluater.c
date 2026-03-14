@@ -139,7 +139,7 @@ static Value visit_var_expr(Expr *expr){
     sprintf(lookup_name, "%.*s", expr->as.variable.name.length, expr->as.variable.name.start);    
     Var *var = var_table_lookup(environment, lookup_name);
 
-    fprintf("Got string %s", var->name);
+    fprintf(stdout, "Got string %s", var->name);
 
     return var->value;
 }
