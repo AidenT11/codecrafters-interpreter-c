@@ -35,7 +35,6 @@ static Value is_truthy(Value value){
 }
 
 void execute_statement(Stmt *stmt){
-    fprintf(stdout, "%d", stmt->type);
     switch(stmt->type){
         case STMT_PRINT:
             visit_print_statement(stmt);
@@ -139,8 +138,6 @@ static Value visit_var_expr(Expr *expr){
     char *lookup_name = malloc(expr->as.variable.name.length + 1);
     sprintf(lookup_name, "%.*s", expr->as.variable.name.length, expr->as.variable.name.start);    
     Var *var = var_table_lookup(environment, lookup_name);
-
-    fprintf(stdout, "returning %s", var->name);
 
     return var->value;
 }

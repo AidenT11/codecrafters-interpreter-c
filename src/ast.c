@@ -322,6 +322,8 @@ static Stmt *declaration(){
 static Stmt *statement(){
     if (match(TOKEN_PRINT)) return print_statement();
 
+    fprintf(stdout, "Missed the print");
+
     return expression_statement();
 }
 
