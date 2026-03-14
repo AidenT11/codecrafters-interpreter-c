@@ -150,9 +150,6 @@ static bool match(TokenType type){
     return false;
 }
 
-void init_parser(){
-    advance();
-}
 
 static Token consume(TokenType type, const char *message, int code){
     if (check(type)) return advance();
