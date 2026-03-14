@@ -196,10 +196,6 @@ Expr *parse_expression(){
 Stmt *parse_statement(){
     advance();
 
-    if (is_at_end()){
-        exit(0);
-    }
-
     return program();
 }
 
@@ -343,7 +339,6 @@ static Stmt *var_declaration(){
 }
 
 static Stmt *print_statement(){
-    fprintf(stdout, "hello");
     Expr *expr = expression();
 
     consume(TOKEN_SEMICOLON, "Expect ';' after value.", 70);
