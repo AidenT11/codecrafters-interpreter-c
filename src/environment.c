@@ -46,7 +46,8 @@ static size_t var_table_hash(const char *name, size_t size){
     size_t hash_value = 0;
     size_t multiplier = 23;
     for (int i = 0; i < str_length; i++){
-        hash_value += name[i] * (pow(multiplier, i) + 1);
+        hash_value += name[i] * (multiplier);
+        multiplier = multiplier * (i+1);
     }
     hash_value %= size;
     return hash_value;
