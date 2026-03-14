@@ -58,6 +58,8 @@ static Expr *make_variable_expr(Token name){
     expr->type = EXPR_VARIABLE;
     expr->as.variable.name = name;
 
+    fprintf("Omg making variable with name %.*s", name.length, name.start);
+
     return expr;
 }
 
@@ -322,7 +324,6 @@ static Stmt *declaration(){
 }
 
 static Stmt *statement(){
-    fprintf(stdout, "print line now innit");
     if (match(TOKEN_PRINT)) return print_statement();
 
     return expression_statement();
