@@ -23,7 +23,7 @@ VarHashTable *init_var_table(size_t size);
 bool var_table_insert(VarHashTable *var_table, Var *var);
 bool var_table_assign(VarHashTable *var_table, Var *var);
 Var *var_table_lookup(VarHashTable *var_table, const char *name);
-Var *var_table_delete(VarHashTable *var_table, const char *name)
+Var *var_table_delete(VarHashTable *var_table, const char *name);
 
 void free_var_table(VarHashTable *var_table);
 
