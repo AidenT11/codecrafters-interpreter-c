@@ -109,6 +109,7 @@ static Expr *unary();
 static Expr *primary();
 static Stmt *print_statement();
 static Stmt *expression_statement();
+static Stmt *var_declaration();
 
 static void error(Token token, const char *message, int code);
 
