@@ -140,7 +140,7 @@ Var *var_table_lookup(VarHashTable *var_table, const char *name){
     if (var_table->vars[index] == NULL){
         return NULL;
     } else if (strcmp(var_table->vars[index]->name, name) == 0){
-        fprintf("Yo found %s", name);
+        fprintf(stdout, "Yo found %s", name);
         return var_table->vars[index];
     } else {
         for (size_t i = 1; i < var_table->size; i++){
