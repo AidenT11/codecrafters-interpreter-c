@@ -89,7 +89,7 @@ static Stmt *make_expression_stmt(Expr *expression){
     return stmt;
 }
 
-static Stmt *make_variable_expr(Token name, Expr* initialiser){
+static Stmt *make_variable_stmt(Token name, Expr *initialiser){
     Stmt *stmt = malloc(sizeof(Stmt));
 
     stmt->type = STMT_VAR;
