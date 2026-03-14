@@ -162,6 +162,7 @@ static void visit_expression_statement(Stmt *stmt){
 }
 
 static void visit_print_statement(Stmt *stmt){
+    fprintf(stdout, "yooo");
     Value value = evaluate_expression(stmt->expression);
     fprintf(stdout, "yo %f", value.as.number);
     evaluate_value(value);
