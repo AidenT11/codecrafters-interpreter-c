@@ -150,6 +150,10 @@ static bool match(TokenType type){
     return false;
 }
 
+static init_parser(){
+    advance();
+}
+
 static Token consume(TokenType type, const char *message, int code){
     if (check(type)) return advance();
 
@@ -190,8 +194,6 @@ Expr *parse_expression(){
 }
 
 Stmt *parse_statement(){
-    advance();
-
     if (is_at_end()) exit(0);
 
     return program();
@@ -321,8 +323,6 @@ static Stmt *declaration(){
 
 static Stmt *statement(){
     if (match(TOKEN_PRINT)) return print_statement();
-
-    fprintf(stdout, "Missed the print");
 
     return expression_statement();
 }
