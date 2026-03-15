@@ -14,7 +14,7 @@ struct VarHashTable{
 };
 
 struct Var{
-    const char *name;
+    char *name;
     Value value;
 };
 
