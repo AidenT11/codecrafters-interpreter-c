@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "value.h"
+#include "ast.h"
 
 typedef struct Stmt Stmt;
 typedef struct StmtList StmtList;
