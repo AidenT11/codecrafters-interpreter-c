@@ -68,7 +68,7 @@ bool var_table_insert(VarHashTable *var_table, Var *var){
         var_table->count++;
         return true;
     } else if (strcmp(var_table->vars[index]->name, var->name) == 0){
-        var_table->vars[check_index]->value = var->value;
+        var_table->vars[index]->value = var->value;
         return true;
     } else {
         for (size_t i = 1; i < var_table->size; i++){
