@@ -10,7 +10,7 @@ StmtList *init_stmt_list(size_t size){
 
     list->size = size;
     list->count = 0;
-    list->stmts = malloc(size, sizeof(Stmt));
+    list->stmts = malloc(size * sizeof(Stmt));
 
     if (!list -> stmts) {
         free(list);
