@@ -3,16 +3,26 @@
 
 #include "common.h"
 #include "value.h"
-#include "ast.h"
 
-typedef struct Stmt Stmt;
-typedef struct StmtList StmtList;
+
+typedef enum{
+    EXPR_LITERAL,
+    EXPR_GROUPING,
+    EXPR_UNARY,
+    EXPR_BINARY,
+    EXPR_VARIABLE,
+    EXPR_ASSIGNMENT,
+} ExprType;
 
 typedef enum{
     STMT_EXPRESSION,
     STMT_PRINT,
     STMT_VAR
 } StmtType;
+
+typedef struct Stmt Stmt;
+typedef struct Expr Expr;
+typedef struct StmtList StmtList;
 
 struct Stmt{
     StmtType type;
@@ -24,6 +34,32 @@ struct StmtList{
     Stmt **stmts;
     size_t count;
     size_t size;
+};
+
+struct Expr{
+    ExprType type;
+    union{
+        Value literal;
+        struct{
+            Expr *expression;
+        } grouping;
+        struct{
+            Token operator;
+            Expr *expression;
+        } unary;
+        struct{
+            Expr *expression_left;
+            Token operator;
+            Expr *expression_right;
+        } binary;
+        struct{
+            Token name;
+        } variable;
+        struct{
+            Token name;
+            Expr *expression;
+        } assignment;
+    } as;
 };
 
 #endif
