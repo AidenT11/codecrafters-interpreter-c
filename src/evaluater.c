@@ -141,7 +141,7 @@ static Value visit_var_expr(Expr *expr){
 
     if (var == NULL){
         char *message = malloc(256);
-        snprintf(message, sizeof(message), "Unexpected variable '%s'", lookup_name);
+        snprintf(message, 256, "Unexpected variable '%s'", lookup_name);
         error(expr->as.variable.name.line, message);
     }
 
