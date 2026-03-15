@@ -216,6 +216,8 @@ static Expr *assignment(){
 
             return make_assignment_expr(name, value);
         }
+
+        error(equals, "Invalid assignment target.", 70);
     }
 
     return expr;

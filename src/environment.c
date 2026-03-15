@@ -68,7 +68,8 @@ bool var_table_insert(VarHashTable *var_table, Var *var){
         var_table->count++;
         return true;
     } else if (strcmp(var_table->vars[index]->name, var->name) == 0){
-        return false;
+        var_table->vars[check_index]->value = var->value;
+        return true;
     } else {
         for (size_t i = 1; i < var_table->size; i++){
             size_t check_index = (index + i) % var_table->size;
@@ -78,32 +79,7 @@ bool var_table_insert(VarHashTable *var_table, Var *var){
                 var_table->count++;
                 return true;
             } else if (strcmp(var_table->vars[check_index]->name, var->name) == 0){
-                return false;
-            }
-        }
-    }
-
-    return false;
-}
-
-bool var_table_assign(VarHashTable *var_table, Var *var){
-    if (var == NULL) return false;
-
-    size_t index = var_table_hash(var->name, var_table->size);
-
-    if (var_table->vars[index] == NULL){
-        return false;
-    } else if (strcmp(var_table->vars[index]->name, var->name) == 0){
-        var_table->vars[index] = var;
-        return true;
-    } else {
-        for (size_t i = 1; i < var_table->size; i++){
-            size_t check_index = (index + i) % var_table->size;
-
-            if (var_table->vars[check_index] == NULL){
-                return false;
-            } else if (strcmp(var_table->vars[check_index]->name, var->name) == 0){
-                var_table->vars[index] = var;
+                var_table->vars[check_index]->value = var->value;
                 return true;
             }
         }

@@ -154,11 +154,18 @@ static Value visit_assignment_expr(Expr *expr){
     char *assign_name = malloc(expr->as.assignment.name.length + 1);
     sprintf(assign_name, "%.*s", expr->as.assignment.name.length, expr->as.assignment.name.start);
 
-    Var *var = malloc(sizeof(Var));
+    Var *var = var_table_lookup(environment, assign_name);
+
+    if (var == NULL){
+        char *message = malloc(256);
+        snprintf(message, 256, "Undefined variable '%s'", assign_name);
+        error(expr->as.assignment.name.line, message);
+    }
+
     var->value = value;
     var->name = assign_name;
     
-    var_table_assign(environment, var);
+    var_table_insert(environment, var);
 
     return value;
 }
