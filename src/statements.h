@@ -7,6 +7,12 @@
 typedef struct Stmt Stmt;
 typedef struct StmtList StmtList;
 
+typedef enum{
+    STMT_EXPRESSION,
+    STMT_PRINT,
+    STMT_VAR
+} StmtType;
+
 struct Stmt{
     StmtType type;
     Expr *expression;

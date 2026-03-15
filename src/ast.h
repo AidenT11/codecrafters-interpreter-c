@@ -15,12 +15,6 @@ typedef enum{
     EXPR_ASSIGNMENT,
 } ExprType;
 
-typedef enum{
-    STMT_EXPRESSION,
-    STMT_PRINT,
-    STMT_VAR
-} StmtType;
-
 typedef struct Expr Expr;
 
 struct Expr{
