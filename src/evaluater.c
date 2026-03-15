@@ -23,8 +23,8 @@ void init_environment(size_t size){
     environment = init_var_table(size);
 }
 
-static void error(Value value, const char *message){
-    fprintf(stderr, "%s\n[line %d]", message, value.line);
+static void error(size_t line, const char *message){
+    fprintf(stderr, "%s\n[line %d]", message, line);
     exit(70);
 }
 
@@ -81,7 +81,7 @@ static Value visit_unary_expr(Expr *expr){
     switch (expr->as.unary.operator.type){
         case TOKEN_MINUS:
             if (IS_NUMBER(right)) return NUMBER_VAL(-AS_NUMBER(right), right.line);
-            error(right, "Operand must be a number.");
+            error(right.line, "Operand must be a number.");
         case TOKEN_BANG:
             return BOOL_VAL(!AS_BOOL(is_truthy(right)), right.line);
     }
@@ -96,13 +96,13 @@ static Value visit_binary_expr(Expr *expr){
     switch (expr->as.binary.operator.type){
         case TOKEN_MINUS:
             if (IS_NUMBER(left) && IS_NUMBER(right)) return NUMBER_VAL(AS_NUMBER(left) - AS_NUMBER(right), left.line);
-            error(left, "Operands must be numbers.");
+            error(left.line, "Operands must be numbers.");
         case TOKEN_SLASH:
             if (IS_NUMBER(left) && IS_NUMBER(right)) return NUMBER_VAL(AS_NUMBER(left) / AS_NUMBER(right), left.line);
-            error(left, "Operands must be numbers.");
+            error(left.line, "Operands must be numbers.");
         case TOKEN_STAR:
             if (IS_NUMBER(left) && IS_NUMBER(right)) return NUMBER_VAL(AS_NUMBER(left) * AS_NUMBER(right), left.line);
-            error(left, "Operands must be numbers.");
+            error(left.line, "Operands must be numbers.");
         case TOKEN_PLUS:
             if (IS_NUMBER(left) && IS_NUMBER(right)){
                 return NUMBER_VAL(AS_NUMBER(left) + AS_NUMBER(right), left.line);
@@ -112,19 +112,19 @@ static Value visit_binary_expr(Expr *expr){
                 return OBJ_VAL(concat_strings(AS_CSTRING(left), AS_CSTRING(right)), left.line);
             }
 
-            error(left, "Operands must be two numbers or two strings.");
+            error(left.line, "Operands must be two numbers or two strings.");
         case TOKEN_GREATER:
             if (IS_NUMBER(left) && IS_NUMBER(right)) return BOOL_VAL(AS_NUMBER(left) > AS_NUMBER(right), left.line);
-            error(left, "Operands must be numbers.");
+            error(left.line, "Operands must be numbers.");
         case TOKEN_GREATER_EQUAL:
             if (IS_NUMBER(left) && IS_NUMBER(right)) return BOOL_VAL(AS_NUMBER(left) >= AS_NUMBER(right), left.line);
-            error(left, "Operands must be numbers.");
+            error(left.line, "Operands must be numbers.");
         case TOKEN_LESS:
             if (IS_NUMBER(left) && IS_NUMBER(right)) return BOOL_VAL(AS_NUMBER(left) < AS_NUMBER(right), left.line);
-            error(left, "Operands must be numbers.");
+            error(left.line, "Operands must be numbers.");
         case TOKEN_LESS_EQUAL:
             if (IS_NUMBER(left) && IS_NUMBER(right)) return BOOL_VAL(AS_NUMBER(left) <= AS_NUMBER(right), left.line);
-            error(left, "Operands must be numbers.");
+            error(left.line, "Operands must be numbers.");
         case TOKEN_BANG_EQUAL:
             return BOOL_VAL(!values_equal(left, right), left.line);
         case TOKEN_EQUAL_EQUAL:
@@ -138,6 +138,12 @@ static Value visit_var_expr(Expr *expr){
     char *lookup_name = malloc(expr->as.variable.name.length + 1);
     sprintf(lookup_name, "%.*s", expr->as.variable.name.length, expr->as.variable.name.start);    
     Var *var = var_table_lookup(environment, lookup_name);
+
+    if (var == NULL){
+        char *message = malloc(256);
+        snprintf(message, sizeof(message), "Unexpected variable '%s'", lookup_name);
+        error(expr->as.variable.name.line, message);
+    }
 
     return var->value;
 }
