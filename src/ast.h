@@ -4,6 +4,7 @@
 #include "common.h"
 #include "scanner.h"
 #include "value.h"
+#include "statements.h"
 
 typedef enum{
     EXPR_LITERAL,
@@ -21,7 +22,6 @@ typedef enum{
 } StmtType;
 
 typedef struct Expr Expr;
-typedef struct Stmt Stmt;
 
 struct Expr{
     ExprType type;
@@ -47,12 +47,6 @@ struct Expr{
             Expr *expression;
         } assignment;
     } as;
-};
-
-struct Stmt{
-    StmtType type;
-    Expr *expression;
-    Token name;
 };
 
 void init_parser();
