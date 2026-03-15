@@ -30,7 +30,7 @@ bool stmt_list_add(StmtList *stmt_list, Stmt *stmt){
         stmt_list->stmts = temp_list;
     }
     stmt_list->stmts[stmt_list->count] = stmt;
-    count++;
+    stmt_list->count++;
     return true;
 }
 
