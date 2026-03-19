@@ -211,7 +211,7 @@ static void visit_var_statement(Stmt *stmt){
 }
 
 static void visit_if_statement(Stmt *stmt){
-    if (is_truthy(evaluate_expression(stmt->as.if_else.condition))){
+    if (AS_BOOL(is_truthy(evaluate_expression(stmt->as.if_else.condition)))){
         execute_statement(stmt->as.if_else.then_branch);
     } else if (stmt->as.if_else.else_branch != NULL){
         execute_statement(stmt->as.if_else.else_branch);
