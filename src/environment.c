@@ -13,7 +13,7 @@ VarHashTable *init_var_table(size_t size){
     table->size = size;
     table->count = 0;
     table->vars = calloc(size, sizeof(Var));
-    table->enclosing = nullptr;
+    table->enclosing = NULL;
 
     if (!table -> vars) {
         free(table);
@@ -129,8 +129,8 @@ Var *var_table_lookup(VarHashTable *var_table, const char *name){
             }
         }
     }
-
-    if (var_table->enclosing != nullptr){
+    
+    if (var_table->enclosing != NULL){
         return var_table_lookup(var_table->enclosing, name); 
     }
 
@@ -188,7 +188,7 @@ bool var_table_assign(VarHashTable *var_table, Var *var){
         }
     }
 
-    if (var_table->enclosing != nullptr){
+    if (var_table->enclosing != NULL){
         return var_table_assign(var_table->enclosing, var);
     }
 

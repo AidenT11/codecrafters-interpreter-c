@@ -142,8 +142,7 @@ static Value visit_binary_expr(Expr *expr){
 
 static Value visit_var_expr(Expr *expr){
     char *lookup_name = malloc(expr->as.variable.name.length + 1);
-    sprintf(lookup_name, "%.*s", expr->as.variable.name.length, expr->as.variable.name.start);  
- 
+    sprintf(lookup_name, "%.*s", expr->as.variable.name.length, expr->as.variable.name.start);   
     Var *var = var_table_lookup(environment, lookup_name);
 
     if (var == NULL){
@@ -208,6 +207,7 @@ static void visit_var_statement(Stmt *stmt){
 }
 
 static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
+    fprintf(stdout, "%p\n", temp_environment->enclosing);
     temp_environment->enclosing = environment;
     VarHashTable *previous = environment;
     environment = temp_environment;
