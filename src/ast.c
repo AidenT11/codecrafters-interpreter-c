@@ -109,6 +109,17 @@ static Stmt *make_block_stmt(StmtList *stmt_list){
     return stmt;
 }
 
+static Stmt *make_if_stmt(Expr *condition, Stmt *then_branch, Stmt *else_branch){
+    Stmt *stmt = malloc(sizeof(Stmt));
+
+    stmt->type = STMT_IF;
+    stmt->as.if_else.condition = condition;
+    stmt->as.if_else.then_branch = then_branch;
+    stmt->as.if_else.else_branch = else_branch;
+
+    return stmt;
+}
+
 static Expr *expression();
 static Expr *assignment();
 static Expr *equality();
@@ -125,6 +136,7 @@ static Stmt *print_statement();
 static Stmt *expression_statement();
 static Stmt *block_statement();
 static Stmt *var_declaration();
+static Stmt *if_statement()
 
 static void error(Token token, const char *message, int code);
 
@@ -335,6 +347,7 @@ static Stmt *declaration(){
 }
 
 static Stmt *statement(){
+    if (match(TOKEN_IF)) return if_statement();
     if (match(TOKEN_PRINT)) return print_statement();
     if (match(TOKEN_LEFT_BRACE)) return block_statement();
 
@@ -378,6 +391,21 @@ static Stmt *block_statement(){
     consume(TOKEN_RIGHT_BRACE, "Expect '}' .", 65);
 
     return make_block_stmt(stmt_list);
+}
+
+static Stmt *if_statement(){
+    consume(TOKEN_LEFT_PAREN, "Expect '(' .", 65);
+    Expr *condition = expression();
+    consume(TOKEN_RIGHT_PAREN, "Expect ')' .", 65);
+
+    Stmt *then_branch = statement();
+    Stmt *else_branch = NULL;
+
+    if (match(TOKEN_ELSE)){
+        else_branch = expression();
+    }
+
+    return make_if_stmt(condition, then_branch, else_branch);
 }
 
 void free_statement(Stmt *stmt){

@@ -17,6 +17,7 @@ static void visit_expression_statement(Stmt *stmt);
 static void visit_print_statement(Stmt *stmt);
 static void visit_var_statement(Stmt *stmt);
 static void visit_block_statement(Stmt *stmt);
+static void visit_if_statement(Stmt *stmt);
 
 static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment);
 
@@ -50,6 +51,9 @@ void execute_statement(Stmt *stmt){
             break;
         case STMT_BLOCK:
             visit_block_statement(stmt);
+            break;
+        case STMT_IF:
+            visit_if_statement(stmt);
             break;
     }
 }
@@ -206,6 +210,14 @@ static void visit_var_statement(Stmt *stmt){
     var_table_insert(environment, var);
 }
 
+static void visit_if_statement(Stmt *stmt){
+    if (is_truthy(evaluate_expression(stmt->as.if_else.condition))){
+        execute_statement(stmt->as.if_else.then_branch);
+    } else if (stmt->as.if_else.else_branch != NULL){
+        execute_statement(stmt->as.if_else.else_branch);
+    }
+}
+
 static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
     temp_environment->enclosing = environment;
     VarHashTable *previous = environment;
@@ -214,6 +226,8 @@ static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
     for (size_t i = 0; i < stmt_list->count; i++){
         execute_statement(stmt_list->stmts[i]);
     }
+
+    stmt_list_free(stmt_list);
     
     environment = previous;
 

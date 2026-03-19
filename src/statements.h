@@ -19,7 +19,8 @@ typedef enum{
     STMT_EXPRESSION,
     STMT_PRINT,
     STMT_VAR,
-    STMT_BLOCK
+    STMT_BLOCK,
+    STMT_IF
 } StmtType;
 
 typedef struct Stmt Stmt;
@@ -42,6 +43,11 @@ struct Stmt{
         struct{
             StmtList *stmt_list;
         } block;
+        struct{
+            Expr *condition;
+            Stmt *then_branch;
+            Stmt *else_branch;
+        } if_else;
     }as;
 };
 
