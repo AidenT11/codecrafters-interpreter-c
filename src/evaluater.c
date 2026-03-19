@@ -48,6 +48,9 @@ void execute_statement(Stmt *stmt){
         case STMT_VAR:
             visit_var_statement(stmt);
             break;
+        case STMT_BLOCK:
+            visit_block_statement(stmt);
+            break;
     }
 }
 
