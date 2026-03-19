@@ -18,7 +18,8 @@ typedef enum{
 typedef enum{
     STMT_EXPRESSION,
     STMT_PRINT,
-    STMT_VAR
+    STMT_VAR,
+    STMT_BLOCK
 } StmtType;
 
 typedef struct Stmt Stmt;
@@ -27,8 +28,21 @@ typedef struct StmtList StmtList;
 
 struct Stmt{
     StmtType type;
-    Expr *expression;
-    Token name;
+    union{
+        struct{
+            Expr *expression;
+        } expression;
+        struct{
+            Expr *expression;
+        } print;
+        struct{
+            Expr *initialiser;
+            Token name;
+        } variable;
+        struct{
+            StmtList *stmt_list;
+        } block;
+    }as;
 };
 
 struct StmtList{
@@ -62,5 +76,9 @@ struct Expr{
         } assignment;
     } as;
 };
+
+StmtList *init_stmt_list(size_t size);
+bool stmt_list_add(StmtList *stmt_list, Stmt *stmt);
+void stmt_list_free(StmtList *stmt_list);
 
 #endif

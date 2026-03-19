@@ -5,6 +5,7 @@
 #include "object.h"
 #include "scanner.h"
 #include "value.h"
+#include "statements.h"
 
 typedef struct {
     Token current;
@@ -75,7 +76,7 @@ static Stmt *make_print_stmt(Expr *expression){
     Stmt *stmt = malloc(sizeof(Stmt));
 
     stmt->type = STMT_PRINT;
-    stmt->expression = expression;
+    stmt->as.print.expression = expression;
 
     return stmt;
 }
@@ -84,7 +85,7 @@ static Stmt *make_expression_stmt(Expr *expression){
     Stmt *stmt = malloc(sizeof(Stmt));
 
     stmt->type = STMT_EXPRESSION;
-    stmt->expression = expression;
+    stmt->as.expression.expression = expression;
 
     return stmt;
 }
@@ -93,10 +94,14 @@ static Stmt *make_variable_stmt(Token name, Expr *initialiser){
     Stmt *stmt = malloc(sizeof(Stmt));
 
     stmt->type = STMT_VAR;
-    stmt->expression = initialiser;
-    stmt->name = name;
+    stmt->as.variable.initialiser = initialiser;
+    stmt->as.variable.name = name;
 
     return stmt;
+}
+
+static Stmt *make_block_stmt(StmtList *stmt_list){
+
 }
 
 static Expr *expression();
@@ -113,6 +118,7 @@ static Stmt *declaration();
 static Stmt *statement();
 static Stmt *print_statement();
 static Stmt *expression_statement();
+static Stmt *block_statement();
 static Stmt *var_declaration();
 
 static void error(Token token, const char *message, int code);
@@ -325,6 +331,7 @@ static Stmt *declaration(){
 
 static Stmt *statement(){
     if (match(TOKEN_PRINT)) return print_statement();
+    if (match(TOKEN_LEFT_BRACE)) return block_statement();
 
     return expression_statement();
 }
@@ -354,6 +361,18 @@ static Stmt *expression_statement(){
     consume(TOKEN_SEMICOLON, "Expect ';' after value.", 70);
 
     return make_expression_stmt(expr);
+}
+
+static Stmt *block_statement(){
+    StmtList *stmt_list = init_stmt_list(16);
+
+    while (!check(TOKEN_RIGHT_BRACE) && !is_at_end()){
+        stmt_list_add(stmt_list, declaration());
+    }
+
+    consume(TOKEN_RIGHT_BRACE, "Expect '}' .", 65);
+
+    return make_block_stmt(stmt_list);
 }
 
 void free_statement(Stmt *stmt){

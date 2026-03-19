@@ -11,6 +11,7 @@ struct VarHashTable{
     Var **vars;
     size_t count;
     size_t size;
+    VarHashTable *enclosing;
 };
 
 struct Var{

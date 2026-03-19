@@ -165,33 +165,50 @@ static Value visit_assignment_expr(Expr *expr){
     var->value = value;
     var->name = assign_name;
     
-    var_table_insert(environment, var);
+    var_table_assign(environment, var);
 
     return value;
 }
 
 static void visit_expression_statement(Stmt *stmt){
-    evaluate_expression(stmt->expression);
+    evaluate_expression(stmt->as.expression.expression);
 }
 
 static void visit_print_statement(Stmt *stmt){
-    Value value = evaluate_expression(stmt->expression);
+    Value value = evaluate_expression(stmt->as.print.expression);
     evaluate_value(value);
     fprintf(stdout, "\n");
 }
 
-static void visit_var_statement(Stmt *stmt){
-    Value value = NIL_VAL(stmt->name.line);
+static void visit_block_statement(Stmt *stmt){
+    //Execute statement list
+    VarHashTable *temp_environment = init_var_table(32);
+    execute_block(stmt->as.block.stmt_list, temp_environment);
+}
 
-    if (stmt->expression != NULL){
-        value = evaluate_expression(stmt->expression);
+static void visit_var_statement(Stmt *stmt){
+    Value value = NIL_VAL(stmt->as.variable.name.line);
+
+    if (stmt->as.variable.initialiser != NULL){
+        value = evaluate_expression(stmt->as.variable.initialiser);
     }
 
     Var *var = malloc(sizeof(Var));
 
     var->value = value;
-    var->name = malloc(stmt->name.length + 1);
-    sprintf(var->name, "%.*s", stmt->name.length, stmt->name.start);
+    var->name = malloc(stmt->as.variable.name.length + 1);
+    sprintf(var->name, "%.*s", stmt->as.variable.name.length, stmt->as.variable.name.start);
 
     var_table_insert(environment, var);
+}
+
+static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
+    VarHashTable *previous = environment;
+    environment = temp_environment;
+
+    for (size_t i = 0; i < stmt_list->count; i++){
+        execute_statement(stmt_list->stmts[i]);
+    }
+
+    environment = previous;
 }
