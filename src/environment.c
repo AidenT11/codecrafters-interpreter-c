@@ -130,7 +130,8 @@ Var *var_table_lookup(VarHashTable *var_table, const char *name){
         }
     }
     
-    if (var_table->enclosing !=  (nil)){
+    fprintf(stdout, "%p\n", var_table->enclosing);
+    if (var_table->enclosing !=  NULL){
         return var_table_lookup(var_table->enclosing, name); 
     }
 
