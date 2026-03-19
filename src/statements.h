@@ -13,6 +13,7 @@ typedef enum{
     EXPR_BINARY,
     EXPR_VARIABLE,
     EXPR_ASSIGNMENT,
+    EXPR_LOGICAL,
 } ExprType;
 
 typedef enum{
@@ -20,7 +21,7 @@ typedef enum{
     STMT_PRINT,
     STMT_VAR,
     STMT_BLOCK,
-    STMT_IF
+    STMT_IF,
 } StmtType;
 
 typedef struct Stmt Stmt;
@@ -80,6 +81,11 @@ struct Expr{
             Token name;
             Expr *expression;
         } assignment;
+        struct{
+            Expr *expression_left;
+            Token operator;
+            Expr *expression_right;
+        } logical;
     } as;
 };
 

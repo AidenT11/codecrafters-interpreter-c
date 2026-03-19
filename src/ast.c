@@ -53,6 +53,17 @@ static Expr *make_binary_expr(Expr *expression_left, Token operator, Expr *expre
     return expr;
 }
 
+static Expr *make_logical_expr(Expr *expression_left, Token operator, Expr *expression_right){
+    Expr *expr = malloc(sizeof(Expr));
+
+    expr->type = EXPR_LOGICAL;
+    expr->as.logical.expression_left = expression_left;
+    expr->as.logical.operator = operator;
+    expr->as.logical.expression_right = expression_right;
+
+    return expr;
+}
+
 static Expr *make_variable_expr(Token name){
     Expr *expr = malloc(sizeof(Expr));
 
@@ -121,6 +132,7 @@ static Stmt *make_if_stmt(Expr *condition, Stmt *then_branch, Stmt *else_branch)
 }
 
 static Expr *expression();
+static Expr *or();
 static Expr *assignment();
 static Expr *equality();
 static Expr *comparison();
@@ -228,7 +240,7 @@ static Expr *expression(){
 }
 
 static Expr *assignment(){
-    Expr *expr = equality();
+    Expr *expr = or();
 
     if (match(TOKEN_EQUAL)){
         Token equals = parser.previous;
@@ -241,6 +253,30 @@ static Expr *assignment(){
         }
 
         error(equals, "Invalid assignment target.", 70);
+    }
+
+    return expr;
+}
+
+static Expr *or(){
+    Expr *expr = and();
+
+    while (match(TOKEN_OR)){
+        Token operator = parser.previous;
+        Expr *expr_right = and();
+        expr = make_logical_expr(expr, operator, expr_right);
+    }
+
+    return expr;
+}
+
+static Expr *and(){
+    Expr *expr = equality();
+
+    while (match(TOKEN_AND)){
+        Token operator = parser.previous;
+        Expr *expr_right = equality();
+        expr = make_logical_expr(expr, operator, expr_right);
     }
 
     return expr;

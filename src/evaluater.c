@@ -12,6 +12,7 @@ static Value visit_unary_expr(Expr *expr);
 static Value visit_binary_expr(Expr *expr);
 static Value visit_var_expr(Expr *expr);
 static Value visit_assignment_expr(Expr *expr);
+static Value visit_logical_expr(Expr *expr);
 
 static void visit_expression_statement(Stmt *stmt);
 static void visit_print_statement(Stmt *stmt);
@@ -72,6 +73,8 @@ Value evaluate_expression(Expr *expr){
             return visit_var_expr(expr);
         case EXPR_ASSIGNMENT:
             return visit_assignment_expr(expr);
+        case EXPR_LOGICAL:
+            return visit_logical_expr(expr);
     }
 
     return NIL_VAL(0);
@@ -178,6 +181,18 @@ static Value visit_assignment_expr(Expr *expr){
     var_table_assign(environment, var);
 
     return value;
+}
+
+static Value visit_logical_expr(Expr *expr){
+    Value left = evaluate_expression(expr->as.logical.expression_left);
+
+    if (expr->as.logical.operator.type == TOKEN_OR){
+        if (AS_BOOL(is_truthy(left))) return left;
+    } else {
+        if (!AS_BOOL(is_truthy(left))) return left;
+    }
+
+    return evaluate_expression(expr->as.logical.expression_right);
 }
 
 static void visit_expression_statement(Stmt *stmt){
