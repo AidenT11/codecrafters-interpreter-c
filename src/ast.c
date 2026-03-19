@@ -402,7 +402,7 @@ static Stmt *if_statement(){
     Stmt *else_branch = NULL;
 
     if (match(TOKEN_ELSE)){
-        else_branch = expression();
+        else_branch = statement();
     }
 
     return make_if_stmt(condition, then_branch, else_branch);
