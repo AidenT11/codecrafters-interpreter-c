@@ -142,7 +142,8 @@ static Value visit_binary_expr(Expr *expr){
 
 static Value visit_var_expr(Expr *expr){
     char *lookup_name = malloc(expr->as.variable.name.length + 1);
-    sprintf(lookup_name, "%.*s", expr->as.variable.name.length, expr->as.variable.name.start);    
+    sprintf(lookup_name, "%.*s", expr->as.variable.name.length, expr->as.variable.name.start);  
+    fprintf(stdout, "Lookup with %p", environment);  
     Var *var = var_table_lookup(environment, lookup_name);
 
     if (var == NULL){
@@ -208,12 +209,8 @@ static void visit_var_statement(Stmt *stmt){
 
 static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
     temp_environment->enclosing = environment;
-    //printf("%p\n", environment);
     VarHashTable *previous = environment;
     environment = temp_environment;
-
-    //printf("%p\n", environment);
-    //printf("%p\n", environment->enclosing);
 
     for (size_t i = 0; i < stmt_list->count; i++){
         execute_statement(stmt_list->stmts[i]);
