@@ -238,8 +238,10 @@ static void visit_if_statement(Stmt *stmt){
 }
 
 static void visit_while_statement(Stmt *stmt){
-    while (AS_BOOL(is_truthy(evaluate_expression(stmt->as.while_stmt.condition)))){
+    Value condition = evaluate_expression(stmt->as.while_stmt.condition);
+    while (AS_BOOL(is_truthy(condition))){
         execute_statement(stmt->as.while_stmt.body);
+        printf("Yo\n");
     }
 }
 
