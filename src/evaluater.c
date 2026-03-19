@@ -251,8 +251,6 @@ static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
     for (size_t i = 0; i < stmt_list->count; i++){
         execute_statement(stmt_list->stmts[i]);
     }
-
-    stmt_list_free(stmt_list);
     
     environment = previous;
 }
