@@ -211,7 +211,7 @@ static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
     VarHashTable *previous = environment;
     environment = temp_environment;
 
-    printf("%p", var_table->enclosing);
+    printf("%p", environment->enclosing);
 
     for (size_t i = 0; i < stmt_list->count; i++){
         execute_statement(stmt_list->stmts[i]);
