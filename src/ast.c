@@ -136,7 +136,7 @@ static Stmt *print_statement();
 static Stmt *expression_statement();
 static Stmt *block_statement();
 static Stmt *var_declaration();
-static Stmt *if_statement()
+static Stmt *if_statement();
 
 static void error(Token token, const char *message, int code);
 
