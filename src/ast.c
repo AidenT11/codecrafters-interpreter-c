@@ -133,6 +133,7 @@ static Stmt *make_if_stmt(Expr *condition, Stmt *then_branch, Stmt *else_branch)
 
 static Expr *expression();
 static Expr *or();
+static Expr *and();
 static Expr *assignment();
 static Expr *equality();
 static Expr *comparison();
