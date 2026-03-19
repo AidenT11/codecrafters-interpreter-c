@@ -129,9 +129,8 @@ Var *var_table_lookup(VarHashTable *var_table, const char *name){
             }
         }
     }
-
+    printf("%p", var_table->enclosing);
     if (var_table->enclosing != NULL){
-        printf("Looking up in enclosing");
         return var_table_lookup(var_table->enclosing, name); 
     }
 
