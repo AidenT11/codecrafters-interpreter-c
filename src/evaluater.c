@@ -189,7 +189,6 @@ static void visit_print_statement(Stmt *stmt){
 static void visit_block_statement(Stmt *stmt){
     //Execute statement list
     VarHashTable *temp_environment = init_var_table(32);
-    temp_environment->enclosing = environment;
     execute_block(stmt->as.block.stmt_list, temp_environment);
 }
 
@@ -212,6 +211,7 @@ static void visit_var_statement(Stmt *stmt){
 static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
     VarHashTable *previous = environment;
     environment = temp_environment;
+    environment->enclosing = previous;
 
     for (size_t i = 0; i < stmt_list->count; i++){
         execute_statement(stmt_list->stmts[i]);
