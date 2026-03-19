@@ -255,6 +255,4 @@ static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
     stmt_list_free(stmt_list);
     
     environment = previous;
-
-    free_var_table(temp_environment);
 }
