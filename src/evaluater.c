@@ -207,7 +207,6 @@ static void visit_var_statement(Stmt *stmt){
 }
 
 static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
-    fprintf(stdout, "%p\n", temp_environment->enclosing);
     temp_environment->enclosing = environment;
     VarHashTable *previous = environment;
     environment = temp_environment;
