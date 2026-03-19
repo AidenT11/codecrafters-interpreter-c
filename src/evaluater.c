@@ -16,6 +16,9 @@ static Value visit_assignment_expr(Expr *expr);
 static void visit_expression_statement(Stmt *stmt);
 static void visit_print_statement(Stmt *stmt);
 static void visit_var_statement(Stmt *stmt);
+static void visit_block_statement(Stmt *stmt);
+
+static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment);
 
 VarHashTable* environment;
 
