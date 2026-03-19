@@ -189,7 +189,9 @@ static void visit_print_statement(Stmt *stmt){
 static void visit_block_statement(Stmt *stmt){
     //Execute statement list
     VarHashTable *temp_environment = init_var_table(32);
+    printf("%p", temp_environment);
     execute_block(stmt->as.block.stmt_list, temp_environment);
+    free_var_table(temp_environment);
 }
 
 static void visit_var_statement(Stmt *stmt){
