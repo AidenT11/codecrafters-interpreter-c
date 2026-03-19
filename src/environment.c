@@ -115,7 +115,7 @@ Var *var_table_lookup(VarHashTable *var_table, const char *name){
     size_t index = var_table_hash(name, var_table->size);
 
     if (var_table->vars[index] == NULL){
-        return break;
+        break;
     } else if (strcmp(var_table->vars[index]->name, name) == 0){
         return var_table->vars[index];
     } else {
@@ -123,7 +123,7 @@ Var *var_table_lookup(VarHashTable *var_table, const char *name){
             size_t check_index = (index + i) % var_table->size;
 
             if (var_table->vars[check_index] == NULL){
-                return break;
+                break;
             } else if (strcmp(var_table->vars[check_index]->name, name) == 0){
                 return var_table->vars[check_index];
             }
@@ -171,7 +171,7 @@ bool var_table_assign(VarHashTable *var_table, Var *var){
     size_t index = var_table_hash(var->name, var_table->size);
 
     if (var_table->vars[index] == NULL){
-        return break;
+        break;
     } else if (strcmp(var_table->vars[index]->name, var->name) == 0){
         var_table->vars[index]->value = var->value;
         return true;
@@ -180,7 +180,7 @@ bool var_table_assign(VarHashTable *var_table, Var *var){
             size_t check_index = (index + i) % var_table->size;
 
             if (var_table->vars[check_index] == NULL){
-                return break;
+                break;
             } else if (strcmp(var_table->vars[check_index]->name, var->name) == 0){
                 var_table->vars[check_index]->value = var->value;
                 return true;
