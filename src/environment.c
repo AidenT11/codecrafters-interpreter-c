@@ -112,6 +112,7 @@ static VarHashTable *var_table_rehash(VarHashTable *var_table){
 }
 
 Var *var_table_lookup(VarHashTable *var_table, const char *name){
+    fprintf(stdout, "Lookup\n");
     size_t index = var_table_hash(name, var_table->size);
 
     if (var_table->vars[index] == NULL){
