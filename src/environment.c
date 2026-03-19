@@ -112,7 +112,6 @@ static VarHashTable *var_table_rehash(VarHashTable *var_table){
 }
 
 Var *var_table_lookup(VarHashTable *var_table, const char *name){
-    fprintf(stdout, "Lookup\n");
     size_t index = var_table_hash(name, var_table->size);
 
     if (var_table->vars[index] == NULL){
@@ -131,7 +130,7 @@ Var *var_table_lookup(VarHashTable *var_table, const char *name){
         }
     }
     
-    fprintf(stdout, "%p\n", var_table->enclosing);
+    fprintf(stdout, "Not found in main environment\n");
     if (var_table->enclosing !=  NULL){
         return var_table_lookup(var_table->enclosing, name); 
     }
