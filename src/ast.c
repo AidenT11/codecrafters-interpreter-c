@@ -101,7 +101,12 @@ static Stmt *make_variable_stmt(Token name, Expr *initialiser){
 }
 
 static Stmt *make_block_stmt(StmtList *stmt_list){
+    Stmt *stmt = malloc(sizeof(Stmt));
 
+    stmt->type = STMT_BLOCK;
+    stmt->as.block.stmt_list = stmt_list;
+
+    return stmt;
 }
 
 static Expr *expression();
