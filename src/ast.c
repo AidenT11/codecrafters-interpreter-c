@@ -124,9 +124,19 @@ static Stmt *make_if_stmt(Expr *condition, Stmt *then_branch, Stmt *else_branch)
     Stmt *stmt = malloc(sizeof(Stmt));
 
     stmt->type = STMT_IF;
-    stmt->as.if_else.condition = condition;
-    stmt->as.if_else.then_branch = then_branch;
-    stmt->as.if_else.else_branch = else_branch;
+    stmt->as.if_stmt.condition = condition;
+    stmt->as.if_stmt.then_branch = then_branch;
+    stmt->as.if_stmt.else_branch = else_branch;
+
+    return stmt;
+}
+
+static Stmt *make_while_stmt(Expr *condition, Stmt *body){
+    Stmt *stmt = malloc(sizeof(Stmt));
+
+    stmt->type = STMT_WHILE;
+    stmt->as.while_stmt.condition = condition;
+    stmt->as.while_stmt.body = body;
 
     return stmt;
 }
@@ -150,6 +160,7 @@ static Stmt *expression_statement();
 static Stmt *block_statement();
 static Stmt *var_declaration();
 static Stmt *if_statement();
+static Stmt *while_statement();
 
 static void error(Token token, const char *message, int code);
 
@@ -386,6 +397,7 @@ static Stmt *declaration(){
 static Stmt *statement(){
     if (match(TOKEN_IF)) return if_statement();
     if (match(TOKEN_PRINT)) return print_statement();
+    if (match(TOKEN_WHILE)) return while_statement();
     if (match(TOKEN_LEFT_BRACE)) return block_statement();
 
     return expression_statement();
@@ -443,6 +455,16 @@ static Stmt *if_statement(){
     }
 
     return make_if_stmt(condition, then_branch, else_branch);
+}
+
+static Stmt *while_statement(){
+    consume(TOKEN_LEFT_PAREN, "Expect '(' .", 65);
+    Expr *condition = expression();
+    consume(TOKEN_RIGHT_PAREN, "Expect ')' .", 65);
+
+    Stmt *body = statement();
+
+    return make_while_stmt(condition, body);
 }
 
 void free_statement(Stmt *stmt){

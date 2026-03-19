@@ -22,6 +22,7 @@ typedef enum{
     STMT_VAR,
     STMT_BLOCK,
     STMT_IF,
+    STMT_WHILE,
 } StmtType;
 
 typedef struct Stmt Stmt;
@@ -48,7 +49,11 @@ struct Stmt{
             Expr *condition;
             Stmt *then_branch;
             Stmt *else_branch;
-        } if_else;
+        } if_stmt;
+        struct{
+            Expr *condition;
+            Stmt *body;
+        } while_stmt;
     }as;
 };
 
