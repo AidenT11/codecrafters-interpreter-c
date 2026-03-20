@@ -528,6 +528,8 @@ static Stmt *for_statement(){
         return initialiser_stmt;
     }
 
+    printf("hmmm %p\n", initialiser);
+
     return condition_stmt;
 }
 
