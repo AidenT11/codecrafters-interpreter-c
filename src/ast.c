@@ -478,6 +478,7 @@ static Stmt *for_statement(){
         initialiser = NULL;
     } else if (match(TOKEN_VAR)){
         initialiser = var_declaration();
+        printf("INitiataliser");
     } else {
         initialiser = expression_statement();
     }
@@ -500,7 +501,6 @@ static Stmt *for_statement(){
     StmtList *stmt_list = init_stmt_list(2);
 
     if (increment != NULL){
-        printf("increment\n");
         stmt_list_add(stmt_list, body);
         stmt_list_add(stmt_list, make_expression_stmt(increment));
         body = make_block_stmt(stmt_list);
