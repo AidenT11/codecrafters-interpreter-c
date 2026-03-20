@@ -513,7 +513,7 @@ static Stmt *for_statement(){
 
     if (initialiser != NULL){
         stmt_list_add(init_block, initialiser);
-        stmt_list_add(init_block, condition_body);
+        stmt_list_add(init_block, body);
 
         body = make_block_stmt(init_block);
     }
