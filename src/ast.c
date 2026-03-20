@@ -496,8 +496,6 @@ static Stmt *for_statement(){
     consume(TOKEN_RIGHT_PAREN, "Expect ')' .", 65);
 
     Stmt *body = statement();
-    Stmt *condition_body;
-    Stmt *initialiser_body;
 
     StmtList *stmt_list = init_stmt_list(2);
 
