@@ -509,14 +509,14 @@ static Stmt *for_statement(){
 
     if (condition == NULL) condition = make_literal_expr(BOOL_VAL(true, parser.previous.line));
 
-    body = make_while_stmt(condition, body);
+    return_stmt = make_while_stmt(condition, return_stmt);
 
     StmtList *init_block = init_stmt_list(2);
     Stmt *init_stmt;
 
     if (initialiser != NULL){
         stmt_list_add(init_block, initialiser);
-        stmt_list_add(init_block, body);
+        stmt_list_add(init_block, return_stmt);
 
         init_stmt = make_block_stmt(init_block);
     }
