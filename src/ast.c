@@ -519,7 +519,6 @@ static Stmt *for_statement(){
     StmtList *init_block = init_stmt_list(2);
 
     if (initialiser != NULL){
-        printf("%p\n", initialiser);
         stmt_list_add(init_block, initialiser);
         stmt_list_add(init_block, condition_stmt);
 
@@ -527,8 +526,6 @@ static Stmt *for_statement(){
 
         return initialiser_stmt;
     }
-
-    printf("hmmm %p\n", initialiser);
 
     return condition_stmt;
 }
