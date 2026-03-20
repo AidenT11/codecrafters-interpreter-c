@@ -503,7 +503,7 @@ static Stmt *for_statement(){
 
     if (increment != NULL){
         stmt_list_add(stmt_list, make_expression_stmt(increment));
-        body = make_block_stmt(stmt_list)
+        body = make_block_stmt(stmt_list);
     }
 
     if (condition == NULL) condition = make_literal_expr(BOOL_VAL(true, parser.previous.line));
