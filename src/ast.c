@@ -161,6 +161,7 @@ static Stmt *block_statement();
 static Stmt *var_declaration();
 static Stmt *if_statement();
 static Stmt *while_statement();
+static Stmt *for_statement();
 
 static void error(Token token, const char *message, int code);
 
@@ -395,6 +396,7 @@ static Stmt *declaration(){
 }
 
 static Stmt *statement(){
+    if (match(TOKEN_FOR)) return for_statement();
     if (match(TOKEN_IF)) return if_statement();
     if (match(TOKEN_PRINT)) return print_statement();
     if (match(TOKEN_WHILE)) return while_statement();
@@ -465,6 +467,58 @@ static Stmt *while_statement(){
     Stmt *body = statement();
 
     return make_while_stmt(condition, body);
+}
+
+static Stmt *for_statement(){
+    consume(TOKEN_LEFT_PAREN, "Expect '(' "., 65);
+    
+    Stmt *initialiser;
+    
+    if (match(TOKEN_SEMICOLON)){
+        initialiser = NULL;
+    } else if (match(TOKEN_VAR)){
+        initialiser = var_declaration();
+    } else {
+        initialiser = expression_statement();
+    }
+
+    Expr *condition = NULL;
+
+    if (!check(TOKEN_SEMICOLON)){
+        condition = expression();
+    }
+    consume(TOKEN_SEMICOLON, "Expect ';' .", 65);
+
+    Expr *increment = NULL;
+    if (!check(TOKEN_RIGHT_PAREN)){
+        increment = expression();
+    }
+    consume(TOKEN_RIGHT_PAREN, "Expect ')' .", 65);
+
+    Stmt *body = statement();
+
+    StmtList *stmt_list = init_stmt_list(16);
+
+    stmt_list_add(stmt_list, body);
+
+    if (increment != NULL){
+        stmt_list_add(stmt_list, make_expression_stmt(increment));
+    }
+
+    if (condition == NULL) condition = make_literal_expr(BOOL_VAL(true, parser.previous.line));
+
+    Stmt *while_stmt = make_while_stmt(condition, stmt_list);
+
+    if (initialiser != NULL){
+        StmtList *init_block = init_stmt_list(2);
+
+        stmt_list_add(init_block, initialiser);
+        stmt_list_add(init_block, while_stmt);
+
+        while_stmt = make_block_stmt(init_block);
+    }
+
+    return while_stmt;
 }
 
 void free_statement(Stmt *stmt){
