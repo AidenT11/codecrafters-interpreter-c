@@ -524,7 +524,7 @@ static Stmt *for_statement(){
 
         initialiser_stmt = make_block_stmt(init_block);
 
-        return initialiser_stmt
+        return initialiser_stmt;
     }
 
     return condition_stmt;
