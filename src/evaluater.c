@@ -244,12 +244,12 @@ static void visit_while_statement(Stmt *stmt){
 }
 
 static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
-    printf("Yo\n");
     temp_environment->enclosing = environment;
     VarHashTable *previous = environment;
     environment = temp_environment;
 
     for (size_t i = 0; i < stmt_list->count; i++){
+        printf("yo\n");
         execute_statement(stmt_list->stmts[i]);
     }
 
