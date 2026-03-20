@@ -495,6 +495,8 @@ static Stmt *for_statement(){
     }
     consume(TOKEN_RIGHT_PAREN, "Expect ')' .", 65);
 
+    Stmt *return_stmt;
+
     Stmt *body = statement();
 
     StmtList *stmt_list = init_stmt_list(2);
@@ -502,7 +504,7 @@ static Stmt *for_statement(){
     if (increment != NULL){
         stmt_list_add(stmt_list, body);
         stmt_list_add(stmt_list, make_expression_stmt(increment));
-        body = make_block_stmt(stmt_list);
+        return_stmt = make_block_stmt(stmt_list);
     }
 
     if (condition == NULL) condition = make_literal_expr(BOOL_VAL(true, parser.previous.line));
@@ -510,15 +512,14 @@ static Stmt *for_statement(){
     body = make_while_stmt(condition, body);
 
     StmtList *init_block = init_stmt_list(2);
+    Stmt *init_stmt;
 
     if (initialiser != NULL){
         stmt_list_add(init_block, initialiser);
         stmt_list_add(init_block, body);
 
-        body = make_block_stmt(init_block);
+        init_stmt = make_block_stmt(init_block);
     }
-
-    printf("No issue till return");
 
     return body;
 }
