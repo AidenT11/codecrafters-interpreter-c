@@ -521,7 +521,7 @@ static Stmt *for_statement(){
         init_stmt = make_block_stmt(init_block);
     }
 
-    return body;
+    return init_stmt;
 }
 
 void free_statement(Stmt *stmt){
