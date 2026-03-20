@@ -499,7 +499,7 @@ static Stmt *for_statement(){
 
     Stmt *body = statement();
 
-    StmtList *stmt_list = init_stmt_list(2);
+    StmtList *stmt_list = init_stmt_list(16);
 
     if (increment != NULL){
         stmt_list_add(stmt_list, body);
