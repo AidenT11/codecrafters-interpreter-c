@@ -470,7 +470,7 @@ static Stmt *while_statement(){
 }
 
 static Stmt *for_statement(){
-    consume(TOKEN_LEFT_PAREN, "Expect '(' "., 65);
+    consume(TOKEN_LEFT_PAREN, "Expect '(' .", 65);
     
     Stmt *initialiser;
     
