@@ -478,7 +478,6 @@ static Stmt *for_statement(){
         initialiser = NULL;
     } else if (match(TOKEN_VAR)){
         initialiser = var_declaration();
-        printf("INitiataliser");
     } else {
         initialiser = expression_statement();
     }
