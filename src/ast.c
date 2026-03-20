@@ -503,22 +503,23 @@ static Stmt *for_statement(){
 
     if (increment != NULL){
         stmt_list_add(stmt_list, make_expression_stmt(increment));
+        body = make_block_stmt(stmt_list)
     }
 
     if (condition == NULL) condition = make_literal_expr(BOOL_VAL(true, parser.previous.line));
 
-    Stmt *while_stmt = make_while_stmt(condition, stmt_list);
+    body = make_while_stmt(condition, body);
 
     if (initialiser != NULL){
         StmtList *init_block = init_stmt_list(2);
 
         stmt_list_add(init_block, initialiser);
-        stmt_list_add(init_block, while_stmt);
+        stmt_list_add(init_block, body);
 
-        while_stmt = make_block_stmt(init_block);
+        body = make_block_stmt(init_block);
     }
 
-    return while_stmt;
+    return body;
 }
 
 void free_statement(Stmt *stmt){
