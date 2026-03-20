@@ -518,6 +518,8 @@ static Stmt *for_statement(){
         body = make_block_stmt(init_block);
     }
 
+    printf("No issue till return");
+
     return body;
 }
 
