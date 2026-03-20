@@ -244,6 +244,7 @@ static void visit_while_statement(Stmt *stmt){
 }
 
 static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
+    printf("Yo\n");
     temp_environment->enclosing = environment;
     VarHashTable *previous = environment;
     environment = temp_environment;
