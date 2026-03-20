@@ -58,8 +58,15 @@ static size_t var_table_hash(const char *name, size_t size){
 bool var_table_insert(VarHashTable *var_table, Var *var){
     if (var == NULL) return false;
 
-    if (var_table->count >= (var_table->size / 3) * 2) {
-        var_table = var_table_rehash(var_table);
+    if (var_table->count >= (var_table->size / 3) * 2){
+        VarHashTable *rehashed = var_table_rehash(var_table);
+        if (rehashed){
+            free(var_table->vars);
+            var_table->vars = rehashed->vars;
+            var_table->size = rehashed->size;
+            var_table->count = rehashed->count;
+            free(rehashed);
+        }
     }
 
     size_t index = var_table_hash(var->name, var_table->size);
