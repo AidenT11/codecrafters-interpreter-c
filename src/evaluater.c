@@ -210,7 +210,8 @@ static void visit_print_statement(Stmt *stmt){
 }
 
 static void visit_block_statement(Stmt *stmt){
-    execute_block(stmt->as.block.stmt_list, init_var_table(32));
+    VarHashTable *env = init_var_table(32);
+    execute_block(stmt->as.block.stmt_list, env);
 }
 
 static void visit_var_statement(Stmt *stmt){
@@ -244,7 +245,6 @@ static void visit_while_statement(Stmt *stmt){
 }
 
 static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
-    printf("block\n");
     temp_environment->enclosing = environment;
     VarHashTable *previous = environment;
     environment = temp_environment;

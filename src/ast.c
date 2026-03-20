@@ -496,38 +496,29 @@ static Stmt *for_statement(){
     consume(TOKEN_RIGHT_PAREN, "Expect ')' .", 65);
 
     Stmt *body = statement();
-    Stmt *increment_stmt = NULL;
-    Stmt *condition_stmt = NULL;
-    Stmt *initialiser_stmt = NULL;
-
-    StmtList *stmt_list = init_stmt_list(2);
 
     if (increment != NULL){
+        StmtList *stmt_list = init_stmt_list(2);
+
         stmt_list_add(stmt_list, body);
         stmt_list_add(stmt_list, make_expression_stmt(increment));
-        increment_stmt = make_block_stmt(stmt_list);
-    }
-
-    if (increment_stmt == NULL){
-        increment_stmt = body;
+        body = make_block_stmt(stmt_list);
     }
 
     if (condition == NULL) condition = make_literal_expr(BOOL_VAL(true, parser.previous.line));
 
-    condition_stmt = make_while_stmt(condition, increment_stmt);
-
-    StmtList *init_block = init_stmt_list(2);
+    body = make_while_stmt(condition, body);
 
     if (initialiser != NULL){
+        StmtList *init_block = init_stmt_list(2);
+
         stmt_list_add(init_block, initialiser);
-        stmt_list_add(init_block, condition_stmt);
+        stmt_list_add(init_block, body);
 
-        initialiser_stmt = make_block_stmt(init_block);
-
-        return initialiser_stmt;
+        body = make_block_stmt(init_block);
     }
 
-    return condition_stmt;
+    return body;
 }
 
 void free_statement(Stmt *stmt){
