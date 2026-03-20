@@ -496,30 +496,38 @@ static Stmt *for_statement(){
     consume(TOKEN_RIGHT_PAREN, "Expect ')' .", 65);
 
     Stmt *body = statement();
+    Stmt *increment_stmt = NULL;
+    Stmt *condition_stmt = NULL;
+    Stmt *initialiser_stmt = NULL;
 
     StmtList *stmt_list = init_stmt_list(2);
 
     if (increment != NULL){
         stmt_list_add(stmt_list, body);
         stmt_list_add(stmt_list, make_expression_stmt(increment));
-        body = make_block_stmt(stmt_list);
+        increment_stmt = make_block_stmt(stmt_list);
+    }
+
+    if (increment_stmt == NULL){
+        increment_stmt = body;
     }
 
     if (condition == NULL) condition = make_literal_expr(BOOL_VAL(true, parser.previous.line));
 
-    body = make_while_stmt(condition, body);
+    condition_stmt = make_while_stmt(condition, increment_stmt);
 
     StmtList *init_block = init_stmt_list(2);
 
     if (initialiser != NULL){
-        printf("%p\n",initialiser);
         stmt_list_add(init_block, initialiser);
-        stmt_list_add(init_block, body);
+        stmt_list_add(init_block, condition_stmt);
 
-        body = make_block_stmt(init_block);
+        initialiser_stmt = make_block_stmt(init_block);
+
+        return initialiser_stmt
     }
 
-    return body;
+    return condition_stmt;
 }
 
 void free_statement(Stmt *stmt){
