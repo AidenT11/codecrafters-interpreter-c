@@ -204,6 +204,7 @@ static void visit_expression_statement(Stmt *stmt){
 }
 
 static void visit_print_statement(Stmt *stmt){
+    printf("printing\n");
     Value value = evaluate_expression(stmt->as.print.expression);
     evaluate_value(value);
     fprintf(stdout, "\n");
