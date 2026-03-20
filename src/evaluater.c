@@ -204,7 +204,6 @@ static void visit_expression_statement(Stmt *stmt){
 }
 
 static void visit_print_statement(Stmt *stmt){
-    printf("printing\n");
     Value value = evaluate_expression(stmt->as.print.expression);
     evaluate_value(value);
     fprintf(stdout, "\n");
@@ -250,7 +249,6 @@ static void execute_block(StmtList *stmt_list, VarHashTable *temp_environment){
     environment = temp_environment;
 
     for (size_t i = 0; i < stmt_list->count; i++){
-        printf("yo\n");
         execute_statement(stmt_list->stmts[i]);
     }
 
