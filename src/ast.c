@@ -496,12 +496,13 @@ static Stmt *for_statement(){
     consume(TOKEN_RIGHT_PAREN, "Expect ')' .", 65);
 
     Stmt *body = statement();
+    Stmt *condition_body;
+    Stmt *initialiser_body;
 
-    StmtList *stmt_list = init_stmt_list(16);
-
-    stmt_list_add(stmt_list, body);
+    StmtList *stmt_list = init_stmt_list(2);
 
     if (increment != NULL){
+        stmt_list_add(stmt_list, body);
         stmt_list_add(stmt_list, make_expression_stmt(increment));
         body = make_block_stmt(stmt_list);
     }
@@ -510,11 +511,11 @@ static Stmt *for_statement(){
 
     body = make_while_stmt(condition, body);
 
-    if (initialiser != NULL){
-        StmtList *init_block = init_stmt_list(2);
+    StmtList *init_block = init_stmt_list(2);
 
+    if (initialiser != NULL){
         stmt_list_add(init_block, initialiser);
-        stmt_list_add(init_block, body);
+        stmt_list_add(init_block, condition_body);
 
         body = make_block_stmt(init_block);
     }
