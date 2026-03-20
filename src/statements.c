@@ -10,7 +10,7 @@ StmtList *init_stmt_list(size_t size){
 
     list->size = size;
     list->count = 0;
-    list->stmts = malloc(size * sizeof(Stmt));
+    list->stmts = malloc(size * sizeof(Stmt*));
 
     if (!list -> stmts) {
         free(list);
@@ -22,11 +22,10 @@ StmtList *init_stmt_list(size_t size){
 
 bool stmt_list_add(StmtList *stmt_list, Stmt *stmt){
     if (stmt_list->count >= stmt_list->size / 2){
-        Stmt **temp_list = realloc(stmt_list->stmts, stmt_list->size + (stmt_list->size >> 1));
+        Stmt **temp_list = realloc(stmt_list->stmts, (stmt_list->size + (stmt_list->size >> 1)) * sizeof(Stmt*));
         if (temp_list == NULL) {
             return false;
         }
-        free(stmt_list->stmts);
         stmt_list->stmts = temp_list;
     }
     stmt_list->stmts[stmt_list->count] = stmt;
