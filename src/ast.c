@@ -511,7 +511,7 @@ static Stmt *for_statement(){
 
     return_stmt = make_while_stmt(condition, return_stmt);
 
-    StmtList *init_block = init_stmt_list(2);
+    StmtList *init_block = init_stmt_list(16);
     Stmt *init_stmt;
 
     if (initialiser != NULL){
