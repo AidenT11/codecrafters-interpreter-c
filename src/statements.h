@@ -4,6 +4,7 @@
 #include "common.h"
 #include "value.h"
 #include "scanner.h"
+#include "arguments.h"
 
 
 typedef enum{
@@ -14,6 +15,7 @@ typedef enum{
     EXPR_VARIABLE,
     EXPR_ASSIGNMENT,
     EXPR_LOGICAL,
+    EXPR_CALL,
 } ExprType;
 
 typedef enum{
@@ -91,6 +93,11 @@ struct Expr{
             Token operator;
             Expr *expression_right;
         } logical;
+        struct{
+            Expr *callee;
+            Token paren;
+            ArgList *arguments;
+        } call;
     } as;
 };
 

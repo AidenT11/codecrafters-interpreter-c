@@ -13,6 +13,7 @@ static Value visit_binary_expr(Expr *expr);
 static Value visit_var_expr(Expr *expr);
 static Value visit_assignment_expr(Expr *expr);
 static Value visit_logical_expr(Expr *expr);
+static Value visit_call_expr(Expr *expr);
 
 static void visit_expression_statement(Stmt *stmt);
 static void visit_print_statement(Stmt *stmt);
@@ -79,6 +80,8 @@ Value evaluate_expression(Expr *expr){
             return visit_assignment_expr(expr);
         case EXPR_LOGICAL:
             return visit_logical_expr(expr);
+        case EXPR_CALL:
+            return visit_call_expr(expr);
     }
 
     return NIL_VAL(0);
@@ -199,6 +202,20 @@ static Value visit_logical_expr(Expr *expr){
     return evaluate_expression(expr->as.logical.expression_right);
 }
 
+static Value visit_call_expr(Expr *expr){
+    Value callee = evaluate_expression(expr->as.call.callee);
+
+    ValList arguments = init_val_list(expr->as.call.arguments->size);
+
+    for (size_t i = 0; i < expr->as.call.arguments->count){
+        val_list_add(arguments, expr->as.call.arguments->args[i]);
+    }
+
+    LoxCallable function = {callee};
+
+    return function_call(function, arguments);
+}
+
 static void visit_expression_statement(Stmt *stmt){
     evaluate_expression(stmt->as.expression.expression);
 }
@@ -212,6 +229,7 @@ static void visit_print_statement(Stmt *stmt){
 static void visit_block_statement(Stmt *stmt){
     VarHashTable *env = init_var_table(32);
     execute_block(stmt->as.block.stmt_list, env);
+    free_var_table(env);
 }
 
 static void visit_var_statement(Stmt *stmt){

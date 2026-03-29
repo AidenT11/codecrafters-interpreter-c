@@ -6,6 +6,7 @@
 #include "scanner.h"
 #include "value.h"
 #include "statements.h"
+#include "arguments.h"
 
 typedef struct {
     Token current;
@@ -60,6 +61,17 @@ static Expr *make_logical_expr(Expr *expression_left, Token operator, Expr *expr
     expr->as.logical.expression_left = expression_left;
     expr->as.logical.operator = operator;
     expr->as.logical.expression_right = expression_right;
+
+    return expr;
+}
+
+static Expr *make_call_expr(Expr *callee, Token paren, ArgList *arguments){
+    Expr *expr = malloc(sizeof(Expr));
+
+    expr->type = EXPR_CALL;
+    expr->as.call.callee = callee;
+    expr->as.call.paren = paren;
+    expr->as.call.arguments = arguments;
 
     return expr;
 }
@@ -150,6 +162,8 @@ static Expr *comparison();
 static Expr *term();
 static Expr *factor();
 static Expr *unary();
+static Expr *call();
+static Expr *finish_call(Expr *callee);
 static Expr *primary();
 
 static Stmt *program();
@@ -355,7 +369,37 @@ static Expr *unary(){
         return make_unary_expr(operator, expr);
     }
 
-    return primary();
+    return call();
+}
+
+static Expr *finish_call(Expr *callee){
+    ArgList *arguments = init_arg_list(4);
+    if (!check(TOKEN_RIGHT_PAREN)){
+        do{
+            if (arguments->size >= 255){
+                error(peek(), "Can't have more than 255 arguments.", 65);
+            }
+            arg_list_add(arguments, expression());
+        } while(match(TOKEN_COMMA));
+    }
+
+    Token paren = consume(TOKEN_RIGHT_PAREN, "Expect ')' .", 65);
+
+    return make_call_expr(callee, paren, arguments);
+}
+
+static Expr *call(){
+    Expr *expr = primary();
+
+    while (true){
+        if (match(TOKEN_LEFT_PAREN)){
+            expr = finish_call(expr);
+        } else {
+            break;
+        }
+    }
+
+    return expr;
 }
 
 //primary -> "nil" | "false" | "true" | NUMBER | STRING | "(" EXPRESSION ")"
