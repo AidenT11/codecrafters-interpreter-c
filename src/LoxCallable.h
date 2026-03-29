@@ -3,7 +3,6 @@
 
 #include "common.h"
 #include "statements.h"
-#include "arguments.h"
 #include "value.h"
 
 typedef struct LoxCallable LoxCallable;
