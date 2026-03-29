@@ -4,6 +4,6 @@
 
 #include "LoxCallable.h"
 
-Value function_call(LoxCallable function, ValList arguments){
-    
+Value function_call(LoxCallable function, ValList *arguments){
+    return NULL;
 }
