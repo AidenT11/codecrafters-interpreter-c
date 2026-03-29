@@ -8,9 +8,9 @@
 
 typedef struct LoxCallable LoxCallable;
 
-struct{
+struct LoxCallable{
     Value callee;
-}LoxCallable
+};
 
 Value function_call(LoxCallable function, ValList *arguments);
 
