@@ -6,7 +6,6 @@
 #include "scanner.h"
 #include "value.h"
 #include "statements.h"
-#include "arguments.h"
 
 typedef struct {
     Token current;
