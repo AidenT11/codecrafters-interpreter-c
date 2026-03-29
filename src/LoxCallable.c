@@ -5,5 +5,5 @@
 #include "LoxCallable.h"
 
 Value function_call(LoxCallable function, ValList *arguments){
-    return NULL;
+    return NIL_VAL(1);
 }
