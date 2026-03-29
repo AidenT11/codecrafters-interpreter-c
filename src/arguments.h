@@ -4,6 +4,7 @@
 #include "common.h"
 #include "statements.h"
 #include "value.h"
+#include "expressions.h"
 
 typedef struct ArgList ArgList;
 typedef struct ValList ValList;

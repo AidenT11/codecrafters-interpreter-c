@@ -4,18 +4,7 @@
 #include "common.h"
 #include "value.h"
 #include "scanner.h"
-
-
-typedef enum{
-    EXPR_LITERAL,
-    EXPR_GROUPING,
-    EXPR_UNARY,
-    EXPR_BINARY,
-    EXPR_VARIABLE,
-    EXPR_ASSIGNMENT,
-    EXPR_LOGICAL,
-    EXPR_CALL,
-} ExprType;
+#include "expressions.h"
 
 typedef enum{
     STMT_EXPRESSION,
@@ -27,7 +16,6 @@ typedef enum{
 } StmtType;
 
 typedef struct Stmt Stmt;
-typedef struct Expr Expr;
 typedef struct StmtList StmtList;
 
 struct Stmt{
@@ -62,42 +50,6 @@ struct StmtList{
     Stmt **stmts;
     size_t count;
     size_t size;
-};
-
-struct Expr{
-    ExprType type;
-    union{
-        Value literal;
-        struct{
-            Expr *expression;
-        } grouping;
-        struct{
-            Token operator;
-            Expr *expression;
-        } unary;
-        struct{
-            Expr *expression_left;
-            Token operator;
-            Expr *expression_right;
-        } binary;
-        struct{
-            Token name;
-        } variable;
-        struct{
-            Token name;
-            Expr *expression;
-        } assignment;
-        struct{
-            Expr *expression_left;
-            Token operator;
-            Expr *expression_right;
-        } logical;
-        struct{
-            Expr *callee;
-            Token paren;
-            ArgList *arguments;
-        } call;
-    } as;
 };
 
 StmtList *init_stmt_list(size_t size);
